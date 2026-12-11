@@ -3,98 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Watch eight campaign videos and explore digital advertising creative from the portfolio of Md Nayim Islam.">
-  <meta name="theme-color" content="#f7f7f0">
-  <title>Work Demos | Md Nayim Islam Portfolio</title>
-  <link rel="icon" href="./assets/nayim-portrait.jpg" type="image/jpeg">
+  <title>Ad &amp; Creative Demos | Md Nayim Islam Portfolio</title>
+  <meta name="description" content="Campaign videos and static ad creative by Md Nayim Islam for UK healthcare brands, made for Google, Meta and TikTok Ads.">
+  <meta name="theme-color" content="#090b0a">
+  <meta property="og:title" content="Ad &amp; Creative Demos | Md Nayim Islam">
+  <meta property="og:image" content="https://md-nayim-islam-portfolio.vercel.app/assets/og.jpg">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <script>document.documentElement.classList.add('js')</script>
   <script src="./app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">N</span><span>Md Nayim Islam</span></a>
-    <button class="menu plain" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
-    <nav id="navigation" aria-label="Main navigation">
+  <header class="header">
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">n</span><span>Md Nayim Islam</span></a>
+    <nav class="nav" id="navigation" aria-label="Main navigation">
+      <a href="./index.html#services">Services</a>
       <a href="./index.html#work">Work</a>
+      <a href="./index.html#results">Ads &amp; Creative</a>
+      <a href="./index.html#products">Products</a>
+      <a href="./index.html#about">About</a>
       <a href="./demos.html" aria-current="page">Demos</a>
-      <a href="./index.html#campaigns">Campaigns</a>
-      <a href="./index.html#code">Code</a>
     </nav>
-    <a class="pill header-contact" href="./index.html#contact">Get in touch</a>
+    <div class="header-actions">
+      <a class="btn primary small hire" href="./index.html#contact">Hire me</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span></button>
+    </div>
   </header>
   <main id="main" class="wrap">
-    <section class="demo-hero" aria-labelledby="demo-title">
-      <div>
-        <p class="eyebrow"><span class="accent-line"></span> VIDEO &amp; DESIGN</p>
-        <h1 id="demo-title">Work <em>demos.</em></h1>
-        <p>Watch the ads, explore the artwork and see how one product concept adapts from social feeds to Google Display.</p>
-        <div class="actions"><a class="pill dark" href="#library">Browse the library</a><a class="line-link" href="./assets/ad-performance.pdf">Read ad performance</a></div>
+    <section class="page-hero" aria-labelledby="demo-title">
+      <p class="eyebrow reveal">Video &amp; design library</p>
+      <h1 id="demo-title" class="reveal">Ad <em>creative.</em></h1>
+      <p class="reveal">Short-form video ads, animated explainers and static creative made for Google, Meta and TikTok campaigns, plus a product concept adapted from social feeds to Google Display.</p>
+      <div class="actions reveal"><a class="btn primary" href="#library">Browse the library <span class="arrow" aria-hidden="true">↓</span></a><a class="link" href="./assets/ad-performance.pdf" target="_blank" rel="noopener">Ad performance report</a></div>
+      <div class="featured-reel reveal">
+        <video controls playsinline preload="none" poster="./assets/hydro-facial.jpg" aria-label="Hydro Facial campaign video"><source src="./assets/hydro-facial.mp4" type="video/mp4"></video>
+        <div>
+          <p class="tag">Featured · Manchester Dermatology Clinic</p>
+          <h2>Hydro Facial</h2>
+          <p>A 29-second branded treatment ad for Reels, TikTok and Shorts. The campaign it supported recorded 11 tracked conversions, 179 clicks and an 8.46% click-through rate on Google Ads in September 2026.</p>
+          <div class="case-metrics" style="margin-top:24px"><div><b>11</b><span>Conversions</span></div><div><b>179</b><span>Clicks</span></div><div><b>8.46%</b><span>CTR</span></div></div>
+        </div>
       </div>
-      <a class="demo-cover" href="./assets/hydro-facial.mp4" data-media="video">
-        <img src="./assets/hydro-facial.jpg" alt="" fetchpriority="high">
-        <span><span class="tag">FEATURED VIDEO</span><strong>Hydro Facial</strong><span>Watch the 29-second campaign ad</span></span>
-      </a>
     </section>
-    <section id="library" class="demo-library" aria-labelledby="library-title">
+    <section id="library" class="section" aria-labelledby="library-title" style="padding-top:110px">
       <div class="section-head">
-        <div><p class="eyebrow">SELECTED CREATIVE</p><h2 id="library-title">Video &amp; image library.</h2></div>
-        <div class="demo-filters" aria-label="Filter creative samples" role="group" hidden>
+        <div><p class="eyebrow">Selected creative</p><h2 id="library-title">Video &amp; <em>image</em> library.</h2></div>
+        <div><div class="filters" aria-label="Filter creative samples" role="group" hidden>
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="video" aria-pressed="false">Videos</button>
           <button type="button" data-filter="image" aria-pressed="false">Images</button>
-        </div>
+        </div></div>
       </div>
       <p class="visually-hidden" id="demo-count" role="status">16 items</p>
       <div class="demo-grid">
           <article class="demo-tile" data-kind="video">
             <a class="tile-link" href="./assets/hydro-facial.mp4" data-media="video">
-              <div class="tile-preview"><img src="./assets/hydro-facial.jpg" alt="" loading="lazy"><span class="tile-duration" aria-hidden="true">0:29</span><span class="tile-play" aria-hidden="true"></span></div>
+              <div class="tile-preview"><img src="./assets/hydro-facial.jpg" alt="" loading="lazy"><span class="dur" aria-hidden="true">0:29</span><span class="play" aria-hidden="true"></span></div>
               <div class="tile-copy"><p class="tag">Manchester Dermatology Clinic</p><h3>Hydro Facial</h3><p class="tile-desc">Brand-led treatment video with a clear booking prompt.</p></div>
             </a>
           </article>
           <article class="demo-tile" data-kind="video">
             <a class="tile-link" href="./assets/hydro-journey.mp4" data-media="video">
-              <div class="tile-preview"><img src="./assets/hydro-journey.jpg" alt="" loading="lazy"><span class="tile-duration" aria-hidden="true">0:29</span><span class="tile-play" aria-hidden="true"></span></div>
+              <div class="tile-preview"><img src="./assets/hydro-journey.jpg" alt="" loading="lazy"><span class="dur" aria-hidden="true">0:29</span><span class="play" aria-hidden="true"></span></div>
               <div class="tile-copy"><p class="tag">Manchester Dermatology Clinic</p><h3>Hydro Facial client journey</h3><p class="tile-desc">A customer-led edit following the visit from arrival to treatment.</p></div>
             </a>
           </article>
           <article class="demo-tile" data-kind="video">
             <a class="tile-link" href="./assets/hydro-short.mp4" data-media="video">
-              <div class="tile-preview"><img src="./assets/hydro-short.jpg" alt="" loading="lazy"><span class="tile-duration" aria-hidden="true">0:11</span><span class="tile-play" aria-hidden="true"></span></div>
+              <div class="tile-preview"><img src="./assets/hydro-short.jpg" alt="" loading="lazy"><span class="dur" aria-hidden="true">0:11</span><span class="play" aria-hidden="true"></span></div>
               <div class="tile-copy"><p class="tag">Manchester Dermatology Clinic</p><h3>Hydro Facial treatment short</h3><p class="tile-desc">A short edit centred on the treatment experience.</p></div>
             </a>
           </article>
           <article class="demo-tile" data-kind="video">
             <a class="tile-link" href="./assets/adhd-explainer.mp4" data-media="video">
-              <div class="tile-preview"><img src="./assets/adhd-explainer.jpg" alt="" loading="lazy"><span class="tile-duration" aria-hidden="true">0:55</span><span class="tile-play" aria-hidden="true"></span></div>
+              <div class="tile-preview"><img src="./assets/adhd-explainer.jpg" alt="" loading="lazy"><span class="dur" aria-hidden="true">0:55</span><span class="play" aria-hidden="true"></span></div>
               <div class="tile-copy"><p class="tag">ADHD Diagnosis</p><h3>ADHD Diagnosis explainer</h3><p class="tile-desc">An animated explainer designed around the assessment journey.</p></div>
             </a>
           </article>
           <article class="demo-tile" data-kind="video">
             <a class="tile-link" href="./assets/prp.mp4" data-media="video">
-              <div class="tile-preview"><img src="./assets/prp.jpg" alt="" loading="lazy"><span class="tile-duration" aria-hidden="true">0:28</span><span class="tile-play" aria-hidden="true"></span></div>
+              <div class="tile-preview"><img src="./assets/prp.jpg" alt="" loading="lazy"><span class="dur" aria-hidden="true">0:28</span><span class="play" aria-hidden="true"></span></div>
               <div class="tile-copy"><p class="tag">Manchester Dermatology Clinic</p><h3>PRP Hair animated hook</h3><p class="tile-desc">A visual hook leading into a short explanation of the service.</p></div>
             </a>
           </article>
           <article class="demo-tile" data-kind="video">
             <a class="tile-link" href="./assets/prp-explainer.mp4" data-media="video">
-              <div class="tile-preview"><img src="./assets/prp-explainer.jpg" alt="" loading="lazy"><span class="tile-duration" aria-hidden="true">0:38</span><span class="tile-play" aria-hidden="true"></span></div>
+              <div class="tile-preview"><img src="./assets/prp-explainer.jpg" alt="" loading="lazy"><span class="dur" aria-hidden="true">0:38</span><span class="play" aria-hidden="true"></span></div>
               <div class="tile-copy"><p class="tag">Manchester Dermatology Clinic</p><h3>PRP Hair explainer</h3><p class="tile-desc">Animation and captions that walk through the treatment process.</p></div>
             </a>
           </article>
           <article class="demo-tile" data-kind="video">
             <a class="tile-link" href="./assets/prp-feed.mp4" data-media="video">
-              <div class="tile-preview"><img src="./assets/prp-feed.jpg" alt="" loading="lazy"><span class="tile-duration" aria-hidden="true">0:21</span><span class="tile-play" aria-hidden="true"></span></div>
+              <div class="tile-preview"><img src="./assets/prp-feed.jpg" alt="" loading="lazy"><span class="dur" aria-hidden="true">0:21</span><span class="play" aria-hidden="true"></span></div>
               <div class="tile-copy"><p class="tag">Manchester Dermatology Clinic</p><h3>PRP Hair feed ad</h3><p class="tile-desc">A portrait feed advertisement with treatment visuals and a consultation prompt.</p></div>
             </a>
           </article>
           <article class="demo-tile" data-kind="video">
             <a class="tile-link" href="./assets/fungal-nail.mp4" data-media="video">
-              <div class="tile-preview"><img src="./assets/fungal-nail.jpg" alt="" loading="lazy"><span class="tile-duration" aria-hidden="true">0:34</span><span class="tile-play" aria-hidden="true"></span></div>
+              <div class="tile-preview"><img src="./assets/fungal-nail.jpg" alt="" loading="lazy"><span class="dur" aria-hidden="true">0:34</span><span class="play" aria-hidden="true"></span></div>
               <div class="tile-copy"><p class="tag">Manchester Dermatology Clinic</p><h3>Fungal Nail treatment ad</h3><p class="tile-desc">A short-form campaign video pairing captions with treatment footage.</p></div>
             </a>
           </article>
@@ -153,12 +163,15 @@
   <dialog id="media-dialog" aria-labelledby="media-title">
     <div class="media-dialog-head">
       <div><p class="tag" id="media-brand"></p><h2 id="media-title"></h2></div>
-      <form method="dialog"><button class="pill" type="submit" autofocus>Close</button></form>
+      <form method="dialog"><button class="btn small" type="submit" autofocus>Close</button></form>
     </div>
     <div id="media-stage"></div>
     <p id="media-description"></p>
-    <a id="media-original" class="line-link" href="./demos.html" target="_blank" rel="noopener">Open original file</a>
+    <a id="media-original" class="link" href="./demos.html" target="_blank" rel="noopener">Open original file</a>
   </dialog>
-  <footer class="wrap footer"><a href="./index.html">Md Nayim Islam</a><a href="#main">Back to top</a></footer>
+  <footer class="wrap footer">
+    <span>© <span data-year>2026</span> Md Nayim Islam</span>
+    <nav aria-label="Footer"><a href="./index.html">Home</a><a href="./index.html#contact">Contact</a><a href="#main">Back to top ↑</a></nav>
+  </footer>
 </body>
 </html>

@@ -5,24 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An interactive room search sample based on Nayim Islam's hotel booking project.">
   <title>Hotel Booking Demo | Md Nayim Islam Portfolio</title>
+  <meta name="theme-color" content="#090b0a">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <script src="./booking-demo.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">N</span><span>Md Nayim Islam</span></a>
-    <a class="line-link" href="./index.html#code">Back to code projects</a>
+  <header class="header solid">
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">n</span><span>Md Nayim Islam</span></a>
+    <a class="btn small" href="./index.html#products">← Back to projects</a>
   </header>
-  <main id="main" class="wrap section booking-demo">
-    <p class="eyebrow">BSc FINAL PROJECT · INTERACTIVE DEMO</p>
-    <h1>Hotel booking.</h1>
+  <main id="main" class="wrap booking-demo page-hero">
+    <p class="eyebrow">BSc final project · Interactive demo</p>
+    <h1>Hotel <em>booking.</em></h1>
     <p>Try the room search and booking summary with sample inventory. The original project uses PHP, MySQL and AJAX.</p>
     <div class="booking-layout">
       <form id="room-search" class="booking-form">
         <label>Guests <select name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></label>
         <label>Nights <select name="nights"><option value="1">1 night</option><option value="2" selected>2 nights</option><option value="3">3 nights</option><option value="4">4 nights</option><option value="5">5 nights</option></select></label>
-        <button class="pill dark" type="submit">Find rooms</button>
+        <button class="btn primary" type="submit">Find rooms</button>
       </form>
       <section aria-labelledby="rooms-title">
         <h2 id="rooms-title">Available rooms</h2>
@@ -32,7 +37,7 @@
       </section>
     </div>
     <noscript><p>Turn on JavaScript to try the room search.</p></noscript>
-    <a class="line-link" href="https://github.com/MdNayimIslam/HotelBookingWebsite">View the original GitHub project</a>
+    <a class="link" href="https://github.com/MdNayimIslam/HotelBookingWebsite">View the original GitHub project</a>
   </main>
 </body>
 </html>

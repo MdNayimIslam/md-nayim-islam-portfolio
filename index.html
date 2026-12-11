@@ -3,120 +3,489 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Md Nayim Islam. Selected website projects, paid media, creative production and data science work.">
-  <meta name="theme-color" content="#f7f7f0">
-  <meta property="og:title" content="Md Nayim Islam Portfolio">
-  <meta property="og:description" content="Digital operations, websites, paid campaigns and creative production.">
-  <meta property="og:type" content="website">
   <title>Md Nayim Islam Portfolio</title>
-  <link rel="icon" href="./assets/nayim-portrait.jpg" type="image/jpeg">
+  <meta name="description" content="Md Nayim Islam: web developer, performance marketer and data scientist. WordPress and full-stack builds, Google, Meta and TikTok Ads, and campaign creative for UK healthcare brands. MSc Advanced Data Science (Distinction).">
+  <meta name="theme-color" content="#090b0a">
+  <link rel="canonical" href="https://md-nayim-islam-portfolio.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Md Nayim Islam Portfolio">
+  <meta property="og:description" content="Websites, paid media and data for UK healthcare brands. WordPress, Next.js, Google Ads, Meta Ads, TikTok Ads and campaign creative.">
+  <meta property="og:url" content="https://md-nayim-islam-portfolio.vercel.app/">
+  <meta property="og:image" content="https://md-nayim-islam-portfolio.vercel.app/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <script>document.documentElement.classList.add('js')</script>
   <script src="./app.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Md Nayim Islam","url":"https://md-nayim-islam-portfolio.vercel.app/","image":"https://md-nayim-islam-portfolio.vercel.app/assets/portrait.jpg","jobTitle":"Web Developer, Performance Marketer and Data Scientist","email":"mailto:nayimislam0@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rajshahi","addressCountry":"BD"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Bangor University"},{"@type":"CollegeOrUniversity","name":"Varendra University"}],"sameAs":["https://www.linkedin.com/in/md-nayim-islam-data/","https://github.com/MdNayimIslam"],"knowsAbout":["WordPress","Next.js","Google Ads","Meta Ads","TikTok Ads","Data Science","Machine Learning","Video Editing"]}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">N</span><span>Md Nayim Islam</span></a>
-    <button class="menu plain" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
-    <nav id="navigation" aria-label="Main navigation">
+
+  <header class="header" id="top-bar">
+    <a class="brand" href="#top" aria-label="Md Nayim Islam, back to top"><span class="brand-mark" aria-hidden="true">n</span><span>Md Nayim Islam</span></a>
+    <nav class="nav" id="navigation" aria-label="Main navigation">
+      <a href="#services">Services</a>
       <a href="#work">Work</a>
-      <a href="./demos.html">Demos</a>
-      <a href="#campaigns">Campaigns</a>
-      <a href="#code">Code</a>
+      <a href="#results">Ads &amp; Creative</a>
+      <a href="#products">Products</a>
       <a href="#about">About</a>
+      <a href="./demos.html">Demos</a>
     </nav>
-    <a class="pill header-contact" href="#contact">Get in touch</a>
+    <div class="header-actions">
+      <a class="btn primary small hire" href="#contact">Hire me</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span></button>
+    </div>
   </header>
+
   <main id="main">
-    <section class="hero wrap" id="top" aria-labelledby="intro-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="accent-line"></span> DIGITAL OPERATIONS &amp; CREATIVE</p>
-        <h1 id="intro-title">Md Nayim<br><em>Islam.</em></h1>
-        <p class="hero-description">I build websites and booking workflows, make campaign creative, and measure what happens after the click.</p>
-        <div class="actions"><a class="pill dark" href="./demos.html">Watch my demos</a><a class="line-link" href="#work">Explore client work</a></div>
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="status reveal"><i aria-hidden="true"></i> Available for remote projects &amp; roles</p>
+          <h1 id="hero-title" class="reveal" style="--d:.08s">Md Nayim<br><em>Islam.</em></h1>
+          <p class="hero-lead reveal" style="--d:.16s">
+            I’m a
+            <span class="roles" aria-hidden="true"><span class="on">web developer</span><span>performance marketer</span><span>creative editor</span><span>data scientist</span></span><span class="visually-hidden">web developer, performance marketer, creative editor and data scientist</span>
+            <br>I build <strong>websites and booking systems</strong>, run <strong>Google, Meta and TikTok ads</strong>, make the creative, and measure what happens after the click, for six UK healthcare brands.
+          </p>
+          <div class="actions reveal" style="--d:.24s">
+            <a class="btn primary" href="#work">See my work <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn" href="./demos.html">Watch ad demos</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal" style="--d:.2s">
+          <div class="portrait">
+            <img src="./assets/portrait.jpg" alt="Portrait of Md Nayim Islam" width="1000" height="1095" fetchpriority="high">
+            <div class="portrait-caption"><div><strong>Md Nayim Islam</strong><span>Rajshahi, Bangladesh · Working with UK teams</span></div></div>
+          </div>
+          <div class="float f1"><span class="ico" aria-hidden="true">MSc</span><div><b>Distinction</b><span>Advanced Data Science, Bangor</span></div></div>
+          <div class="float f2"><span class="ico" aria-hidden="true">6</span><div><b>UK clinics</b><span>Web, ads &amp; creative</span></div></div>
+          <div class="float f3"><span class="ico" aria-hidden="true">%</span><div><b>10.33% CTR</b><span>Google Ads, Jul 2026</span></div></div>
+        </div>
       </div>
-      <div class="hero-visual">
-        <img src="./assets/nayim-portrait.jpg" alt="Portrait of Md Nayim Islam" width="1869" height="2048" fetchpriority="high">
-        <div class="hero-caption"><span>Based in Bangladesh</span><span>MSc Advanced Data Science</span></div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>WordPress</span><span>Google Ads</span><span>Meta Ads</span><span>TikTok Ads</span><span>Next.js</span><span>Video editing</span><span>WooCommerce</span><span>Conversion tracking</span><span>Python &amp; ML</span><span>Stripe</span><span>SEO</span><span>Data visualisation</span>
+          <span>WordPress</span><span>Google Ads</span><span>Meta Ads</span><span>TikTok Ads</span><span>Next.js</span><span>Video editing</span><span>WooCommerce</span><span>Conversion tracking</span><span>Python &amp; ML</span><span>Stripe</span><span>SEO</span><span>Data visualisation</span>
+        </div>
       </div>
     </section>
 
-    <section class="wrap section" id="work">
+    <!-- STATS -->
+    <section class="wrap" aria-label="Highlights">
+      <div class="stats reveal">
+        <div class="stat"><b data-count="6">6</b><span>UK healthcare brands supported across web, ads and creative</span></div>
+        <div class="stat"><b data-count="10.33" data-decimals="2">10.33<small>%</small></b><span>Best Google Ads click-through rate on a campaign I supported</span></div>
+        <div class="stat"><b data-count="45">45<small>+</small></b><span>GitHub repositories, from clinic platforms to algorithms</span></div>
+        <div class="stat"><b>2018</b><span>Started in creative design, video and photography</span></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="wrap section" id="services" aria-labelledby="services-title">
       <div class="section-head">
-        <div><p class="eyebrow">CLIENT WORK</p><h2>Web &amp; digital operations.</h2></div>
-        <p>Selected work across six UK healthcare brands, from public-facing pages to the systems behind enquiries and bookings.</p>
+        <div><p class="eyebrow reveal">What I do</p><h2 id="services-title" class="reveal">One person for the <em>whole</em> funnel.</h2></div>
+        <p class="reveal">From the ad someone scrolls past, to the landing page, the booking form and the report that shows what worked. I work across all of it, so nothing gets lost between teams.</p>
       </div>
-      <div class="work-grid">
-        <article class="work-card featured lavender">
-          <img class="work-shot" src="./assets/cannarelief.jpg" alt="Public CannaRelief patient portal sign-in screen" width="1440" height="868" loading="lazy">
-          <div class="card-content"><p class="tag">WordPress · Patient journey</p><h3>CannaRelief</h3><p>Worked on the public site and the route from eligibility enquiry to booking and portal sign-in. The WordPress project includes a public-site theme and separate portal components.</p><div class="card-demo-links"><a class="line-link" href="https://cannarelief.co.uk/">Visit CannaRelief</a><a class="line-link" href="./assets/cannarelief.jpg">View portal preview</a></div></div>
+      <div class="services">
+        <article class="service reveal">
+          <span class="num">01</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2"/></svg>
+          <h3>Web development</h3>
+          <p>Custom WordPress themes and plugins, and full-stack apps when a site needs more.</p>
+          <ul><li>WordPress, PHP, WooCommerce</li><li>Next.js, TypeScript, Prisma</li><li>Booking flows, portals, Stripe</li></ul>
         </article>
-        <article class="work-card featured peach">
-          <div class="split-image"><img src="./assets/mdc-art.jpg" alt="Hair loss consultation advertisement for Manchester Dermatology Clinic" width="1122" height="1402" loading="lazy"><span>Campaign<br>creative</span></div>
-          <div class="card-content"><p class="tag">Paid media · Creative production</p><h3>Manchester Dermatology Clinic</h3><p>Produced short-form ads and static creative for Hydro Facial, hair loss and nail treatment campaigns. Supported Google Ads reporting and the path from service page to booking.</p><div class="card-demo-links"><a class="line-link" href="https://www.manchesterdermatologyclinic.co.uk/hydro-facial">View Hydro Facial landing page</a><a class="line-link" href="./demos.html">Watch campaign videos</a></div></div>
+        <article class="service reveal" style="--d:.06s">
+          <span class="num">02</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+          <h3>Paid media</h3>
+          <p>Search, social and short-form video campaigns set up to bring in bookings, not just clicks.</p>
+          <ul><li>Google Ads search &amp; display</li><li>Meta lead &amp; feed ads</li><li>TikTok Ads</li></ul>
         </article>
-        <article class="work-card compact"><div class="card-content"><p class="tag">WordPress · Paid acquisition</p><h3>ADHD Diagnosis</h3><p>Supported a mobile-first website, adult and child assessment booking flows, lead recovery and conversion reporting. Produced assessment creative for paid campaigns.</p><a class="line-link" href="https://adhddiagnosis.co.uk/adult-adhd-assessment/">View the adult assessment page</a></div></article>
-        <article class="work-card compact"><div class="card-content"><p class="tag">WordPress · Booking</p><h3>ADHD Health</h3><p>Worked on a healthcare site and its appointment booking workflow. The project includes a WordPress theme and a dedicated booking plugin.</p><a class="line-link" href="https://adhdhealth.co.uk/">Visit ADHD Health</a></div></article>
-        <article class="work-card compact"><div class="card-content"><p class="tag">Web support · Digital campaigns</p><h3>Pharma Aesthetics</h3><p>Contributed to digital work for a UK clinic and online pharmacy, supporting customer-facing pages and campaign activity.</p><a class="line-link" href="https://pharma-aesthetics.co.uk/contact-us/">Visit Pharma Aesthetics</a></div></article>
-        <article class="work-card compact"><div class="card-content"><p class="tag">Web support · Digital campaigns</p><h3>Male Clinic</h3><p>Contributed to digital work for a men's health and aesthetics clinic with service pages, enquiries and an online catalogue.</p><div class="card-demo-links"><a class="line-link" href="https://maleclinic.co.uk/">Visit Male Clinic</a><a class="line-link" href="https://maleclinic.co.uk/products/">View product catalogue</a></div></div></article>
+        <article class="service reveal" style="--d:.12s">
+          <span class="num">03</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>
+          <h3>Creative production</h3>
+          <p>Short-form video ads, animated explainers and static ad sets in every placement size.</p>
+          <ul><li>Reels, Shorts &amp; TikTok edits</li><li>Static feed, story &amp; display</li><li>Photography &amp; retouching</li></ul>
+        </article>
+        <article class="service reveal" style="--d:.18s">
+          <span class="num">04</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <h3>Tracking &amp; data</h3>
+          <p>Conversion tracking, lead reconciliation and analysis that shows where the money works.</p>
+          <ul><li>Pixels, tags &amp; conversions</li><li>Lead &amp; booking reconciliation</li><li>Python, pandas, ML</li></ul>
+        </article>
       </div>
     </section>
 
-    <section class="campaign-band" id="campaigns">
-      <div class="wrap section">
+    <!-- CASE STUDIES -->
+    <section class="wrap section" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Selected client work</p><h2 id="work-title" class="reveal">Six UK brands. <em>Built,</em> marketed, measured.</h2></div>
+        <p class="reveal">Most of my client work is for UK private healthcare: clinics where trust, compliance and a fast booking path matter. I build the sites, run the campaigns and make the creative.</p>
+      </div>
+
+      <div class="cases">
+        <article class="case reveal">
+          <div class="case-media">
+            <span class="badge">Patient portal</span>
+            <img src="./assets/cannarelief.jpg" alt="CannaRelief patient portal sign-in screen" width="1440" height="868" loading="lazy">
+          </div>
+          <div class="case-body">
+            <div class="top"><p class="tag">Medical cannabis clinic · UK</p><span class="lock live">Live</span></div>
+            <h3>CannaRelief</h3>
+            <p class="lede">The public website plus a full patient system behind it, from first eligibility check to clinical review and repeat orders.</p>
+            <ul class="did">
+              <li>Built the custom WordPress theme for the public site</li>
+              <li>Developed the Patient Portal plugin: eligibility flow, passwordless sign-in, lead capture, and separate patient, doctor, pharmacy and admin portals</li>
+              <li>Built a Referral Rewards plugin with WooCommerce: patient wallets, order qualification and auditable payouts</li>
+              <li>Release pipeline that packages and checksums every WordPress build in GitHub Actions</li>
+              <li>Paid campaigns across Google, Meta and TikTok</li>
+            </ul>
+            <ul class="chips"><li>WordPress</li><li>PHP 8.3</li><li>WooCommerce</li><li>GitHub Actions</li><li>Google · Meta · TikTok Ads</li></ul>
+            <div class="case-foot"><div class="links"><a class="link" href="https://cannarelief.co.uk/" target="_blank" rel="noopener">cannarelief.co.uk</a></div><span class="tag">Portal v1.54 · Rewards v1.7</span></div>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-media">
+            <span class="badge">Campaign creative</span>
+            <video autoplay muted loop playsinline preload="metadata" poster="./assets/showreel.jpg" aria-label="Montage of campaign videos for Manchester Dermatology Clinic"><source src="./assets/showreel.mp4" type="video/mp4"></video>
+          </div>
+          <div class="case-body">
+            <div class="top"><p class="tag">Dermatology &amp; aesthetics · Manchester</p><span class="lock live">Live</span></div>
+            <h3>Manchester Dermatology Clinic</h3>
+            <p class="lede">Treatment campaigns for Hydro Facial, PRP hair restoration and fungal nail, with the video, static ads and landing pages behind them.</p>
+            <div class="case-metrics">
+              <div><b>11</b><span>Tracked conversions</span></div>
+              <div><b>179</b><span>Clicks</span></div>
+              <div><b>8.46%</b><span>CTR</span></div>
+            </div>
+            <p class="tag">Hydro Facial · Google Ads · September 2026</p>
+            <ul class="did">
+              <li>Edited and animated seven short-form ads for Reels, TikTok and Shorts</li>
+              <li>Ran Google Ads search plus Meta and TikTok campaigns, landing on treatment pages that lead to booking</li>
+              <li>Weekly and monthly reporting on clicks, conversions and cost</li>
+            </ul>
+            <div class="case-foot"><div class="links"><a class="link" href="https://www.manchesterdermatologyclinic.co.uk/" target="_blank" rel="noopener">Visit site</a><a class="link internal" href="./demos.html">Watch the videos</a></div></div>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-media">
+            <span class="badge">Assessment funnel</span>
+            <img src="./assets/adhd-art.jpg" alt="Adult ADHD pre-assessment advertisement" width="1254" height="1254" loading="lazy">
+          </div>
+          <div class="case-body">
+            <div class="top"><p class="tag">ADHD assessment &amp; treatment · UK</p><span class="lock live">Live</span></div>
+            <h3>ADHD Diagnosis</h3>
+            <p class="lede">A mobile-first site for adult and child ADHD assessments, built to turn ad traffic into booked appointments, and to recover the ones that drop off.</p>
+            <div class="case-metrics">
+              <div><b>10.33%</b><span>CTR</span></div>
+              <div><b>196</b><span>Clicks</span></div>
+              <div><b>5</b><span>Tracked conversions</span></div>
+            </div>
+            <p class="tag">Adult ADHD Assessment UK · Google Ads · July 2026</p>
+            <ul class="did">
+              <li>Custom WordPress theme with booking flows, booking-lead recovery, payment support and a privacy centre</li>
+              <li>Conversion measurement, SEO and performance work, plus webhooks to the booking system</li>
+              <li>Meta lead ads (Meta reported a falling cost per result in Oct 2026), an animated explainer and static creative</li>
+            </ul>
+            <div class="case-foot"><div class="links"><a class="link" href="https://adhddiagnosis.co.uk/" target="_blank" rel="noopener">adhddiagnosis.co.uk</a></div><span class="tag">Since March 2025</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="client-grid products">
+        <article class="product reveal">
+          <div class="top"><span class="icon" aria-hidden="true">H</span><span class="lock live">Live</span></div>
+          <p class="tag">ADHD clinic · UK</p>
+          <h3>ADHD Health</h3>
+          <p>A custom theme and my own booking plugin, built so patients can book and pay in one go.</p>
+          <ul class="feat"><li>Stripe or WooCommerce payment</li><li>Automatic sync to Cliniko</li><li>Clinician availability, coupons and reminders</li><li>API and webhooks for other systems</li></ul>
+          <ul class="chips"><li>WordPress</li><li>Stripe</li><li>Cliniko</li><li>Ads</li></ul>
+          <div class="foot"><a class="link" href="https://adhdhealth.co.uk/" target="_blank" rel="noopener">adhdhealth.co.uk</a></div>
+        </article>
+        <article class="product reveal" style="--d:.06s">
+          <div class="top"><span class="icon" aria-hidden="true">P</span><span class="lock live">Live</span></div>
+          <p class="tag">Aesthetics clinic &amp; pharmacy · UK</p>
+          <h3>Pharma Aesthetics</h3>
+          <p>Web and campaigns for the clinic, plus ClinicFlow, a clinic management system I built for it.</p>
+          <ul class="feat"><li>Patients, appointments, forms and clinical notes</li><li>Invoices, payments and audit logs</li><li>Role-based access and Pabau data migration</li><li>Standalone SaaS version with PostgreSQL row-level security</li></ul>
+          <ul class="chips"><li>WordPress Multisite</li><li>PostgreSQL</li><li>PWA</li><li>Ads</li></ul>
+          <div class="foot"><a class="link" href="https://pharma-aesthetics.co.uk/" target="_blank" rel="noopener">pharma-aesthetics.co.uk</a></div>
+        </article>
+        <article class="product reveal" style="--d:.12s">
+          <div class="top"><span class="icon" aria-hidden="true">M</span><span class="lock live">Live</span></div>
+          <p class="tag">Men’s health &amp; aesthetics · UK</p>
+          <h3>Male Clinic</h3>
+          <p>Website support and paid campaigns for a men’s health clinic with service pages, enquiries and an online product catalogue.</p>
+          <ul class="feat"><li>Service and treatment pages</li><li>Enquiry and catalogue journeys</li><li>Google, Meta and TikTok campaigns</li><li>Campaign creative</li></ul>
+          <ul class="chips"><li>WordPress</li><li>Google Ads</li><li>Meta</li><li>TikTok</li></ul>
+          <div class="foot"><a class="link" href="https://maleclinic.co.uk/" target="_blank" rel="noopener">maleclinic.co.uk</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESULTS + CREATIVE -->
+    <section class="band" id="results" aria-labelledby="results-title">
+      <div class="wrap">
         <div class="section-head">
-          <div><p class="eyebrow">PAID MEDIA &amp; CREATIVE</p><h2>Campaigns in practice.</h2></div>
-          <p>Google Ads, Meta Ads and TikTok Ads support, alongside short-form editing, static creative and conversion tracking.</p>
+          <div><p class="eyebrow reveal">Paid media &amp; creative</p><h2 id="results-title" class="reveal">Ads that people <em>actually</em> click.</h2></div>
+          <p class="reveal">Numbers come straight from the platforms’ own dated reports for the named campaigns. I make the creative as well, so I can test the hook, the cut and the offer together.</p>
         </div>
         <div class="results">
-          <article><p class="tag">GOOGLE ADS · SEP 2026</p><h3>Hydro Facial</h3><dl><div><dt>Tracked conversions</dt><dd>11</dd></div><div><dt>Clicks</dt><dd>179</dd></div><div><dt>CTR</dt><dd>8.46%</dd></div></dl></article>
-          <article><p class="tag">GOOGLE ADS · JUL 2026</p><h3>Adult ADHD Assessment UK</h3><dl><div><dt>Tracked conversions</dt><dd>5</dd></div><div><dt>Clicks</dt><dd>196</dd></div><div><dt>CTR</dt><dd>10.33%</dd></div></dl></article>
+          <article class="result reveal">
+            <div><p class="tag">Google Ads · Sep 2026</p><h3>Hydro Facial</h3><p class="client">Manchester Dermatology Clinic</p></div>
+            <dl><div><dd data-count="11">11</dd><dt>Conversions</dt></div><div><dd data-count="179">179</dd><dt>Clicks</dt></div><div><dd>8.46%</dd><dt>CTR</dt></div></dl>
+            <div class="bar" aria-hidden="true"><i style="--w:82%"></i></div>
+            <p class="src">Source: Google Ads monthly summary, 5 Oct 2026. Weekly snapshot (28 Sep): 4 conversions, 55 clicks, 10.19% CTR.</p>
+          </article>
+          <article class="result reveal" style="--d:.06s">
+            <div><p class="tag">Google Ads · Jul 2026</p><h3>Adult ADHD Assessment UK</h3><p class="client">ADHD Diagnosis</p></div>
+            <dl><div><dd data-count="5">5</dd><dt>Conversions</dt></div><div><dd data-count="196">196</dd><dt>Clicks</dt></div><div><dd>10.33%</dd><dt>CTR</dt></div></dl>
+            <div class="bar" aria-hidden="true"><i style="--w:100%"></i></div>
+            <p class="src">Source: Google Ads monthly summary, 3 Aug 2026.</p>
+          </article>
+          <article class="result meta reveal" style="--d:.12s">
+            <div><p class="tag">Meta Ads · Oct 2026</p><h3>Adult ADHD Form Lead</h3><p class="client">ADHD Diagnosis</p></div>
+            <p>Meta flagged a <strong>falling cost per result</strong> on this lead-form ad, meaning each lead was getting cheaper as the campaign ran.</p>
+            <p class="src">Source: Meta for Business performance notification, 23 Oct 2026.</p>
+          </article>
         </div>
-        <p class="results-note">Campaign-level figures from dated Google Ads summaries. Meta also reported a decrease in cost per result for the Adult ADHD Form Lead ad in October 2026.</p>
-        <div class="media-grid">
-          <figure><video controls preload="none" playsinline poster="./assets/hydro-facial.jpg" aria-label="Hydro Facial campaign video"><source src="./assets/hydro-facial.mp4" type="video/mp4"></video><figcaption><strong>Hydro Facial</strong><span>Branded short-form ad</span></figcaption></figure>
-          <figure><video controls preload="none" playsinline poster="./assets/prp.jpg" aria-label="PRP hair campaign video"><source src="./assets/prp.mp4" type="video/mp4"></video><figcaption><strong>PRP for Hair</strong><span>Animated campaign hook</span></figcaption></figure>
-          <figure><a href="./assets/mic-feed.jpg" class="creative-image"><img src="./assets/mic-feed.jpg" alt="One kit. Two voices. Wireless microphone concept advertisement" width="1440" height="1800" loading="lazy"></a><figcaption><strong>Wireless microphone kit</strong><span>Product advertising concept</span></figcaption></figure>
+        <div class="channels">
+          <div class="channel reveal" style="--c:#4285f4"><h4><i></i>Google Ads</h4><p>Search, display and conversion tracking for treatment and assessment campaigns.</p></div>
+          <div class="channel reveal" style="--c:#7fa7ff;--d:.05s"><h4><i></i>Meta Ads</h4><p>Facebook and Instagram lead forms, feed, story and Reels placements.</p></div>
+          <div class="channel reveal" style="--c:#ff3b6b;--d:.1s"><h4><i></i>TikTok Ads</h4><p>Vertical video built to stop the scroll in the first two seconds.</p></div>
+          <div class="channel reveal" style="--c:var(--accent);--d:.15s"><h4><i></i>Measurement</h4><p>Pixels, tags and lead reconciliation so reported conversions match real bookings.</p></div>
         </div>
-        <div class="actions campaign-actions"><a class="pill" href="./demos.html">See all videos and images</a><a class="line-link" href="./assets/ad-performance.pdf">Read the results report</a></div>
-        <div class="case-links">
-          <details><summary>See the ADHD explainer and static ad</summary><div class="extra-media"><video controls playsinline preload="none" poster="./assets/adhd-explainer.jpg" aria-label="ADHD Diagnosis animated explainer"><source src="./assets/adhd-explainer.mp4" type="video/mp4"></video><a href="./assets/adhd-art.jpg"><img src="./assets/adhd-art.jpg" alt="Adult ADHD pre-assessment ad" width="1254" height="1254" loading="lazy"></a></div></details>
+
+        <div class="reels">
+          <a class="reel reveal" href="./assets/hydro-facial.mp4" data-media="video" data-title="Hydro Facial" data-brand="Manchester Dermatology Clinic" data-desc="Brand-led treatment video with a clear booking prompt.">
+            <img src="./assets/hydro-facial.jpg" alt="" loading="lazy"><span class="dur">0:29</span><span class="play" aria-hidden="true"></span>
+            <span class="cap"><strong>Hydro Facial</strong><span>Branded short-form ad</span></span>
+          </a>
+          <a class="reel reveal" style="--d:.05s" href="./assets/prp.mp4" data-media="video" data-title="PRP Hair animated hook" data-brand="Manchester Dermatology Clinic" data-desc="A visual hook leading into a short explanation of the service.">
+            <img src="./assets/prp.jpg" alt="" loading="lazy"><span class="dur">0:28</span><span class="play" aria-hidden="true"></span>
+            <span class="cap"><strong>PRP for Hair</strong><span>Animated campaign hook</span></span>
+          </a>
+          <a class="reel reveal" style="--d:.1s" href="./assets/fungal-nail.mp4" data-media="video" data-title="Fungal Nail treatment ad" data-brand="Manchester Dermatology Clinic" data-desc="A short-form campaign video pairing captions with treatment footage.">
+            <img src="./assets/fungal-nail.jpg" alt="" loading="lazy"><span class="dur">0:34</span><span class="play" aria-hidden="true"></span>
+            <span class="cap"><strong>Fungal Nail</strong><span>Captioned treatment ad</span></span>
+          </a>
+          <a class="reel reveal" style="--d:.15s" href="./assets/hydro-journey.mp4" data-media="video" data-title="Hydro Facial client journey" data-brand="Manchester Dermatology Clinic" data-desc="A customer-led edit following the visit from arrival to treatment.">
+            <img src="./assets/hydro-journey.jpg" alt="" loading="lazy"><span class="dur">0:29</span><span class="play" aria-hidden="true"></span>
+            <span class="cap"><strong>Client journey</strong><span>UGC-style edit</span></span>
+          </a>
+          <a class="reel reveal" style="--d:.2s" href="./assets/adhd-explainer.mp4" data-media="video" data-title="ADHD Diagnosis explainer" data-brand="ADHD Diagnosis" data-desc="An animated explainer designed around the assessment journey.">
+            <img src="./assets/creative/child-adhd.jpg" alt="" loading="lazy"><span class="dur">0:55</span><span class="play" aria-hidden="true"></span>
+            <span class="cap"><strong>ADHD explainer</strong><span>Animated explainer</span></span>
+          </a>
+        </div>
+        <div class="cta-row"><a class="btn primary" href="./demos.html">Open the full creative library <span class="arrow" aria-hidden="true">↗</span></a><a class="link" href="./assets/ad-performance.pdf" target="_blank" rel="noopener">Ad performance report (PDF)</a></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="wrap section" id="products" aria-labelledby="products-title">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Products &amp; platforms</p><h2 id="products-title" class="reveal">Things I’ve <em>engineered.</em></h2></div>
+        <p class="reveal">Beyond client sites, I build full products: SaaS platforms, CRMs and payment systems, with tests, audit logs and proper security. Most of the code is in private repositories; ask me for a walkthrough.</p>
+      </div>
+      <div class="products">
+        <article class="product wide reveal">
+          <div class="top"><span class="icon" aria-hidden="true">P</span><span class="lock">Private repo</span></div>
+          <h3>Portal OS</h3>
+          <p>A multi-tenant SaaS platform for clinics: bookings, invoices, forms, messaging and subscriptions, with each clinic’s data kept apart.</p>
+          <ul class="feat"><li>Next.js web app, NestJS API, PostgreSQL &amp; Prisma</li><li>Stripe subscriptions with dunning and grace periods</li><li>Playwright tests for tenant isolation and permissions</li><li>NHS dm+d medicine catalogue import</li></ul>
+          <ul class="chips"><li>TypeScript</li><li>NestJS</li><li>Docker</li><li>Playwright</li></ul>
+        </article>
+        <article class="product wide reveal" style="--d:.06s">
+          <div class="top"><span class="icon" aria-hidden="true">C</span><span class="lock">Private repo</span></div>
+          <h3>CRM Pro</h3>
+          <p>A multi-company omnichannel CRM for leads, pipelines, conversations, appointments, ad attribution and automations.</p>
+          <ul class="feat"><li>Revenue, pipeline and attribution dashboards</li><li>Drag-and-drop pipelines, tasks and inbox</li><li>Hashed passwords, secure sessions, audit log</li><li>Runs on Cloudflare Workers with D1</li></ul>
+          <ul class="chips"><li>Next.js</li><li>Drizzle</li><li>Cloudflare</li><li>WordPress plugin</li></ul>
+        </article>
+        <article class="product reveal">
+          <div class="top"><span class="icon" aria-hidden="true">S</span><span class="lock">Private repo</span></div>
+          <h3>Split Pay</h3>
+          <p>Payment plans for UK healthcare: eligibility and affordability checks, customer accounts, a partner portal and admin tools.</p>
+          <ul class="feat"><li>Stripe Connect and saved-card instalments</li><li>Idempotent webhooks and a locked ledger</li><li>Sandbox only until regulatory review</li></ul>
+          <ul class="chips"><li>Next.js</li><li>Prisma</li><li>Stripe</li></ul>
+        </article>
+        <article class="product reveal" style="--d:.06s">
+          <div class="top"><span class="icon" aria-hidden="true">E</span><span class="lock live">Live demo</span></div>
+          <h3>Commerce Platform</h3>
+          <p>An e-commerce operating system for a Bangladesh store: English/Bengali storefront, admin, apps and an AI assistant.</p>
+          <ul class="feat"><li>Catalogue, inventory, orders, delivery, accounts</li><li>bKash, Nagad and courier adapters</li><li>Expo mobile app and Electron desktop app</li></ul>
+          <ul class="chips"><li>Next.js 16</li><li>Expo</li><li>Drizzle</li></ul>
+          <div class="foot"><a class="link" href="https://commerce-platform-pearl.vercel.app/bn" target="_blank" rel="noopener">Open live demo</a></div>
+        </article>
+        <article class="product reveal" style="--d:.12s">
+          <div class="top"><span class="icon" aria-hidden="true">T</span><span class="lock">Private repo</span></div>
+          <h3>TradePilot AI</h3>
+          <p>A trading-automation platform with a visual bot builder, backtesting and paper trading, built around a strict risk engine.</p>
+          <ul class="feat"><li>16 strategies, 25+ pre-trade risk checks</li><li>No-lookahead backtests, Monte Carlo drawdowns</li><li>Leakage-safe ML signal filter</li></ul>
+          <ul class="chips"><li>Next.js</li><li>Prisma</li><li>Python</li></ul>
+        </article>
+        <article class="product reveal">
+          <div class="top"><span class="icon" aria-hidden="true">B</span><span class="lock">Private repo</span></div>
+          <h3>Blackhold</h3>
+          <p>An offline-first workspace for defensive security assessment of code, apps and websites the owner is authorised to check.</p>
+          <ul class="feat"><li>Read-only checks in an isolated parser process</li><li>Two-step sign-in and role-based access</li></ul>
+          <ul class="chips"><li>Python</li><li>TypeScript</li><li>Supabase</li></ul>
+        </article>
+        <article class="product reveal" style="--d:.06s">
+          <div class="top"><span class="icon" aria-hidden="true">A</span><span class="lock">Private repo</span></div>
+          <h3>PLAB Academy</h3>
+          <p>A learning platform front end for PLAB and resuscitation courses, with dashboard, calendar, cart and messaging.</p>
+          <ul class="chips"><li>HTML/CSS/JS</li><li>Firebase</li></ul>
+        </article>
+        <article class="product reveal" style="--d:.12s">
+          <div class="top"><span class="icon" aria-hidden="true">D</span><span class="lock">Private repo</span></div>
+          <h3>Online Dermatologist</h3>
+          <p>A WordPress theme for an online dermatology service: booking, pricing, condition pages and SEO helpers.</p>
+          <ul class="chips"><li>WordPress</li><li>PHP</li><li>SEO</li></ul>
+        </article>
+      </div>
+
+      <div class="research">
+        <article class="reveal"><p class="tag">MSc dissertation · Python</p><h4>Mental health prediction with ML</h4><p>Six scikit-learn classifiers compared on 825 survey responses, with an honest look at oversampling leakage.</p><a class="link" href="https://github.com/MdNayimIslam/mental-health-quarantine-ml" target="_blank" rel="noopener">Source</a></article>
+        <article class="reveal" style="--d:.05s"><p class="tag">C++ · MPI · OpenMP</p><h4>Parallel image rendering</h4><p>A serial renderer rebuilt with Pthreads, OpenMP, MPI and hybrid MPI–OpenMP, then benchmarked.</p><a class="link" href="https://github.com/MdNayimIslam/Computer-Graphics-OpenGL" target="_blank" rel="noopener">Graphics source</a></article>
+        <article class="reveal" style="--d:.1s"><p class="tag">BSc project · PHP · MySQL</p><h4>Hotel booking website</h4><p>Room search, booking and admin workflows with AJAX. Try the interactive sample.</p><a class="link internal" href="./booking-demo.html">Try the demo</a></article>
+        <article class="reveal" style="--d:.15s"><p class="tag">Data visualisation</p><h4>Global Burden of Disease</h4><p>25,704 records explored to compare mortality across demographic groups, for Information Visualisation.</p><a class="link" href="https://github.com/MdNayimIslam?tab=repositories" target="_blank" rel="noopener">All repositories</a></article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="wrap section" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">About</p><h2 id="about-title" class="reveal">Design, code <em>and</em> data.</h2></div>
+        <p class="reveal">I started as a creative visualiser in Dhaka, studied computer science, then took an MSc in Advanced Data Science in the UK. Now I bring all three to healthcare brands that need one person who can see the whole picture.</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <p class="col-title reveal">Experience</p>
+          <ol class="timeline">
+            <li class="now reveal">
+              <p class="when">Mar 2025 — Present · Remote</p>
+              <h3>Digital Operations &amp; Technical Support</h3>
+              <p class="org">Health Home Ltd, United Kingdom</p>
+              <p class="desc">Started on the ADHD Diagnosis service in March 2025; the role moved to Health Home Ltd when it was set up in June 2025.</p>
+              <ul><li>Maintain and fix websites, booking forms, CRM workflows and connected systems</li><li>Reconcile lead and booking records and check that fixes actually work</li><li>Web builds, paid campaigns and creative across the group’s healthcare brands</li></ul>
+            </li>
+            <li class="reveal">
+              <p class="when">Jan 2024 — Feb 2025</p>
+              <h3>MSc Advanced Data Science</h3>
+              <p class="org">Bangor University, Wales, UK</p>
+              <p class="desc">Applied machine learning, GPU and distributed programming, NLP and information visualisation.</p>
+            </li>
+            <li class="reveal">
+              <p class="when">Jun 2018 — Dec 2019</p>
+              <h3>Assistant Creative Visualizer</h3>
+              <p class="org">Playmakers Ltd, Dhaka</p>
+              <ul><li>Logos, product illustrations, web graphics, posters and presentations</li><li>Advised clients on how to reach their audience</li><li>Photography and video for events</li></ul>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <p class="col-title reveal">Education</p>
+          <div class="edu">
+            <article class="reveal">
+              <div><h3>MSc Advanced Data Science</h3><p class="org">Bangor University, UK · 2024–2025</p></div>
+              <div class="grade"><b>Distinction</b><span>180 UK credits</span></div>
+              <div class="marks"><span>GPU &amp; Distributed Programming 88</span><span>Data Science 86</span><span>Research Methods 77</span><span>Information Visualisation 77</span><span>NLP 75</span><span>Dissertation 73</span></div>
+            </article>
+            <article class="reveal">
+              <div><h3>BSc Computer Science &amp; Engineering</h3><p class="org">Varendra University, Rajshahi · 2019–2023</p></div>
+              <div class="grade"><b>3.80</b><span>CGPA / 4.00</span></div>
+              <div class="marks"><span>A+ Artificial Intelligence</span><span>A+ Parallel &amp; Distributed Systems Lab</span><span>A+ Advanced DBMS</span></div>
+            </article>
+            <article class="reveal">
+              <div><h3>Diploma in Engineering, Telecommunication</h3><p class="org">Shariatpur Polytechnic Institute · 2015–2019</p></div>
+              <div class="grade"><b>3.14</b><span>CGPA / 4.00</span></div>
+            </article>
+            <article class="reveal">
+              <div><h3>SSC (Vocational), Civil Construction</h3><p class="org">Technical Training Centre, Rajshahi · 2015</p></div>
+              <div class="grade"><b>4.64</b><span>GPA / 5.00</span></div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="wrap section" id="code">
-      <div class="section-head"><div><p class="eyebrow">ENGINEERING &amp; RESEARCH</p><h2>Selected code projects.</h2></div><a class="line-link" href="https://github.com/MdNayimIslam?tab=repositories">Browse public repositories</a></div>
-      <div class="code-grid">
-        <article><p class="tag">Python · scikit-learn · Jupyter</p><h3>Mental health prediction</h3><p>MSc dissertation comparing six classifiers on quarantine survey data. The repository documents an oversampling leakage issue and how a leakage-safe evaluation should address it.</p><a class="line-link" href="https://github.com/MdNayimIslam/mental-health-quarantine-ml">View project source</a></article>
-        <article><p class="tag">PHP · MySQL · JavaScript</p><h3>Hotel booking website</h3><p>BSc final project with room search, booking, and administrative workflows. JavaScript and AJAX support the booking interface, with PHP and MySQL behind it.</p><div class="card-demo-links"><a class="line-link" href="./booking-demo.html">Try the booking demo</a><a class="line-link" href="https://github.com/MdNayimIslam/HotelBookingWebsite">View project source</a></div></article>
-        <article><p class="tag">C++ · OpenGL</p><h3>Computer graphics</h3><p>University graphics projects in C++ and OpenGL. At Bangor, I also benchmarked a C++ renderer using Pthreads, OpenMP, MPI and hybrid parallelism.</p><a class="line-link" href="https://github.com/MdNayimIslam/Computer-Graphics-OpenGL">View graphics source</a></article>
-        <article><p class="tag">TypeScript · Product prototypes</p><h3>Commerce and CRM</h3><p>Explored storefronts, inventory and mobile experiences in a commerce prototype, and dashboards, attribution and workflow automation in a CRM project.</p></article>
-      </div>
-    </section>
-
-    <section class="wrap section about" id="about">
-      <div><p class="eyebrow">BACKGROUND</p><h2>Across design,<br>technology and data.</h2><p>My UK healthcare work at Health Home Ltd combined technical support, website delivery, campaign creative and reporting. Earlier, I worked as an Assistant Creative Visualizer at Playmakers Ltd and developed hands-on photography experience.</p></div>
-      <div class="credentials">
-        <article><p class="tag">BANGOR UNIVERSITY · 2024–2025</p><h3>MSc Advanced Data Science</h3><p>Distinction · GPU &amp; Distributed Programming 88% · Data Science 86% · Dissertation 73%</p></article>
-        <article><p class="tag">VARENDRA UNIVERSITY · 2019–2023</p><h3>BSc Computer Science and Engineering</h3><p>CGPA 3.80/4.00</p></article>
-        <article><p class="tag">SHARIATPUR POLYTECHNIC INSTITUTE · 2015–2019</p><h3>Diploma in Engineering</h3><p>Telecommunication Technology</p></article>
+    <!-- SKILLS -->
+    <section class="wrap section" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Toolbox</p><h2 id="skills-title" class="reveal">The <em>stack</em> I work in.</h2></div>
+        <p class="reveal">Bengali (native) and English (academic and professional). Comfortable working async with UK teams across time zones.</p>
       </div>
       <div class="skills">
-        <article><h3>Web &amp; operations</h3><p>WordPress, PHP, JavaScript, SQL, CRM and booking workflows, functional QA</p></article>
-        <article><h3>Growth &amp; creative</h3><p>Google Ads, Meta Ads, TikTok Ads, analytics, SEO, photography and video editing</p></article>
-        <article><h3>Data &amp; engineering</h3><p>Python, pandas, scikit-learn, C++, MPI, OpenMP, dashboards and data visualisation</p></article>
+        <div class="skill-group reveal"><h3>Web &amp; product <span>01</span></h3><ul class="chips"><li>WordPress</li><li>PHP</li><li>WooCommerce</li><li>JavaScript</li><li>TypeScript</li><li>Next.js</li><li>React</li><li>Node.js</li><li>MySQL</li><li>PostgreSQL</li><li>Prisma</li><li>Stripe</li><li>Firebase</li><li>Docker</li><li>Git &amp; GitHub Actions</li><li>Vercel</li></ul></div>
+        <div class="skill-group reveal" style="--d:.06s"><h3>Marketing &amp; creative <span>02</span></h3><ul class="chips"><li>Google Ads</li><li>Meta Ads</li><li>TikTok Ads</li><li>Pixels &amp; tags</li><li>Conversion tracking</li><li>SEO</li><li>Landing pages</li><li>Video editing</li><li>Motion graphics</li><li>Graphic design</li><li>Static ad sets</li><li>Photography</li><li>CRM workflows</li></ul></div>
+        <div class="skill-group reveal" style="--d:.12s"><h3>Data &amp; engineering <span>03</span></h3><ul class="chips"><li>Python</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>NLTK</li><li>Jupyter</li><li>C / C++</li><li>OpenMP</li><li>MPI</li><li>Pthreads</li><li>SQL</li><li>Data visualisation</li><li>Excel &amp; Google Sheets</li></ul></div>
       </div>
     </section>
 
-    <section class="contact wrap" id="contact">
-      <div><p class="eyebrow">CONTACT</p><h2>Let’s talk about your project.</h2><p>Open to content, digital operations and web work, including remote roles.</p></div>
-      <div class="actions"><a class="pill dark" href="mailto:nayimislam0@gmail.com">Email me</a><a class="line-link" href="https://www.linkedin.com/in/md-nayim-islam-data/">LinkedIn</a></div>
+    <!-- CERTIFICATES -->
+    <section class="wrap section" id="awards" aria-labelledby="awards-title">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Awards &amp; certificates</p><h2 id="awards-title" class="reveal">Along the <em>way.</em></h2></div>
+      </div>
+      <div class="certs">
+        <a class="cert reveal" href="./assets/certs/contest-2021.jpg" data-media="image" data-title="Intra-University Programming Contest 2021" data-brand="Varendra University, Dept. of CSE" data-desc="Team Data Pirates received an honorary position.">
+          <div class="img"><img src="./assets/certs/contest-2021.jpg" alt="" loading="lazy"></div>
+          <div class="txt"><p class="tag">Varendra University · 2021</p><h3>Intra-University Programming Contest</h3><p>Honorary position with team Data Pirates</p></div>
+        </a>
+        <a class="cert reveal" style="--d:.06s" href="./assets/certs/it-quiz-2022.jpg" data-media="image" data-title="IT Quiz 2022" data-brand="Varendra University, Dept. of CSE" data-desc="Certificate of appreciation for participating.">
+          <div class="img"><img src="./assets/certs/it-quiz-2022.jpg" alt="" loading="lazy"></div>
+          <div class="txt"><p class="tag">Varendra University · 2022</p><h3>IT Quiz 2022</h3><p>Certificate of appreciation</p></div>
+        </a>
+        <a class="cert reveal" style="--d:.12s" href="./assets/certs/sololearn-cpp.jpg" data-media="image" data-title="C++ course" data-brand="SoloLearn" data-desc="Course completion certificate, issued 25 October 2020.">
+          <div class="img"><img src="./assets/certs/sololearn-cpp.jpg" alt="" loading="lazy"></div>
+          <div class="txt"><p class="tag">SoloLearn · 2020</p><h3>C++ course</h3><p>Course completed</p></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-card reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title" style="margin-top:22px">Let’s build your <em>next</em> launch.</h2>
+        <p>A clinic website, a booking system, a campaign that needs better creative, or a full-time remote role. Tell me what you’re working on.</p>
+        <div class="contact-grid">
+          <a class="contact-item" href="mailto:nayimislam0@gmail.com"><span>Email</span><strong>nayimislam0@gmail.com</strong></a>
+          <a class="contact-item" href="https://www.linkedin.com/in/md-nayim-islam-data/" target="_blank" rel="noopener"><span>LinkedIn</span><strong>md-nayim-islam-data</strong></a>
+          <a class="contact-item" href="https://github.com/MdNayimIslam" target="_blank" rel="noopener"><span>GitHub</span><strong>MdNayimIslam</strong></a>
+        </div>
+        <div class="copy"><a class="btn primary" href="mailto:nayimislam0@gmail.com?subject=Project%20enquiry">Start a project <span class="arrow" aria-hidden="true">↗</span></a><button class="btn" type="button" data-copy="nayimislam0@gmail.com">Copy email</button><span class="toast" role="status" aria-live="polite"></span></div>
+      </div>
     </section>
   </main>
-  <footer class="wrap footer"><span>Md Nayim Islam</span><a href="#top">Back to top</a></footer>
+
+  <dialog id="media-dialog" aria-labelledby="media-title">
+    <div class="media-dialog-head">
+      <div><p class="tag" id="media-brand"></p><h2 id="media-title"></h2></div>
+      <form method="dialog"><button class="btn small" type="submit" autofocus>Close</button></form>
+    </div>
+    <div id="media-stage"></div>
+    <p id="media-description"></p>
+    <a id="media-original" class="link" href="./demos.html" target="_blank" rel="noopener">Open original file</a>
+  </dialog>
+
+  <footer class="wrap footer">
+    <span>© <span data-year>2026</span> Md Nayim Islam. Built by hand.</span>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="./demos.html">Demos</a><a href="https://github.com/MdNayimIslam" target="_blank" rel="noopener">GitHub</a><a href="#top">Back to top ↑</a></nav>
+  </footer>
 </body>
 </html>
