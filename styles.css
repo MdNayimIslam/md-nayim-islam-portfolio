@@ -519,3 +519,17 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
 .case-foot .links .link[data-media]::after, .product .foot .link[data-media]::after { content: "▶"; font-size: .7em; }
 @media (max-width: 900px) { .tours { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .tours { grid-template-columns: 1fr; } }
+
+/* ---------- Ad concepts + trailer button ---------- */
+.results { grid-template-columns: repeat(2, 1fr); }
+.concepts-head { margin-top: 120px; }
+.adreels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.statics { margin-top: 14px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.static { display: block; aspect-ratio: 1; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); background: #000; }
+.static img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.static:hover img { transform: scale(1.04); }
+.play-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); position: relative; flex: none; }
+.play-dot::after { content: ""; position: absolute; left: 8px; top: 6px; border-left: 8px solid #0a0c0b; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.btn:has(.play-dot) { gap: 10px; }
+@media (max-width: 1180px) { .adreels, .statics { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .results { grid-template-columns: 1fr; } .adreels, .statics { grid-template-columns: repeat(2, 1fr); } .concepts-head { margin-top: 80px; } }

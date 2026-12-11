@@ -12,7 +12,7 @@ Live: https://md-nayim-islam-portfolio.vercel.app
 
 ## Stack
 
-Plain HTML, CSS and JavaScript with no build step. Vercel serves the project root (`vercel.json`). Fonts: Inter Tight, Instrument Serif and JetBrains Mono from Google Fonts.
+Plain HTML, CSS and JavaScript with no build step. Vercel serves the project root (`vercel.json`). Fonts: Inter Tight, Instrument Serif and JetBrains Mono, self-hosted in `assets/fonts`.
 
 ## Local preview
 
@@ -24,5 +24,7 @@ Then open http://localhost:8107.
 
 ## Content notes
 
-- Campaign figures are transcribed from dated Google Ads summaries and a Meta notification, and describe only the named campaigns and periods.
+- Campaign figures come from dated Google Ads summaries, Google Ads account data and a Meta notification, and describe only the named campaigns and periods.
+- `assets/trailers/`: a 24-second trailer per client site plus a 30-second portfolio trailer. Facts and prices on screen were taken from each live site in December 2026; the soundtracks are synthesised.
+- `assets/ads/`: ad concepts per client (15-second 9:16 motion ad, feed 1:1, story 9:16 and Google Display 1200×628), built from each site's live offer. They are concepts and carry no results.
 - Private repositories are described but not linked. Public projects link to their GitHub repositories.
