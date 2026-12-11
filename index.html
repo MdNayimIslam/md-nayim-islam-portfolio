@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -14,9 +14,8 @@
   <meta property="og:image" content="https://md-nayim-islam-portfolio.vercel.app/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="./app.js" defer></script>
@@ -28,7 +27,7 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="header" id="top-bar">
-    <a class="brand" href="#top" aria-label="Md Nayim Islam, back to top"><span class="brand-mark" aria-hidden="true">n</span><span>Md Nayim Islam</span></a>
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">n</span><span>Md Nayim Islam</span></a>
     <nav class="nav" id="navigation" aria-label="Main navigation">
       <a href="#services">Services</a>
       <a href="#work">Work</a>
@@ -63,7 +62,7 @@
         </div>
         <div class="hero-visual reveal" style="--d:.2s">
           <div class="portrait">
-            <img src="./assets/portrait.jpg" alt="Portrait of Md Nayim Islam" width="1000" height="1095" fetchpriority="high">
+            <img src="./assets/thumbs/portrait-1000.webp" srcset="./assets/thumbs/portrait-600.webp 600w, ./assets/thumbs/portrait-1000.webp 1000w" sizes="(max-width: 900px) min(92vw, 460px), 500px" alt="Portrait of Md Nayim Islam" width="1000" height="1095" fetchpriority="high">
             <div class="portrait-caption"><div><strong>Md Nayim Islam</strong><span>Rajshahi, Bangladesh · Working with UK teams</span></div></div>
           </div>
           <div class="float f1"><span class="ico" aria-hidden="true">MSc</span><div><b>Distinction</b><span>Advanced Data Science, Bangor</span></div></div>
@@ -138,7 +137,7 @@
         <article class="case reveal">
           <div class="case-media">
             <span class="badge">Patient portal</span>
-            <img src="./assets/cannarelief.jpg" alt="CannaRelief patient portal sign-in screen" width="1440" height="868" loading="lazy">
+            <img width="720" height="434" src="./assets/thumbs/cannarelief-720.webp" alt="CannaRelief patient portal sign-in screen" loading="lazy">
           </div>
           <div class="case-body">
             <div class="top"><p class="tag">Medical cannabis clinic · UK</p><span class="lock live">Live</span></div>
@@ -159,7 +158,7 @@
         <article class="case reveal">
           <div class="case-media">
             <span class="badge">Campaign creative</span>
-            <video autoplay muted loop playsinline preload="metadata" poster="./assets/showreel.jpg" aria-label="Montage of campaign videos for Manchester Dermatology Clinic"><source src="./assets/showreel.mp4" type="video/mp4"></video>
+            <video autoplay muted loop playsinline preload="metadata" poster="./assets/thumbs/showreel-720.webp" aria-label="Montage of campaign videos for Manchester Dermatology Clinic"><source src="./assets/showreel.mp4" type="video/mp4"></video>
           </div>
           <div class="case-body">
             <div class="top"><p class="tag">Dermatology &amp; aesthetics · Manchester</p><span class="lock live">Live</span></div>
@@ -183,7 +182,7 @@
         <article class="case reveal">
           <div class="case-media">
             <span class="badge">Assessment funnel</span>
-            <img src="./assets/adhd-art.jpg" alt="Adult ADHD pre-assessment advertisement" width="1254" height="1254" loading="lazy">
+            <img width="720" height="720" src="./assets/thumbs/adhd-art-720.webp" alt="Adult ADHD pre-assessment advertisement" loading="lazy">
           </div>
           <div class="case-body">
             <div class="top"><p class="tag">ADHD assessment &amp; treatment · UK</p><span class="lock live">Live</span></div>
@@ -241,27 +240,27 @@
       </div>
       <div class="tours">
         <a class="tour reveal" style="--d:0.00s" href="./assets/tours/cannarelief.mp4" data-media="video" data-title="CannaRelief: website tour" data-brand="cannarelief.co.uk" data-desc="A scroll-through overview of the homepage and key pages of cannarelief.co.uk.">
-          <div class="thumb"><img src="./assets/tours/cannarelief.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:25</span></div>
+          <div class="thumb"><img width="720" height="405" src="./assets/thumbs/tours-cannarelief-720.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:25</span></div>
           <div class="txt"><div><p class="tag">Medical cannabis clinic</p><h3>CannaRelief</h3></div><span class="go">Watch tour</span></div>
         </a>
         <a class="tour reveal" style="--d:0.06s" href="./assets/tours/mdc.mp4" data-media="video" data-title="Manchester Dermatology Clinic: website tour" data-brand="manchesterdermatologyclinic.co.uk" data-desc="A scroll-through overview of the homepage and key pages of manchesterdermatologyclinic.co.uk.">
-          <div class="thumb"><img src="./assets/tours/mdc.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:24</span></div>
+          <div class="thumb"><img width="720" height="405" src="./assets/thumbs/tours-mdc-720.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:24</span></div>
           <div class="txt"><div><p class="tag">Dermatology &amp; aesthetics</p><h3>Manchester Dermatology Clinic</h3></div><span class="go">Watch tour</span></div>
         </a>
         <a class="tour reveal" style="--d:0.12s" href="./assets/tours/adhddiagnosis.mp4" data-media="video" data-title="ADHD Diagnosis: website tour" data-brand="adhddiagnosis.co.uk" data-desc="A scroll-through overview of the homepage and key pages of adhddiagnosis.co.uk.">
-          <div class="thumb"><img src="./assets/tours/adhddiagnosis.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:24</span></div>
+          <div class="thumb"><img width="720" height="405" src="./assets/thumbs/tours-adhddiagnosis-720.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:24</span></div>
           <div class="txt"><div><p class="tag">ADHD assessment &amp; treatment</p><h3>ADHD Diagnosis</h3></div><span class="go">Watch tour</span></div>
         </a>
         <a class="tour reveal" style="--d:0.00s" href="./assets/tours/adhdhealth.mp4" data-media="video" data-title="ADHD Health: website tour" data-brand="adhdhealth.co.uk" data-desc="A scroll-through overview of the homepage and key pages of adhdhealth.co.uk.">
-          <div class="thumb"><img src="./assets/tours/adhdhealth.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:28</span></div>
+          <div class="thumb"><img width="720" height="405" src="./assets/thumbs/tours-adhdhealth-720.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:28</span></div>
           <div class="txt"><div><p class="tag">Online ADHD clinic</p><h3>ADHD Health</h3></div><span class="go">Watch tour</span></div>
         </a>
         <a class="tour reveal" style="--d:0.06s" href="./assets/tours/pharma.mp4" data-media="video" data-title="Pharma Aesthetics: website tour" data-brand="pharma-aesthetics.co.uk" data-desc="A scroll-through overview of the homepage and key pages of pharma-aesthetics.co.uk.">
-          <div class="thumb"><img src="./assets/tours/pharma.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:19</span></div>
+          <div class="thumb"><img width="720" height="405" src="./assets/thumbs/tours-pharma-720.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:19</span></div>
           <div class="txt"><div><p class="tag">Private clinic &amp; online pharmacy</p><h3>Pharma Aesthetics</h3></div><span class="go">Watch tour</span></div>
         </a>
         <a class="tour reveal" style="--d:0.12s" href="./assets/tours/maleclinic.mp4" data-media="video" data-title="Male Clinic: website tour" data-brand="maleclinic.co.uk" data-desc="A scroll-through overview of the homepage and key pages of maleclinic.co.uk.">
-          <div class="thumb"><img src="./assets/tours/maleclinic.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:23</span></div>
+          <div class="thumb"><img width="720" height="405" src="./assets/thumbs/tours-maleclinic-720.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:23</span></div>
           <div class="txt"><div><p class="tag">Men’s health &amp; aesthetics</p><h3>Male Clinic</h3></div><span class="go">Watch tour</span></div>
         </a>
       </div>
@@ -302,23 +301,23 @@
 
         <div class="reels">
           <a class="reel reveal" href="./assets/hydro-facial.mp4" data-media="video" data-title="Hydro Facial" data-brand="Manchester Dermatology Clinic" data-desc="Brand-led treatment video with a clear booking prompt.">
-            <img src="./assets/hydro-facial.jpg" alt="" loading="lazy"><span class="dur">0:29</span><span class="play" aria-hidden="true"></span>
+            <img width="650" height="1156" src="./assets/thumbs/hydro-facial-650.webp" alt="" loading="lazy"><span class="dur">0:29</span><span class="play" aria-hidden="true"></span>
             <span class="cap"><strong>Hydro Facial</strong><span>Branded short-form ad</span></span>
           </a>
           <a class="reel reveal" style="--d:.05s" href="./assets/prp.mp4" data-media="video" data-title="PRP Hair animated hook" data-brand="Manchester Dermatology Clinic" data-desc="A visual hook leading into a short explanation of the service.">
-            <img src="./assets/prp.jpg" alt="" loading="lazy"><span class="dur">0:28</span><span class="play" aria-hidden="true"></span>
+            <img width="600" height="1066" src="./assets/thumbs/prp-600.webp" alt="" loading="lazy"><span class="dur">0:28</span><span class="play" aria-hidden="true"></span>
             <span class="cap"><strong>PRP for Hair</strong><span>Animated campaign hook</span></span>
           </a>
           <a class="reel reveal" style="--d:.1s" href="./assets/fungal-nail.mp4" data-media="video" data-title="Fungal Nail treatment ad" data-brand="Manchester Dermatology Clinic" data-desc="A short-form campaign video pairing captions with treatment footage.">
-            <img src="./assets/fungal-nail.jpg" alt="" loading="lazy"><span class="dur">0:34</span><span class="play" aria-hidden="true"></span>
+            <img width="560" height="996" src="./assets/thumbs/fungal-nail-560.webp" alt="" loading="lazy"><span class="dur">0:34</span><span class="play" aria-hidden="true"></span>
             <span class="cap"><strong>Fungal Nail</strong><span>Captioned treatment ad</span></span>
           </a>
           <a class="reel reveal" style="--d:.15s" href="./assets/hydro-journey.mp4" data-media="video" data-title="Hydro Facial client journey" data-brand="Manchester Dermatology Clinic" data-desc="A customer-led edit following the visit from arrival to treatment.">
-            <img src="./assets/hydro-journey.jpg" alt="" loading="lazy"><span class="dur">0:29</span><span class="play" aria-hidden="true"></span>
+            <img width="560" height="996" src="./assets/thumbs/hydro-journey-560.webp" alt="" loading="lazy"><span class="dur">0:29</span><span class="play" aria-hidden="true"></span>
             <span class="cap"><strong>Client journey</strong><span>UGC-style edit</span></span>
           </a>
           <a class="reel reveal" style="--d:.2s" href="./assets/adhd-explainer.mp4" data-media="video" data-title="ADHD Diagnosis explainer" data-brand="ADHD Diagnosis" data-desc="An animated explainer designed around the assessment journey.">
-            <img src="./assets/creative/child-adhd.jpg" alt="" loading="lazy"><span class="dur">0:55</span><span class="play" aria-hidden="true"></span>
+            <img width="560" height="996" src="./assets/thumbs/adhd-explainer-560.webp" alt="" loading="lazy"><span class="dur">0:55</span><span class="play" aria-hidden="true"></span>
             <span class="cap"><strong>ADHD explainer</strong><span>Animated explainer</span></span>
           </a>
         </div>
@@ -475,15 +474,15 @@
       </div>
       <div class="certs">
         <a class="cert reveal" href="./assets/certs/contest-2021.jpg" data-media="image" data-title="Intra-University Programming Contest 2021" data-brand="Varendra University, Dept. of CSE" data-desc="Team Data Pirates received an honorary position.">
-          <div class="img"><img src="./assets/certs/contest-2021.jpg" alt="" loading="lazy"></div>
+          <div class="img"><img width="720" height="523" src="./assets/thumbs/certs-contest-2021-720.webp" alt="" loading="lazy"></div>
           <div class="txt"><p class="tag">Varendra University · 2021</p><h3>Intra-University Programming Contest</h3><p>Honorary position with team Data Pirates</p></div>
         </a>
         <a class="cert reveal" style="--d:.06s" href="./assets/certs/it-quiz-2022.jpg" data-media="image" data-title="IT Quiz 2022" data-brand="Varendra University, Dept. of CSE" data-desc="Certificate of appreciation for participating.">
-          <div class="img"><img src="./assets/certs/it-quiz-2022.jpg" alt="" loading="lazy"></div>
+          <div class="img"><img width="720" height="515" src="./assets/thumbs/certs-it-quiz-2022-720.webp" alt="" loading="lazy"></div>
           <div class="txt"><p class="tag">Varendra University · 2022</p><h3>IT Quiz 2022</h3><p>Certificate of appreciation</p></div>
         </a>
         <a class="cert reveal" style="--d:.12s" href="./assets/certs/sololearn-cpp.jpg" data-media="image" data-title="C++ course" data-brand="SoloLearn" data-desc="Course completion certificate, issued 25 October 2020.">
-          <div class="img"><img src="./assets/certs/sololearn-cpp.jpg" alt="" loading="lazy"></div>
+          <div class="img"><img width="720" height="508" src="./assets/thumbs/certs-sololearn-cpp-720.webp" alt="" loading="lazy"></div>
           <div class="txt"><p class="tag">SoloLearn · 2020</p><h3>C++ course</h3><p>Course completed</p></div>
         </a>
       </div>
@@ -507,7 +506,7 @@
 
   <dialog id="media-dialog" aria-labelledby="media-title">
     <div class="media-dialog-head">
-      <div><p class="tag" id="media-brand"></p><h2 id="media-title"></h2></div>
+      <div><p class="tag" id="media-brand"></p><h2 id="media-title">Media viewer</h2></div>
       <form method="dialog"><button class="btn small" type="submit" autofocus>Close</button></form>
     </div>
     <div id="media-stage"></div>

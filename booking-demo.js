@@ -29,7 +29,7 @@ function renderRooms() {
     choice.type = 'button';
     choice.className = 'pill';
     choice.textContent = 'Select room';
-    choice.setAttribute('aria-label', 'Select ' + room.name);
+    choice.setAttribute('aria-label', 'Select room: ' + room.name);
     choice.addEventListener('click', () => {
       summary.hidden = false;
       summary.textContent = 'Sample booking summary: ' + room.name + ', ' + guests + (guests === 1 ? ' guest, ' : ' guests, ') + nights + (nights === 1 ? ' night, ' : ' nights, ') + money.format(room.nightly * nights) + ' total.';
