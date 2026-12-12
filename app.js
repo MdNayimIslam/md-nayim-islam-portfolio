@@ -50,7 +50,7 @@
     const tick = (now) => {
       const p = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - p, 4);
-      el.innerHTML = (target * eased).toFixed(decimals) + suffixHTML;
+      el.innerHTML = (target * eased).toLocaleString('en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffixHTML;
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -169,4 +169,96 @@
       trigger?.focus();
     });
   }
+})();
+
+// Results dashboard: real daily Google Ads data (Online Dermatologist, pulled via Supermetrics 12 Dec 2026)
+(() => {
+  const host = document.getElementById('daily-chart');
+  if (!host) return;
+  const raw = [
+    ['2026-03-31', 153, 21, 29.56, 0], ['2026-04-01', 92, 8, 9.28, 0], ['2026-04-02', 0, 0, 0, 0],
+    ['2026-04-03', 149, 18, 20.72, 0], ['2026-04-04', 208, 20, 20.64, 0], ['2026-04-05', 238, 26, 28.14, 0],
+    ['2026-04-06', 172, 19, 19.46, 0], ['2026-04-07', 202, 20, 17.26, 1], ['2026-04-08', 296, 20, 17.35, 0],
+    ['2026-04-09', 406, 27, 14.79, 0], ['2026-04-10', 668, 33, 12.92, 0], ['2026-04-11', 615, 24, 10.4, 0],
+    ['2026-04-12', 168, 7, 3.19, 0], ['2026-04-13', 619, 33, 12.71, 0], ['2026-04-14', 1061, 62, 29.9, 0],
+    ['2026-04-15', 944, 42, 19.56, 0], ['2026-04-16', 196, 0, 0, 0], ['2026-04-17', 1008, 18, 39.9, 2],
+    ['2026-04-18', 202, 1, 0.18, 0], ['2026-04-19', 122, 3, 10.1, 0], ['2026-04-20', 520, 9, 41.7, 0],
+    ['2026-04-21', 1132, 16, 34.45, 0], ['2026-04-22', 106, 1, 9.16, 0],
+  ];
+  const rows = raw.map(([d, impressions, clicks, cost, conv]) => ({ date: new Date(d + 'T12:00:00'), impressions, clicks, cost, conv }));
+  const fmtDay = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const fmt = { clicks: (v) => v.toLocaleString('en-GB'), impressions: (v) => v.toLocaleString('en-GB'), cost: (v) => '£' + v.toFixed(2) };
+  const ctr = (r) => (r.impressions ? (r.clicks / r.impressions * 100).toFixed(2) + '%' : '–');
+  const names = { clicks: 'Daily clicks', impressions: 'Daily impressions', cost: 'Daily spend' };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('aria-hidden', 'true');
+  let metric = 'clicks';
+
+  const niceStep = (max) => { const raw = max / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; };
+
+  function draw() {
+    const W = host.clientWidth, H = host.clientHeight, m = { t: 10, r: 8, b: 26, l: 44 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const vals = rows.map((r) => r[metric]);
+    const peak = Math.max(...vals) * 1.05, stepV = niceStep(peak), ticks = Math.ceil(peak / stepV), top = stepV * ticks;
+    const x = (i) => m.l + (i / (rows.length - 1)) * iw;
+    const y = (v) => m.t + ih - (v / top) * ih;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
+    const defs = el('defs', {}, svg);
+    const g = el('linearGradient', { id: 'dash-fill', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el('stop', { offset: '0', 'stop-color': '#e6c27a', 'stop-opacity': '.22' }, g);
+    el('stop', { offset: '1', 'stop-color': '#e6c27a', 'stop-opacity': '0' }, g);
+    const grid = el('g', { class: 'grid' }, svg), axis = el('g', { class: 'axis' }, svg);
+    for (let i = 0; i <= ticks; i++) {
+      const v = stepV * i, yy = y(v);
+      el('line', { x1: m.l, x2: W - m.r, y1: yy, y2: yy }, grid);
+      const t = el('text', { x: m.l - 8, y: yy + 4, 'text-anchor': 'end' }, axis);
+      t.textContent = metric === 'cost' ? '£' + Math.round(v) : v >= 1000 ? (v / 1000).toLocaleString('en-GB') + 'k' : Math.round(v);
+    }
+    const step = W < 520 ? 7 : 4;
+    rows.forEach((r, i) => { if (i % step === 0 || (i === rows.length - 1 && i % step >= step / 2)) { const t = el('text', { x: x(i), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle' }, axis); t.textContent = fmtDay(r.date); } });
+    const pts = rows.map((r, i) => `${x(i).toFixed(1)},${y(r[metric]).toFixed(1)}`);
+    el('path', { class: 'area', d: `M${x(0)},${y(0)}L${pts.join('L')}L${x(rows.length - 1)},${y(0)}Z` }, svg);
+    el('path', { class: 'line', d: 'M' + pts.join('L') }, svg);
+    rows.forEach((r, i) => { if (r.conv) el('circle', { class: 'conv', cx: x(i), cy: y(r[metric]), r: 5 }, svg); });
+    const hair = el('line', { class: 'hair', y1: m.t, y2: m.t + ih, opacity: 0 }, svg);
+    const dot = el('circle', { class: 'focus', r: 4.5, opacity: 0 }, svg);
+    const hit = el('rect', { x: m.l - 10, y: 0, width: iw + 20, height: H, fill: 'transparent', tabindex: 0, 'aria-label': 'Explore daily values with arrow keys' }, svg);
+    let cur = -1;
+    const show = (i) => {
+      cur = Math.max(0, Math.min(rows.length - 1, i));
+      const r = rows[cur], xx = x(cur);
+      hair.setAttribute('x1', xx); hair.setAttribute('x2', xx); hair.setAttribute('opacity', 1);
+      dot.setAttribute('cx', xx); dot.setAttribute('cy', y(r[metric])); dot.setAttribute('opacity', 1);
+      tip.replaceChildren();
+      const h = document.createElement('strong'); h.textContent = r.date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); tip.appendChild(h);
+      [['Clicks', fmt.clicks(r.clicks)], ['Impressions', fmt.impressions(r.impressions)], ['CTR', ctr(r)], ['Spend', fmt.cost(r.cost)], ['Conversions', String(r.conv)]].forEach(([k, v]) => {
+        const line = document.createElement('div'); const b = document.createElement('b'); b.textContent = v; const s = document.createElement('span'); s.textContent = ' ' + k; line.append(b, s); tip.appendChild(line);
+      });
+      const right = xx < W / 2; tip.style.left = (right ? xx + 14 : xx - 14) + 'px'; tip.style.transform = right ? 'none' : 'translateX(-100%)'; tip.classList.add('on');
+    };
+    const hide = () => { hair.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); tip.classList.remove('on'); };
+    hit.addEventListener('pointermove', (e) => { const b = svg.getBoundingClientRect(); const px = (e.clientX - b.left) * (W / b.width); show(Math.round((px - m.l) / iw * (rows.length - 1))); });
+    hit.addEventListener('pointerleave', hide);
+    hit.addEventListener('focus', () => show(cur < 0 ? rows.length - 1 : cur));
+    hit.addEventListener('blur', hide);
+    hit.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(cur + (e.key === 'ArrowRight' ? 1 : -1)); } });
+    host.replaceChildren(svg, tip);
+  }
+
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    metric = b.dataset.metric;
+    document.querySelectorAll('.seg button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    document.getElementById('chart-title').textContent = names[metric];
+    draw();
+  }));
+  const tbody = document.querySelector('#daily-table tbody');
+  if (tbody) rows.forEach((r) => {
+    const tr = document.createElement('tr');
+    [r.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), fmt.impressions(r.impressions), fmt.clicks(r.clicks), ctr(r), fmt.cost(r.cost), String(r.conv)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  draw();
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
 })();

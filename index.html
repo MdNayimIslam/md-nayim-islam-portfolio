@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Md Nayim Islam Portfolio</title>
   <meta name="description" content="Md Nayim Islam: web developer, performance marketer and data scientist. WordPress and full-stack builds, Google, Meta and TikTok Ads, and campaign creative for UK healthcare brands. MSc Advanced Data Science (Distinction).">
-  <meta name="theme-color" content="#090b0a">
+  <meta name="theme-color" content="#0a0d14">
   <link rel="canonical" href="https://md-nayim-islam-portfolio.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Md Nayim Islam Portfolio">
@@ -291,12 +291,47 @@
             <p>Meta flagged a <strong>falling cost per result</strong> on this lead-form ad, meaning each lead was getting cheaper as the campaign ran.</p>
             <p class="src">Source: Meta for Business performance notification, 23 Oct 2026.</p>
           </article>
-          <article class="result reveal" style="--d:.18s">
-            <div><p class="tag">Google Ads · Mar–Apr 2026</p><h3>Online Dermatologist – General</h3><p class="client">Online Dermatologist</p></div>
-            <dl><div><dd data-count="428">428</dd><dt>Clicks</dt></div><div><dd>4.61%</dd><dt>CTR</dt></div><div><dd>£0.94</dd><dt>Avg. cost per click</dt></div></dl>
-            <div class="bar" aria-hidden="true"><i style="--w:45%"></i></div>
-            <p class="src">Source: Google Ads account data, 1 Mar – 30 Apr 2026: 9,277 impressions, £401.38 spend, 3 conversions.</p>
-          </article>
+        </div>
+        <div class="dash reveal" id="dashboard" aria-labelledby="dash-title">
+          <div class="dash-head">
+            <div><p class="tag">Google Ads · account view</p><h3 id="dash-title">Online Dermatologist – General</h3></div>
+            <p class="dash-src"><span class="live-dot" aria-hidden="true"></span>Pulled from the Google Ads account via Supermetrics on 12 Dec 2026. Campaign ran 31 Mar – 22 Apr 2026.</p>
+          </div>
+          <dl class="kpis">
+            <div><dt>Impressions</dt><dd data-count="9277">9,277</dd></div>
+            <div><dt>Clicks</dt><dd data-count="428">428</dd></div>
+            <div><dt>CTR</dt><dd>4.61%</dd></div>
+            <div><dt>Avg. CPC</dt><dd>£0.94</dd></div>
+            <div><dt>Spend</dt><dd>£401.38</dd></div>
+            <div><dt>Conversions</dt><dd data-count="3">3</dd></div>
+          </dl>
+          <div class="dash-grid">
+            <figure class="chart-card">
+              <figcaption>
+                <span id="chart-title">Daily clicks</span>
+                <span class="seg" role="group" aria-label="Metric">
+                  <button type="button" data-metric="clicks" aria-pressed="true">Clicks</button>
+                  <button type="button" data-metric="impressions" aria-pressed="false">Impressions</button>
+                  <button type="button" data-metric="cost" aria-pressed="false">Spend</button>
+                </span>
+              </figcaption>
+              <div class="chart" id="daily-chart" role="img" aria-label="Daily Google Ads performance, 31 March to 22 April 2026"></div>
+              <p class="chart-note"><span class="key-dot" aria-hidden="true"></span>Day with a conversion</p>
+            </figure>
+            <figure class="chart-card">
+              <figcaption><span>Click-through rate by campaign</span></figcaption>
+              <ul class="hbars" id="ctr-bars">
+                <li style="--v:100%"><span class="hb-label">Adult ADHD Assessment UK<small>ADHD Diagnosis · Jul 2026</small></span><span class="hb-track"><i></i></span><b>10.33%</b></li>
+                <li style="--v:81.9%"><span class="hb-label">Hydro Facial<small>Manchester Dermatology · Sep 2026</small></span><span class="hb-track"><i></i></span><b>8.46%</b></li>
+                <li style="--v:44.6%"><span class="hb-label">Online Dermatologist – General<small>Online Dermatologist · Mar–Apr 2026</small></span><span class="hb-track"><i></i></span><b>4.61%</b></li>
+              </ul>
+              <p class="chart-note">Google Ads, from each campaign’s own report.</p>
+            </figure>
+          </div>
+          <details class="dash-table">
+            <summary>Show the daily data as a table</summary>
+            <div class="table-scroll"><table id="daily-table"><thead><tr><th scope="col">Date</th><th scope="col">Impressions</th><th scope="col">Clicks</th><th scope="col">CTR</th><th scope="col">Spend</th><th scope="col">Conversions</th></tr></thead><tbody></tbody></table></div>
+          </details>
         </div>
         <div class="channels">
           <div class="channel reveal" style="--c:#4285f4"><h4><i></i>Google Ads</h4><p>Search, display and conversion tracking for treatment and assessment campaigns.</p></div>
