@@ -224,7 +224,7 @@
     rows.forEach((r, i) => { if (r.conv) el('circle', { class: 'conv', cx: x(i), cy: y(r[metric]), r: 5 }, svg); });
     const hair = el('line', { class: 'hair', y1: m.t, y2: m.t + ih, opacity: 0 }, svg);
     const dot = el('circle', { class: 'focus', r: 4.5, opacity: 0 }, svg);
-    const hit = el('rect', { x: m.l - 10, y: 0, width: iw + 20, height: H, fill: 'transparent', tabindex: 0, 'aria-label': 'Explore daily values with arrow keys' }, svg);
+    const hit = el('rect', { x: m.l - 10, y: 0, width: iw + 20, height: H, fill: 'transparent' }, svg);
     let cur = -1;
     const show = (i) => {
       cur = Math.max(0, Math.min(rows.length - 1, i));
@@ -241,9 +241,9 @@
     const hide = () => { hair.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); tip.classList.remove('on'); };
     hit.addEventListener('pointermove', (e) => { const b = svg.getBoundingClientRect(); const px = (e.clientX - b.left) * (W / b.width); show(Math.round((px - m.l) / iw * (rows.length - 1))); });
     hit.addEventListener('pointerleave', hide);
-    hit.addEventListener('focus', () => show(cur < 0 ? rows.length - 1 : cur));
-    hit.addEventListener('blur', hide);
-    hit.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(cur + (e.key === 'ArrowRight' ? 1 : -1)); } });
+    host.onfocus = () => show(cur < 0 ? rows.length - 1 : cur);
+    host.onblur = hide;
+    host.onkeydown = (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(cur + (e.key === 'ArrowRight' ? 1 : -1)); } };
     host.replaceChildren(svg, tip);
   }
 
