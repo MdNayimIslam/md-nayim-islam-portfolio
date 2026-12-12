@@ -185,11 +185,12 @@
     ['2026-04-18', 202, 1, 0.18, 0], ['2026-04-19', 122, 3, 10.1, 0], ['2026-04-20', 520, 9, 41.7, 0],
     ['2026-04-21', 1132, 16, 34.45, 0], ['2026-04-22', 106, 1, 9.16, 0],
   ];
-  const rows = raw.map(([d, impressions, clicks, cost, conv]) => ({ date: new Date(d + 'T12:00:00'), impressions, clicks, cost, conv }));
+  const rows = raw.map(([d, impressions, clicks, cost, conv]) => ({ date: new Date(d + 'T12:00:00'), impressions, clicks, cost, conv, ctr: impressions ? clicks / impressions * 100 : 0, cpc: clicks ? cost / clicks : 0 }));
   const fmtDay = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-  const fmt = { clicks: (v) => v.toLocaleString('en-GB'), impressions: (v) => v.toLocaleString('en-GB'), cost: (v) => '£' + v.toFixed(2) };
-  const ctr = (r) => (r.impressions ? (r.clicks / r.impressions * 100).toFixed(2) + '%' : '–');
-  const names = { clicks: 'Daily clicks', impressions: 'Daily impressions', cost: 'Daily spend' };
+  const gbp = (v) => '£' + v.toFixed(2);
+  const fmt = { clicks: (v) => v.toLocaleString('en-GB'), impressions: (v) => v.toLocaleString('en-GB'), cost: gbp, cpc: gbp, ctr: (v) => v.toFixed(2) + '%', conv: (v) => String(v) };
+  const ctr = (r) => (r.impressions ? r.ctr.toFixed(2) + '%' : '–');
+  const names = { clicks: 'Clicks', impressions: 'Impressions', ctr: 'CTR', cpc: 'Avg. CPC', cost: 'Cost', conv: 'Conversions' };
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
   const tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('aria-hidden', 'true');
@@ -205,16 +206,12 @@
     const x = (i) => m.l + (i / (rows.length - 1)) * iw;
     const y = (v) => m.t + ih - (v / top) * ih;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
-    const defs = el('defs', {}, svg);
-    const g = el('linearGradient', { id: 'dash-fill', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    el('stop', { offset: '0', 'stop-color': '#e6c27a', 'stop-opacity': '.22' }, g);
-    el('stop', { offset: '1', 'stop-color': '#e6c27a', 'stop-opacity': '0' }, g);
     const grid = el('g', { class: 'grid' }, svg), axis = el('g', { class: 'axis' }, svg);
     for (let i = 0; i <= ticks; i++) {
       const v = stepV * i, yy = y(v);
       el('line', { x1: m.l, x2: W - m.r, y1: yy, y2: yy }, grid);
       const t = el('text', { x: m.l - 8, y: yy + 4, 'text-anchor': 'end' }, axis);
-      t.textContent = metric === 'cost' ? '£' + Math.round(v) : v >= 1000 ? (v / 1000).toLocaleString('en-GB') + 'k' : Math.round(v);
+      t.textContent = metric === 'cost' || metric === 'cpc' ? '£' + (v % 1 ? v.toFixed(2) : v) : metric === 'ctr' ? (v % 1 ? v.toFixed(1) : v) + '%' : v >= 1000 ? (v / 1000).toLocaleString('en-GB') + 'k' : (v % 1 ? v.toFixed(1) : v);
     }
     const step = W < 520 ? 7 : 4;
     rows.forEach((r, i) => { if (i % step === 0 || (i === rows.length - 1 && i % step >= step / 2)) { const t = el('text', { x: x(i), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle' }, axis); t.textContent = fmtDay(r.date); } });
@@ -233,7 +230,7 @@
       dot.setAttribute('cx', xx); dot.setAttribute('cy', y(r[metric])); dot.setAttribute('opacity', 1);
       tip.replaceChildren();
       const h = document.createElement('strong'); h.textContent = r.date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); tip.appendChild(h);
-      [['Clicks', fmt.clicks(r.clicks)], ['Impressions', fmt.impressions(r.impressions)], ['CTR', ctr(r)], ['Spend', fmt.cost(r.cost)], ['Conversions', String(r.conv)]].forEach(([k, v]) => {
+      [['Clicks', fmt.clicks(r.clicks)], ['Impressions', fmt.impressions(r.impressions)], ['CTR', ctr(r)], ['Avg. CPC', r.clicks ? gbp(r.cpc) : '–'], ['Cost', gbp(r.cost)], ['Conversions', String(r.conv)]].forEach(([k, v]) => {
         const line = document.createElement('div'); const b = document.createElement('b'); b.textContent = v; const s = document.createElement('span'); s.textContent = ' ' + k; line.append(b, s); tip.appendChild(line);
       });
       const right = xx < W / 2; tip.style.left = (right ? xx + 14 : xx - 14) + 'px'; tip.style.transform = right ? 'none' : 'translateX(-100%)'; tip.classList.add('on');
@@ -247,16 +244,17 @@
     host.replaceChildren(svg, tip);
   }
 
-  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+  const cards = document.querySelectorAll('#dashboard .gads-cards [data-metric]');
+  cards.forEach((b) => b.addEventListener('click', () => {
     metric = b.dataset.metric;
-    document.querySelectorAll('.seg button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    cards.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
     document.getElementById('chart-title').textContent = names[metric];
     draw();
   }));
   const tbody = document.querySelector('#daily-table tbody');
   if (tbody) rows.forEach((r) => {
     const tr = document.createElement('tr');
-    [r.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), fmt.impressions(r.impressions), fmt.clicks(r.clicks), ctr(r), fmt.cost(r.cost), String(r.conv)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+    [r.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), fmt.impressions(r.impressions), fmt.clicks(r.clicks), ctr(r), gbp(r.cost), String(r.conv)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
     tbody.appendChild(tr);
   });
   draw();
