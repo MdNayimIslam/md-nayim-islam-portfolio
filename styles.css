@@ -341,7 +341,7 @@ em, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; le
 .edu .marks span { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: rgba(230,194,122,.08); color: #efdcb4; }
 
 /* Skills */
-.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .skill-group { padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
 .skill-group h3 { font-size: 20px; letter-spacing: -0.02em; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: baseline; }
 .skill-group h3 span { font: 500 12px/1 var(--mono); color: var(--faint); }
