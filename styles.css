@@ -583,7 +583,6 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
 .platform-src { margin-top: 10px; font-size: 12.5px; color: var(--muted); max-width: 980px; }
 
 .campaign-nav { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
-.target-report { margin: 0 0 16px; }
 .target-figure { margin: 18px 0 0; }
 .target-figure figcaption { color: var(--muted); font-size: 13px; }
 .target-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; margin: 12px 0; }
@@ -602,8 +601,19 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
 .target-legend li .target-key-facebook { border-top: 2px dashed #375e62; }
 .campaign-platforms { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 14px; }
 .campaign-platforms .campaign-report { margin-top: 0; }
-.campaign-outcome, .campaign-note { margin-top: 12px; color: var(--muted); }
-.campaign-outcome strong { color: var(--text); font-weight: 700; }
+.campaign-note { margin-top: 12px; color: var(--muted); }
+.campaign-kpi-caption { margin-top: 10px; color: var(--muted); font-size: 14px; }
+.campaign-kpi-caption-links { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px; }
+.campaign-kpi-caption-links .link { font-size: 13px; }
+.outcome-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 12px 0 0; padding: 12px 0; border-block: 1px solid var(--line); }
+.outcome-kpis div { display: flex; flex-direction: column-reverse; gap: 4px; padding-inline: 12px; }
+.outcome-kpis div:first-child { padding-left: 0; }
+.outcome-kpis div + div { border-left: 1px solid var(--line); }
+.outcome-kpis dt { color: var(--muted); font-size: 13px; }
+.outcome-kpis dd { margin: 0; color: var(--accent-text); font-size: clamp(26px, 3vw, 44px); font-weight: 650; letter-spacing: -.04em; line-height: 1.02; font-variant-numeric: tabular-nums; }
+.performance-review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin-top: 10px; color: var(--muted); }
+.performance-review-grid strong { color: var(--text); }
+@media (max-width: 760px) { .performance-review-grid { grid-template-columns: minmax(0, 1fr); } }
 .monthly-cost { display: inline-flex; align-items: center; gap: 8px; }
 .monthly-cost meter { appearance: none; width: clamp(24px, 6vw, 72px); height: 6px; border-radius: 999px; background: var(--line); }
 .monthly-cost meter::-webkit-meter-bar { height: 6px; border: 0; border-radius: 999px; background: var(--line); }
