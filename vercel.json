@@ -59,7 +59,12 @@
     },
     {
       "source": "/assets/ad-performance.pdf",
-      "destination": "/assets/campaign-performance.pdf",
+      "destination": "/assets/campaign-highlights.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/assets/campaign-performance.pdf",
+      "destination": "/assets/campaign-highlights.pdf",
       "permanent": true
     }
   ]

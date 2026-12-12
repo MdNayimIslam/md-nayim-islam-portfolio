@@ -534,34 +534,6 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
 .report-heading h3 { margin-top: 5px; font-size: clamp(24px, 3vw, 36px); }
 .report-heading > .tag { padding-top: 4px; }
 .campaign-report { padding: 20px 22px 18px; min-width: 0; }
-.campaign-metrics { margin-top: 16px; display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.campaign-metrics button { font: inherit; text-align: left; padding: 12px 14px 14px; background: var(--surface); border: 0; border-right: 1px solid var(--line); color: var(--muted); cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
-.campaign-metrics button:disabled { opacity: 1; cursor: default; }
-.campaign-metrics button:last-child { border-right: 0; }
-.campaign-metrics button span { font-size: 12.5px; }
-.campaign-metrics button b { font-size: 24px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
-.campaign-metrics button:enabled:hover { background: var(--ink-2); }
-.campaign-metrics button:enabled[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-.campaign-metrics button:enabled[aria-pressed="true"] b { color: inherit; }
-.campaign-metrics button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -4px; }
-.campaign-report .chart { position: relative; height: 250px; margin-top: 16px; }
-.chart svg { display: block; width: 100%; height: 100%; }
-.campaign-report .chart .grid line { stroke: #e8eaed; }
-.campaign-report .chart .axis text { fill: #5f6368; font-size: 11px; font-family: var(--sans); }
-.campaign-report .chart .line { fill: none; stroke: var(--accent-text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.campaign-report .chart .area { fill: rgba(153,108,38,.09); }
-.campaign-report .chart .conv { fill: #188038; stroke: #fff; stroke-width: 2; }
-.campaign-report .chart .hair { stroke: #9aa0a6; stroke-width: 1; }
-.campaign-report .chart .focus { fill: var(--accent-text); stroke: #fff; stroke-width: 2; }
-.chart .tip { position: absolute; top: 0; left: 0; width: max-content; max-width: 100%; pointer-events: none; padding: 10px 12px; border-radius: 6px; background: #fff; color: #202124; border: 1px solid #dadce0; font-size: 12.5px; line-height: 1.55; white-space: nowrap; box-shadow: 0 2px 6px rgba(60,64,67,.25); opacity: 0; transition: opacity .12s; z-index: 3; }
-.chart .tip.on { opacity: 1; }
-.chart .tip strong { display: block; font-size: 12.5px; font-weight: 500; margin-bottom: 4px; color: #3c4043; }
-.chart .tip span { color: #5f6368; }
-.chart .tip b { color: #202124; font-weight: 500; font-variant-numeric: tabular-nums; }
-.chart:focus-visible { outline: 2px solid #1a73e8; outline-offset: 6px; border-radius: 6px; }
-.campaign-legend { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; color: #5f6368; }
-.campaign-legend .ln { width: 16px; height: 2px; background: var(--accent-text); }
-.campaign-legend .cv { width: 9px; height: 9px; border-radius: 50%; background: #188038; margin-left: 14px; }
 .campaign-report .report-heading { align-items: baseline; }
 .campaign-summary { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 .campaign-summary th, .campaign-summary td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; }
@@ -584,12 +556,17 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
 
 .campaign-nav { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
 .target-report { margin: 0 0 16px; }
+.target-volume-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.volume-chart { margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+.target-figure.volume-chart figcaption { font-weight: 600; color: var(--text); }
+.target-google-area { fill: var(--accent); fill-opacity: .17; }
+.target-facebook-area { fill: #375e62; fill-opacity: .11; }
 .target-volume-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin-top: 18px; }
 .target-volume { margin-top: 0; }
 .target-volume caption { text-align: left; padding: 0 0 8px; font-size: 14px; font-weight: 600; }
 .target-figure { margin: 22px 0 0; }
 @media (max-width: 760px) {
-  .target-volume-grid { grid-template-columns: minmax(0, 1fr); }
+  .target-volume-grid, .target-volume-charts { grid-template-columns: minmax(0, 1fr); }
 }
 .target-figure figcaption { color: var(--muted); font-size: 13px; }
 .target-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; margin: 12px 0; }
@@ -630,21 +607,10 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
 @media (max-width: 940px) {
   .campaign-platforms { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 1080px) {
-  .campaign-metrics { grid-template-columns: repeat(3, 1fr); }
-  .campaign-metrics button:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
-  .campaign-metrics button:nth-child(3n) { border-right: 0; }
-}
 @media (max-width: 760px) {
   .campaign-report { padding: 16px 14px; }
   .campaign-summary th, .campaign-summary td { padding: 8px 4px; font-size: 12px; }
   .campaign-summary th:first-child { padding-left: 4px; }
-  .campaign-metrics { grid-template-columns: repeat(2, 1fr); }
-  .campaign-metrics button:nth-child(n) { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .campaign-metrics button:nth-child(even) { border-right: 0; }
-  .campaign-metrics button:nth-last-child(-n+2) { border-bottom: 0; }
-  .campaign-metrics button b { font-size: 21px; }
-  .campaign-report .chart { height: 210px; }
 }
 
 /* ---------- Motion design section ---------- */
@@ -654,7 +620,6 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
 .intros { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; align-items: start; }
 .tour.square .thumb { aspect-ratio: 1 / 1; }
 @media (max-width: 760px) { .intros { grid-template-columns: 1fr; } .tour.square { max-width: 420px; } }
-.chart:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 8px; }
 
 /* Text that sits on photos and video stays light in the light theme */
 .badge, .dur, .reel .cap, .reel .cap strong, .portrait-caption, .portrait-caption strong { color: #fff; }

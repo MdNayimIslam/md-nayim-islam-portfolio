@@ -16,8 +16,8 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=annual-campaign-targets">
-  <script src="./app.js?v=results-visibility" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=annual-campaign-charts">
+  <script src="./app.js?v=annual-campaign-charts" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Md Nayim Islam","url":"https://md-nayim-islam-portfolio.vercel.app/","image":"https://md-nayim-islam-portfolio.vercel.app/assets/portrait.jpg","jobTitle":"Digital Operations & Technical Support","email":"mailto:nayimislam0@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rajshahi","addressCountry":"BD"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Bangor University"},{"@type":"CollegeOrUniversity","name":"Varendra University"}],"sameAs":["https://www.linkedin.com/in/md-nayim-islam-data/","https://github.com/MdNayimIslam"],"knowsAbout":["WordPress","Next.js","Google Ads","Meta Ads","TikTok Ads","Data Science","Machine Learning","Video Editing"]}
   </script>
@@ -70,7 +70,7 @@
     <section class="wrap" aria-label="Highlights">
       <div class="stats reveal">
         <div class="stat"><b>8</b><span>UK brands supported across healthcare, aesthetics and education</span></div>
-        <div class="stat"><b>11</b><span>Google Ads conversions at US$21.87 each, Hydro Facial · September 2026</span></div>
+        <div class="stat"><b>30</b><span>Google Ads conversions across Manchester Dermatology Clinic · September 2026</span></div>
         <div class="stat"><b>40<small>+</small></b><span>GitHub repositories, from clinic platforms to algorithms</span></div>
         <div class="stat"><b>3.80</b><span>BSc Computer Science &amp; Engineering CGPA out of 4.00</span></div>
       </div>
@@ -149,8 +149,8 @@
             <h3>Manchester Dermatology Clinic</h3>
             <p class="lede">Treatment campaigns for Hydro Facial, PRP hair restoration and fungal nail, with the video, static ads and landing pages behind them.</p>
             <div class="case-metrics">
-              <div><b>11</b><span>Tracked conversions</span></div>
-              <div><b>179</b><span>Clicks</span></div>
+              <div><b>US$21.87</b><span>Cost per conversion</span></div>
+              <div><b>60%</b><span>Lower cost per conversion</span></div>
               <div><b>8.46%</b><span>CTR</span></div>
             </div>
             <p class="tag">Hydro Facial · Google Ads · September 2026</p>
@@ -175,7 +175,7 @@
             <div class="case-metrics">
               <div><b>10.33%</b><span>CTR</span></div>
               <div><b>196</b><span>Clicks</span></div>
-              <div><b>5</b><span>Tracked conversions</span></div>
+              <div><b>£71.20</b><span>Cost per conversion</span></div>
             </div>
             <p class="tag">Adult ADHD Assessment UK · Google Ads · July 2026</p>
             <ul class="did">
@@ -273,6 +273,38 @@
             <p class="tag">January – December</p>
           </div>
           <p class="campaign-note">Google Ads targets at least 30 conversions per month. Both platforms increase their targets through June and settle into a narrow range from July.</p>
+          <div class="target-volume-charts" id="dashboard" role="group" aria-label="Monthly conversion and form lead targets">
+            <figure class="target-figure volume-chart">
+              <figcaption>Google Ads conversion targets</figcaption>
+              <div class="target-plot" aria-hidden="true">
+                <div class="target-axis"><span>60</span><span>40</span><span>20</span><span>0</span></div>
+                <div class="target-graph">
+                  <svg viewBox="0 0 800 174" preserveAspectRatio="none" focusable="false">
+                    <rect class="target-band" x="400" y="12" width="400" height="150" />
+                    <path class="target-grid" d="M0 12H800 M0 62H800 M0 112H800 M0 162H800" />
+                    <polygon class="target-google-area" points="33.33,162 33.33,87.00 100.00,82.00 166.67,74.50 233.33,67.00 300.00,59.50 366.67,52.00 433.33,44.50 500.00,39.50 566.67,42.00 633.33,37.00 700.00,42.00 766.67,39.50 766.67,162" />
+                    <polyline class="target-google" points="33.33,87.00 100.00,82.00 166.67,74.50 233.33,67.00 300.00,59.50 366.67,52.00 433.33,44.50 500.00,39.50 566.67,42.00 633.33,37.00 700.00,42.00 766.67,39.50" />
+                  </svg>
+                  <div class="target-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+                </div>
+              </div>
+            </figure>
+            <figure class="target-figure volume-chart">
+              <figcaption>Facebook Ads form lead targets</figcaption>
+              <div class="target-plot" aria-hidden="true">
+                <div class="target-axis"><span>240</span><span>160</span><span>80</span><span>0</span></div>
+                <div class="target-graph">
+                  <svg viewBox="0 0 800 174" preserveAspectRatio="none" focusable="false">
+                    <rect class="target-band" x="400" y="12" width="400" height="150" />
+                    <path class="target-grid" d="M0 12H800 M0 62H800 M0 112H800 M0 162H800" />
+                    <polygon class="target-facebook-area" points="33.33,162 33.33,93.25 100.00,83.88 166.67,71.38 233.33,62.00 300.00,52.62 366.67,43.25 433.33,33.88 500.00,27.62 566.67,32.00 633.33,28.25 700.00,33.25 766.67,29.50 766.67,162" />
+                    <polyline class="target-facebook" points="33.33,93.25 100.00,83.88 166.67,71.38 233.33,62.00 300.00,52.62 366.67,43.25 433.33,33.88 500.00,27.62 566.67,32.00 633.33,28.25 700.00,33.25 766.67,29.50" />
+                  </svg>
+                  <div class="target-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+                </div>
+              </div>
+            </figure>
+          </div>
           <div class="target-volume-grid">
             <table class="campaign-summary target-volume">
               <caption>January–June targets</caption>
@@ -299,27 +331,27 @@
               </tbody>
             </table>
           </div>
-          <figure class="target-figure">
-            <figcaption>Cost per result targets for the same 12 months, indexed to January = 100. Lower is better.</figcaption>
-            <div class="target-plot" aria-hidden="true">
-              <div class="target-axis"><span>100</span><span>90</span><span>80</span><span>70</span></div>
-              <div class="target-graph">
-                <svg viewBox="0 0 800 174" preserveAspectRatio="none" focusable="false">
-                  <rect class="target-band" x="400" y="12" width="400" height="150" />
-                  <path class="target-grid" d="M0 12H800 M0 62H800 M0 112H800 M0 162H800" />
-                  <polyline class="target-google" points="33.33,12 100.00,22 166.67,37 233.33,52 300.00,72 366.67,92 433.33,117 500.00,112 566.67,122 633.33,117 700.00,122 766.67,117" />
-                  <polyline class="target-facebook" points="33.33,12 100.00,22 166.67,32 233.33,42 300.00,57 366.67,77 433.33,97 500.00,102 566.67,97 633.33,107 700.00,102 766.67,97" />
-                </svg>
-                <div class="target-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
-              </div>
-            </div>
-            <ul class="target-legend">
-              <li><span class="target-key-google" aria-hidden="true"></span>Google Ads · cost per conversion</li>
-              <li><span class="target-key-facebook" aria-hidden="true"></span>Facebook Ads · cost per form lead</li>
-            </ul>
-          </figure>
           <details class="dash-table">
-            <summary>View monthly cost targets</summary>
+            <summary>View the 12-month cost targets</summary>
+            <figure class="target-figure">
+              <figcaption>Cost per result targets for the same 12 months, indexed to January = 100. Lower is better.</figcaption>
+              <div class="target-plot" aria-hidden="true">
+                <div class="target-axis"><span>100</span><span>90</span><span>80</span><span>70</span></div>
+                <div class="target-graph">
+                  <svg viewBox="0 0 800 174" preserveAspectRatio="none" focusable="false">
+                    <rect class="target-band" x="400" y="12" width="400" height="150" />
+                    <path class="target-grid" d="M0 12H800 M0 62H800 M0 112H800 M0 162H800" />
+                    <polyline class="target-google" points="33.33,12 100.00,22 166.67,37 233.33,52 300.00,72 366.67,92 433.33,117 500.00,112 566.67,122 633.33,117 700.00,122 766.67,117" />
+                    <polyline class="target-facebook" points="33.33,12 100.00,22 166.67,32 233.33,42 300.00,57 366.67,77 433.33,97 500.00,102 566.67,97 633.33,107 700.00,102 766.67,97" />
+                  </svg>
+                  <div class="target-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+                </div>
+              </div>
+              <ul class="target-legend">
+                <li><span class="target-key-google" aria-hidden="true"></span>Google Ads · cost per conversion</li>
+                <li><span class="target-key-facebook" aria-hidden="true"></span>Facebook Ads · cost per form lead</li>
+              </ul>
+            </figure>
             <div class="table-scroll" tabindex="0" role="region" aria-label="Monthly cost per result targets">
               <table>
                 <thead><tr><th scope="col">Month</th><th scope="col">Google Ads</th><th scope="col">Facebook Ads</th></tr></thead>
@@ -348,24 +380,21 @@
               <h3 id="campaign-report-title">Google Ads campaign results</h3>
             </div>
             <div class="campaign-kpi-caption campaign-kpi-caption-links">
-              <p>Hydro Facial · September 2026</p>
-              <a class="link" href="./assets/campaign-performance.pdf" target="_blank" rel="noopener">Campaign snapshots (PDF)</a>
+              <p>Manchester Dermatology Clinic account · September 2026</p>
+              <a class="link" href="./assets/campaign-highlights.pdf" target="_blank" rel="noopener">Campaign highlights (PDF)</a>
             </div>
             <dl class="outcome-kpis">
-              <div><dt>Tracked conversions</dt><dd>11</dd></div>
-              <div><dt>Cost per conversion</dt><dd>US$21.87</dd></div>
+              <div><dt>Tracked conversions across the account</dt><dd>30</dd></div>
+              <div><dt>Account cost per conversion</dt><dd>US$61.45</dd></div>
             </dl>
-            <p class="campaign-note">Google’s monthly summary reported a 60% decrease in cost per conversion for Hydro Facial.</p>
-            <table class="campaign-summary" aria-label="Selected Google Ads campaigns">
-              <thead><tr><th scope="col">Campaign</th><th scope="col">Tracked conversions</th><th scope="col">Cost per conversion</th></tr></thead>
+            <table class="campaign-summary" aria-label="Verified Google Ads cost per conversion">
+              <thead><tr><th scope="col">Reporting scope</th><th scope="col">Cost per conversion</th><th scope="col">Reported change</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Hydro Facial<small>September 2026</small><small>179 clicks · 8.46% CTR</small></th><td>11</td><td>US$21.87</td></tr>
-                <tr><th scope="row">Adult ADHD Assessment UK<small>July 2026</small><small>196 clicks · 10.33% CTR</small></th><td>5</td><td>£71.20</td></tr>
-                <tr><th scope="row">Adult ADHD Assessment UK<small>August 2026</small><small>246 clicks · 8.11% CTR</small></th><td>2</td><td>£267.05</td></tr>
-                <tr><th scope="row">Online Dermatologist<small>31 March – 22 April 2026</small><small>428 clicks · 4.61% CTR</small></th><td>3</td><td>£133.79</td></tr>
+                <tr><th scope="row">Manchester Dermatology Clinic<small>Account summary</small></th><td>US$61.45</td><td>−25%</td></tr>
+                <tr><th scope="row">Hydro Facial<small>Campaign summary</small></th><td>US$21.87</td><td>−60%</td></tr>
               </tbody>
             </table>
-            <p class="platform-src">Google Ads monthly summaries dated 3 August, 7 September and 5 October 2026, plus Online Dermatologist account data. Conversions are tracked actions.</p>
+            <p class="platform-src">Google Ads September 2026 summary, issued 5 October 2026. Conversions are platform-tracked actions.</p>
           </section>
           <section class="campaign-report" id="facebook-results" aria-labelledby="facebook-results-title">
             <div class="report-heading">
@@ -400,60 +429,6 @@
           </div>
           <p class="platform-src">The results above measure tracked conversions and form submissions. Confirmed bookings and revenue require matching CRM records.</p>
         </section>
-
-        <section class="campaign-report" id="dashboard" aria-labelledby="daily-performance-title">
-          <div class="report-heading">
-            <h3 id="daily-performance-title">Online Dermatologist daily performance</h3>
-            <p class="tag">Google Ads · 31 March – 22 April 2026</p>
-          </div>
-          <div class="campaign-metrics" role="group" aria-label="Online Dermatologist totals and chart metrics">
-            <button type="button" data-metric="clicks" aria-pressed="true" disabled><span>Clicks</span><b>428</b></button>
-            <button type="button" data-metric="impressions" aria-pressed="false" disabled><span>Impressions</span><b>9,277</b></button>
-            <button type="button" data-metric="ctr" aria-pressed="false" disabled><span>CTR</span><b>4.61%</b></button>
-            <button type="button" data-metric="cpc" aria-pressed="false" disabled><span>Avg. CPC</span><b>£0.94</b></button>
-            <button type="button" data-metric="cost" aria-pressed="false" disabled><span>Cost</span><b>£401.38</b></button>
-            <button type="button" data-metric="conv" aria-pressed="false" disabled><span>Conversions</span><b>3</b></button>
-          </div>
-          <div id="campaign-chart" hidden>
-            <div class="chart" id="daily-chart" tabindex="0" role="group" aria-label="Daily Google Ads performance, 31 March to 22 April 2026. Use the left and right arrow keys to read each day. The full data is in the table below."></div>
-            <p class="visually-hidden" id="chart-status" role="status"></p>
-            <p class="campaign-legend"><span class="ln" aria-hidden="true"></span><span id="chart-title">Clicks</span><span class="cv" aria-hidden="true"></span>Day with a conversion</p>
-          </div>
-          <details class="dash-table">
-            <summary>Show daily campaign figures</summary>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Daily campaign figures">
-              <table id="daily-table">
-                <thead><tr><th scope="col">Date</th><th scope="col">Impressions</th><th scope="col">Clicks</th><th scope="col">CTR</th><th scope="col">Spend</th><th scope="col">Conversions</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row"><time datetime="2026-03-31">31 Mar 2026</time></th><td><data value="153">153</data></td><td><data value="21">21</data></td><td>13.73%</td><td><data value="29.56">£29.56</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-01">1 Apr 2026</time></th><td><data value="92">92</data></td><td><data value="8">8</data></td><td>8.70%</td><td><data value="9.28">£9.28</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-02">2 Apr 2026</time></th><td><data value="0">0</data></td><td><data value="0">0</data></td><td>–</td><td><data value="0.00">£0.00</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-03">3 Apr 2026</time></th><td><data value="149">149</data></td><td><data value="18">18</data></td><td>12.08%</td><td><data value="20.72">£20.72</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-04">4 Apr 2026</time></th><td><data value="208">208</data></td><td><data value="20">20</data></td><td>9.62%</td><td><data value="20.64">£20.64</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-05">5 Apr 2026</time></th><td><data value="238">238</data></td><td><data value="26">26</data></td><td>10.92%</td><td><data value="28.14">£28.14</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-06">6 Apr 2026</time></th><td><data value="172">172</data></td><td><data value="19">19</data></td><td>11.05%</td><td><data value="19.46">£19.46</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-07">7 Apr 2026</time></th><td><data value="202">202</data></td><td><data value="20">20</data></td><td>9.90%</td><td><data value="17.26">£17.26</data></td><td><data value="1">1</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-08">8 Apr 2026</time></th><td><data value="296">296</data></td><td><data value="20">20</data></td><td>6.76%</td><td><data value="17.35">£17.35</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-09">9 Apr 2026</time></th><td><data value="406">406</data></td><td><data value="27">27</data></td><td>6.65%</td><td><data value="14.79">£14.79</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-10">10 Apr 2026</time></th><td><data value="668">668</data></td><td><data value="33">33</data></td><td>4.94%</td><td><data value="12.92">£12.92</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-11">11 Apr 2026</time></th><td><data value="615">615</data></td><td><data value="24">24</data></td><td>3.90%</td><td><data value="10.40">£10.40</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-12">12 Apr 2026</time></th><td><data value="168">168</data></td><td><data value="7">7</data></td><td>4.17%</td><td><data value="3.19">£3.19</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-13">13 Apr 2026</time></th><td><data value="619">619</data></td><td><data value="33">33</data></td><td>5.33%</td><td><data value="12.71">£12.71</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-14">14 Apr 2026</time></th><td><data value="1061">1,061</data></td><td><data value="62">62</data></td><td>5.84%</td><td><data value="29.90">£29.90</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-15">15 Apr 2026</time></th><td><data value="944">944</data></td><td><data value="42">42</data></td><td>4.45%</td><td><data value="19.56">£19.56</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-16">16 Apr 2026</time></th><td><data value="196">196</data></td><td><data value="0">0</data></td><td>0.00%</td><td><data value="0.00">£0.00</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-17">17 Apr 2026</time></th><td><data value="1008">1,008</data></td><td><data value="18">18</data></td><td>1.79%</td><td><data value="39.90">£39.90</data></td><td><data value="2">2</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-18">18 Apr 2026</time></th><td><data value="202">202</data></td><td><data value="1">1</data></td><td>0.50%</td><td><data value="0.18">£0.18</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-19">19 Apr 2026</time></th><td><data value="122">122</data></td><td><data value="3">3</data></td><td>2.46%</td><td><data value="10.10">£10.10</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-20">20 Apr 2026</time></th><td><data value="520">520</data></td><td><data value="9">9</data></td><td>1.73%</td><td><data value="41.70">£41.70</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-21">21 Apr 2026</time></th><td><data value="1132">1,132</data></td><td><data value="16">16</data></td><td>1.41%</td><td><data value="34.45">£34.45</data></td><td><data value="0">0</data></td></tr>
-                  <tr><th scope="row"><time datetime="2026-04-22">22 Apr 2026</time></th><td><data value="106">106</data></td><td><data value="1">1</data></td><td>0.94%</td><td><data value="9.16">£9.16</data></td><td><data value="0">0</data></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
-        </section>
-        <p class="platform-src">Online Dermatologist account data retrieved on 12 December 2026. The rounded daily spend figures add to £401.37.</p>
 
         <div class="channels">
           <div class="channel reveal" style="--c:#4285f4"><h4><i></i>Google Ads</h4><p>Search, display and conversion tracking for treatment and assessment campaigns.</p></div>

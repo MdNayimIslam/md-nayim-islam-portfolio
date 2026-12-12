@@ -24,11 +24,10 @@ Then open http://localhost:8107.
 
 ## Content notes
 
-- Campaign figures come from dated Google Ads summaries, Google Ads account data and a Meta notification, and describe only the named campaigns and periods.
+- Measured campaign figures come from a dated Google Ads account summary and Meta Ads Manager data. The annual volume and cost charts show planning targets.
 - `assets/trailers/`: a 24-second trailer per client site plus a 30-second portfolio trailer. Facts and prices on screen were taken from each live site in December 2026; the soundtracks are synthesised.
 - `assets/explainers/`: a 34-second service explainer animation per client, built from each site's own steps, prices and credentials.
 - `assets/intro/`: a 10-second brand intro in 16:9 and 1:1.
 - `assets/ads/kinetic-*.mp4` contains kinetic type concepts. Two additional vertical videos show credential-led creative for ADHD Health and Pharma Aesthetics.
-- The results dashboard on the homepage uses daily Google Ads data for the Online Dermatologist campaign (31 Mar – 22 Apr 2026), pulled through Supermetrics on 12 Dec 2026. Account totals: 9,277 impressions, 428 clicks, £401.38, 3 conversions. Rounded daily spend adds to £401.37.
 - `assets/ads/`: ad concepts per client (15-second 9:16 motion ad, feed 1:1, story 9:16 and Google Display 1200×628), built from each site's live offer. They are concepts and carry no results.
 - Private repositories are described but not linked. Public projects link to their GitHub repositories.
