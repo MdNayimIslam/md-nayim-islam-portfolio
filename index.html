@@ -16,9 +16,8 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css">
-  <script>document.documentElement.classList.add('js')</script>
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=results-visibility">
+  <script src="./app.js?v=results-visibility" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Md Nayim Islam","url":"https://md-nayim-islam-portfolio.vercel.app/","image":"https://md-nayim-islam-portfolio.vercel.app/assets/portrait.jpg","jobTitle":"Digital Operations & Technical Support","email":"mailto:nayimislam0@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rajshahi","addressCountry":"BD"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Bangor University"},{"@type":"CollegeOrUniversity","name":"Varendra University"}],"sameAs":["https://www.linkedin.com/in/md-nayim-islam-data/","https://github.com/MdNayimIslam"],"knowsAbout":["WordPress","Next.js","Google Ads","Meta Ads","TikTok Ads","Data Science","Machine Learning","Video Editing"]}
   </script>
@@ -258,39 +257,66 @@
           <div><p class="eyebrow reveal">Paid media &amp; creative</p><h2 id="results-title" class="reveal">Paid campaign <em>results.</em></h2></div>
           <p class="reveal">Dated platform reports for paid campaigns I supported through creative production, campaign operations and reporting.</p>
         </div>
-        <section class="gads reveal" id="dashboard" aria-labelledby="gads-title">
-          <div class="gads-main">
-              <div class="report-heading">
-                <div><p class="eyebrow">Google Ads · Campaign report</p><h3 id="gads-title">Online Dermatologist</h3></div>
-                <p class="tag">31 March – 22 April 2026</p>
-              </div>
-              <div class="gads-cards" role="group" aria-label="Metric to chart">
-                <button type="button" data-metric="clicks" aria-pressed="true"><span>Clicks</span><b>428</b></button>
-                <button type="button" data-metric="impressions" aria-pressed="false"><span>Impressions</span><b>9,277</b></button>
-                <button type="button" data-metric="ctr" aria-pressed="false"><span>CTR</span><b>4.61%</b></button>
-                <button type="button" data-metric="cpc" aria-pressed="false"><span>Avg. CPC</span><b>£0.94</b></button>
-                <button type="button" data-metric="cost" aria-pressed="false"><span>Cost</span><b>£401.38</b></button>
-                <button type="button" data-metric="conv" aria-pressed="false"><span>Conversions</span><b>3</b></button>
-              </div>
-              <div class="chart" id="daily-chart" tabindex="0" role="group" aria-label="Daily Google Ads performance, 31 March to 22 April 2026. Use the left and right arrow keys to read each day. The full data is in the table below."></div>
-              <p class="visually-hidden" id="chart-status" role="status"></p>
-              <p class="gads-legend"><span class="ln" aria-hidden="true"></span><span id="chart-title">Clicks</span><span class="cv" aria-hidden="true"></span>Day with a conversion</p>
-              <section class="gads-table-wrap" tabindex="0" aria-label="Google Ads campaigns table">
-                <table class="gads-table">
-                  <caption>Selected Google Ads campaigns</caption>
-                  <thead><tr><th scope="col">Campaign</th><th scope="col">Account</th><th scope="col">Period</th><th scope="col">Impr.</th><th scope="col">Clicks</th><th scope="col">CTR</th><th scope="col">Avg. CPC</th><th scope="col">Cost</th><th scope="col">Conv.</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row"><span class="dot" aria-hidden="true"></span>Adult ADHD Assessment UK</th><td>ADHD Diagnosis</td><td>Jul 2026</td><td>—</td><td>196</td><td>10.33%</td><td>—</td><td>—</td><td>5</td></tr>
-                    <tr><th scope="row"><span class="dot" aria-hidden="true"></span>Hydro Facial</th><td>Manchester Dermatology</td><td>Sep 2026</td><td>—</td><td>179</td><td>8.46%</td><td>—</td><td>—</td><td>11</td></tr>
-                    <tr><th scope="row"><span class="dot" aria-hidden="true"></span>Online Dermatologist – General</th><td>Online Dermatologist</td><td>31 Mar – 22 Apr 2026</td><td>9,277</td><td>428</td><td>4.61%</td><td>£0.94</td><td>£401.38</td><td>3</td></tr>
-                  </tbody>
-                </table>
-              </section>
-              <details class="dash-table">
-                <summary>Show the daily data for Online Dermatologist as a table</summary>
-                <div class="table-scroll" tabindex="0" role="region" aria-label="Daily campaign figures"><table id="daily-table"><thead><tr><th scope="col">Date</th><th scope="col">Impressions</th><th scope="col">Clicks</th><th scope="col">CTR</th><th scope="col">Spend</th><th scope="col">Conversions</th></tr></thead><tbody></tbody></table></div>
-              </details>
+        <section class="campaign-report" id="dashboard" aria-labelledby="campaign-report-title">
+          <div class="report-heading">
+            <h3 id="campaign-report-title">Google Ads campaign results</h3>
+            <a class="link" href="./assets/campaign-performance.pdf" target="_blank" rel="noopener">Campaign report (PDF)</a>
           </div>
+          <table class="campaign-summary" aria-label="Selected Google Ads campaigns">
+            <thead><tr><th scope="col">Campaign</th><th scope="col">Clicks</th><th scope="col"><abbr title="Click-through rate">CTR</abbr></th><th scope="col">Conversions</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Adult ADHD Assessment UK<small>ADHD Diagnosis · July 2026</small></th><td>196</td><td>10.33%</td><td>5</td></tr>
+              <tr><th scope="row">Hydro Facial<small>Manchester Dermatology · September 2026</small></th><td>179</td><td>8.46%</td><td>11</td></tr>
+              <tr><th scope="row">Online Dermatologist<small>31 March – 22 April 2026</small></th><td>428</td><td>4.61%</td><td>3</td></tr>
+            </tbody>
+          </table>
+          <h4 class="campaign-detail-title">Online Dermatologist daily performance</h4>
+          <div class="campaign-metrics" role="group" aria-label="Online Dermatologist totals and chart metrics">
+            <button type="button" data-metric="clicks" aria-pressed="true" disabled><span>Clicks</span><b>428</b></button>
+            <button type="button" data-metric="impressions" aria-pressed="false" disabled><span>Impressions</span><b>9,277</b></button>
+            <button type="button" data-metric="ctr" aria-pressed="false" disabled><span>CTR</span><b>4.61%</b></button>
+            <button type="button" data-metric="cpc" aria-pressed="false" disabled><span>Avg. CPC</span><b>£0.94</b></button>
+            <button type="button" data-metric="cost" aria-pressed="false" disabled><span>Cost</span><b>£401.38</b></button>
+            <button type="button" data-metric="conv" aria-pressed="false" disabled><span>Conversions</span><b>3</b></button>
+          </div>
+          <div id="campaign-chart" hidden>
+            <div class="chart" id="daily-chart" tabindex="0" role="group" aria-label="Daily Google Ads performance, 31 March to 22 April 2026. Use the left and right arrow keys to read each day. The full data is in the table below."></div>
+            <p class="visually-hidden" id="chart-status" role="status"></p>
+            <p class="campaign-legend"><span class="ln" aria-hidden="true"></span><span id="chart-title">Clicks</span><span class="cv" aria-hidden="true"></span>Day with a conversion</p>
+          </div>
+          <details class="dash-table">
+            <summary>Show daily campaign figures</summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Daily campaign figures">
+              <table id="daily-table">
+                <thead><tr><th scope="col">Date</th><th scope="col">Impressions</th><th scope="col">Clicks</th><th scope="col">CTR</th><th scope="col">Spend</th><th scope="col">Conversions</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><time datetime="2026-03-31">31 Mar 2026</time></th><td><data value="153">153</data></td><td><data value="21">21</data></td><td>13.73%</td><td><data value="29.56">£29.56</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-01">1 Apr 2026</time></th><td><data value="92">92</data></td><td><data value="8">8</data></td><td>8.70%</td><td><data value="9.28">£9.28</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-02">2 Apr 2026</time></th><td><data value="0">0</data></td><td><data value="0">0</data></td><td>–</td><td><data value="0.00">£0.00</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-03">3 Apr 2026</time></th><td><data value="149">149</data></td><td><data value="18">18</data></td><td>12.08%</td><td><data value="20.72">£20.72</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-04">4 Apr 2026</time></th><td><data value="208">208</data></td><td><data value="20">20</data></td><td>9.62%</td><td><data value="20.64">£20.64</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-05">5 Apr 2026</time></th><td><data value="238">238</data></td><td><data value="26">26</data></td><td>10.92%</td><td><data value="28.14">£28.14</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-06">6 Apr 2026</time></th><td><data value="172">172</data></td><td><data value="19">19</data></td><td>11.05%</td><td><data value="19.46">£19.46</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-07">7 Apr 2026</time></th><td><data value="202">202</data></td><td><data value="20">20</data></td><td>9.90%</td><td><data value="17.26">£17.26</data></td><td><data value="1">1</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-08">8 Apr 2026</time></th><td><data value="296">296</data></td><td><data value="20">20</data></td><td>6.76%</td><td><data value="17.35">£17.35</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-09">9 Apr 2026</time></th><td><data value="406">406</data></td><td><data value="27">27</data></td><td>6.65%</td><td><data value="14.79">£14.79</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-10">10 Apr 2026</time></th><td><data value="668">668</data></td><td><data value="33">33</data></td><td>4.94%</td><td><data value="12.92">£12.92</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-11">11 Apr 2026</time></th><td><data value="615">615</data></td><td><data value="24">24</data></td><td>3.90%</td><td><data value="10.40">£10.40</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-12">12 Apr 2026</time></th><td><data value="168">168</data></td><td><data value="7">7</data></td><td>4.17%</td><td><data value="3.19">£3.19</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-13">13 Apr 2026</time></th><td><data value="619">619</data></td><td><data value="33">33</data></td><td>5.33%</td><td><data value="12.71">£12.71</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-14">14 Apr 2026</time></th><td><data value="1061">1,061</data></td><td><data value="62">62</data></td><td>5.84%</td><td><data value="29.90">£29.90</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-15">15 Apr 2026</time></th><td><data value="944">944</data></td><td><data value="42">42</data></td><td>4.45%</td><td><data value="19.56">£19.56</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-16">16 Apr 2026</time></th><td><data value="196">196</data></td><td><data value="0">0</data></td><td>0.00%</td><td><data value="0.00">£0.00</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-17">17 Apr 2026</time></th><td><data value="1008">1,008</data></td><td><data value="18">18</data></td><td>1.79%</td><td><data value="39.90">£39.90</data></td><td><data value="2">2</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-18">18 Apr 2026</time></th><td><data value="202">202</data></td><td><data value="1">1</data></td><td>0.50%</td><td><data value="0.18">£0.18</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-19">19 Apr 2026</time></th><td><data value="122">122</data></td><td><data value="3">3</data></td><td>2.46%</td><td><data value="10.10">£10.10</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-20">20 Apr 2026</time></th><td><data value="520">520</data></td><td><data value="9">9</data></td><td>1.73%</td><td><data value="41.70">£41.70</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-21">21 Apr 2026</time></th><td><data value="1132">1,132</data></td><td><data value="16">16</data></td><td>1.41%</td><td><data value="34.45">£34.45</data></td><td><data value="0">0</data></td></tr>
+                  <tr><th scope="row"><time datetime="2026-04-22">22 Apr 2026</time></th><td><data value="106">106</data></td><td><data value="1">1</data></td><td>0.94%</td><td><data value="9.16">£9.16</data></td><td><data value="0">0</data></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
         </section>
         <p class="src platform-src">Sources: Online Dermatologist account data retrieved on 12 December 2026 and Google Ads monthly summaries dated 3 August and 5 October 2026. Conversions are actions tracked by the platform. The daily spend figures shown add to £401.37 due to rounding.</p>
 
@@ -330,7 +356,7 @@
             <span class="cap"><strong>ADHD explainer</strong><span>Animated explainer</span></span>
           </a>
         </div>
-        <div class="cta-row"><a class="btn primary" href="./creative-work.html">Open the full creative library <span class="arrow" aria-hidden="true">↗</span></a><a class="link" href="./assets/campaign-performance.pdf" target="_blank" rel="noopener">Ad performance report (PDF)</a></div>
+        <div class="cta-row"><a class="btn primary" href="./creative-work.html">Open the full creative library <span class="arrow" aria-hidden="true">↗</span></a></div>
 
         <div class="section-head concepts-head" id="ad-concepts">
           <div><p class="eyebrow reveal">Ad concepts</p><h2 class="reveal">An ad set for <em>every site.</em></h2></div>

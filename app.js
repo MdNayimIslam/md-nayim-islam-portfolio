@@ -25,7 +25,7 @@
 
   // Reveal on scroll
   const revealables = document.querySelectorAll('.reveal, .result');
-  if ('IntersectionObserver' in window) {
+  if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -34,8 +34,6 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealables.forEach((el) => io.observe(el));
-  } else {
-    revealables.forEach((el) => el.classList.add('in'));
   }
 
   // Spotlight on service cards
@@ -142,17 +140,11 @@
 (() => {
   const host = document.getElementById('daily-chart');
   if (!host) return;
-  const raw = [
-    ['2026-03-31', 153, 21, 29.56, 0], ['2026-04-01', 92, 8, 9.28, 0], ['2026-04-02', 0, 0, 0, 0],
-    ['2026-04-03', 149, 18, 20.72, 0], ['2026-04-04', 208, 20, 20.64, 0], ['2026-04-05', 238, 26, 28.14, 0],
-    ['2026-04-06', 172, 19, 19.46, 0], ['2026-04-07', 202, 20, 17.26, 1], ['2026-04-08', 296, 20, 17.35, 0],
-    ['2026-04-09', 406, 27, 14.79, 0], ['2026-04-10', 668, 33, 12.92, 0], ['2026-04-11', 615, 24, 10.4, 0],
-    ['2026-04-12', 168, 7, 3.19, 0], ['2026-04-13', 619, 33, 12.71, 0], ['2026-04-14', 1061, 62, 29.9, 0],
-    ['2026-04-15', 944, 42, 19.56, 0], ['2026-04-16', 196, 0, 0, 0], ['2026-04-17', 1008, 18, 39.9, 2],
-    ['2026-04-18', 202, 1, 0.18, 0], ['2026-04-19', 122, 3, 10.1, 0], ['2026-04-20', 520, 9, 41.7, 0],
-    ['2026-04-21', 1132, 16, 34.45, 0], ['2026-04-22', 106, 1, 9.16, 0],
-  ];
-  const rows = raw.map(([d, impressions, clicks, cost, conv]) => ({ date: new Date(d + 'T12:00:00'), impressions, clicks, cost, conv, ctr: impressions ? clicks / impressions * 100 : 0, cpc: clicks ? cost / clicks : 0 }));
+  const rows = [...document.querySelectorAll('#daily-table tbody tr')].map((row) => {
+    const date = new Date(row.querySelector('time').dateTime + 'T12:00:00');
+    const [impressions, clicks, cost, conv] = [...row.querySelectorAll('data')].map((field) => Number(field.value));
+    return { date, impressions, clicks, cost, conv, ctr: impressions ? clicks / impressions * 100 : 0, cpc: clicks ? cost / clicks : 0 };
+  });
   const fmtDay = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const gbp = (v) => '£' + v.toFixed(2);
   const fmt = { clicks: (v) => v.toLocaleString('en-GB'), impressions: (v) => v.toLocaleString('en-GB'), cost: gbp, cpc: gbp, ctr: (v) => v.toFixed(2) + '%', conv: (v) => String(v) };
@@ -222,19 +214,21 @@
     if (document.activeElement === host) show(rows.length - 1);
   }
 
-  const cards = document.querySelectorAll('#dashboard .gads-cards [data-metric]');
-  cards.forEach((b) => b.addEventListener('click', () => {
-    metric = b.dataset.metric;
-    cards.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-    document.getElementById('chart-title').textContent = names[metric];
-    draw();
-  }));
-  const tbody = document.querySelector('#daily-table tbody');
-  if (tbody) rows.forEach((r) => {
-    const tr = document.createElement('tr');
-    [r.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), fmt.impressions(r.impressions), fmt.clicks(r.clicks), ctr(r), gbp(r.cost), String(r.conv)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
-    tbody.appendChild(tr);
+  const cards = document.querySelectorAll('#dashboard .campaign-metrics [data-metric]');
+  cards.forEach((button) => {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      metric = button.dataset.metric;
+      cards.forEach((card) => card.setAttribute('aria-pressed', String(card === button)));
+      document.getElementById('chart-title').textContent = names[metric];
+      draw();
+    });
   });
+  document.getElementById('campaign-chart').hidden = false;
   draw();
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(draw).observe(host);
+  } else {
+    window.addEventListener('resize', draw);
+  }
 })();
