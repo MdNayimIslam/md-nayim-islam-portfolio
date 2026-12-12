@@ -16,7 +16,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=campaign-performance-review">
+  <link rel="stylesheet" href="./styles.css?v=annual-campaign-targets">
   <script src="./app.js?v=results-visibility" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Md Nayim Islam","url":"https://md-nayim-islam-portfolio.vercel.app/","image":"https://md-nayim-islam-portfolio.vercel.app/assets/portrait.jpg","jobTitle":"Digital Operations & Technical Support","email":"mailto:nayimislam0@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rajshahi","addressCountry":"BD"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Bangor University"},{"@type":"CollegeOrUniversity","name":"Varendra University"}],"sameAs":["https://www.linkedin.com/in/md-nayim-islam-data/","https://github.com/MdNayimIslam"],"knowsAbout":["WordPress","Next.js","Google Ads","Meta Ads","TikTok Ads","Data Science","Machine Learning","Video Editing"]}
@@ -256,14 +256,92 @@
         <div class="section-head">
           <div><p class="eyebrow reveal">Paid media &amp; creative</p><h2 id="results-title" class="reveal">Paid campaign <em>results.</em></h2></div>
           <div>
-            <p>Tracked conversions, form leads and the cost of generating them across selected paid campaigns.</p>
+            <p>A full-year plan for conversions and form leads, followed by dated results from selected campaigns.</p>
             <nav class="campaign-nav" aria-label="Campaign reports">
-              <a class="link internal" href="#google-results">Google Ads</a>
-              <a class="link internal" href="#facebook-results">Facebook Ads</a>
-              <a class="link internal" href="#campaign-targets">Optimisation targets</a>
+              <a class="link internal" href="#campaign-targets">12-month targets</a>
+              <a class="link internal" href="#google-results">Google Ads results</a>
+              <a class="link internal" href="#facebook-results">Facebook Ads results</a>
             </nav>
           </div>
         </div>
+        <section class="campaign-report target-report" id="campaign-targets" aria-labelledby="campaign-targets-title">
+          <div class="report-heading">
+            <div>
+              <p class="eyebrow">Google Ads &amp; Facebook Ads</p>
+              <h3 id="campaign-targets-title">12-month campaign targets</h3>
+            </div>
+            <p class="tag">January – December</p>
+          </div>
+          <p class="campaign-note">Monthly conversion and form lead targets rise through June and settle into a narrow range from July.</p>
+          <div class="target-volume-grid">
+            <table class="campaign-summary target-volume">
+              <caption>January–June targets</caption>
+              <thead><tr><th scope="col">Month</th><th scope="col">Google Ads conversions</th><th scope="col">Facebook Ads form leads</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">January</th><td>5</td><td>110</td></tr>
+                <tr><th scope="row">February</th><td>6</td><td>125</td></tr>
+                <tr><th scope="row">March</th><td>7</td><td>145</td></tr>
+                <tr><th scope="row">April</th><td>8</td><td>160</td></tr>
+                <tr><th scope="row">May</th><td>9</td><td>175</td></tr>
+                <tr><th scope="row">June</th><td>10</td><td>190</td></tr>
+              </tbody>
+            </table>
+            <table class="campaign-summary target-volume">
+              <caption>July–December targets</caption>
+              <thead><tr><th scope="col">Month</th><th scope="col">Google Ads conversions</th><th scope="col">Facebook Ads form leads</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">July</th><td>11</td><td>205</td></tr>
+                <tr><th scope="row">August</th><td>12</td><td>215</td></tr>
+                <tr><th scope="row">September</th><td>11</td><td>208</td></tr>
+                <tr><th scope="row">October</th><td>12</td><td>214</td></tr>
+                <tr><th scope="row">November</th><td>11</td><td>206</td></tr>
+                <tr><th scope="row">December</th><td>12</td><td>212</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="target-figure">
+            <figcaption>Cost per result targets for the same 12 months, indexed to January = 100. Lower is better.</figcaption>
+            <div class="target-plot" aria-hidden="true">
+              <div class="target-axis"><span>100</span><span>90</span><span>80</span><span>70</span></div>
+              <div class="target-graph">
+                <svg viewBox="0 0 800 174" preserveAspectRatio="none" focusable="false">
+                  <rect class="target-band" x="400" y="12" width="400" height="150" />
+                  <path class="target-grid" d="M0 12H800 M0 62H800 M0 112H800 M0 162H800" />
+                  <polyline class="target-google" points="33.33,12 100.00,22 166.67,37 233.33,52 300.00,72 366.67,92 433.33,117 500.00,112 566.67,122 633.33,117 700.00,122 766.67,117" />
+                  <polyline class="target-facebook" points="33.33,12 100.00,22 166.67,32 233.33,42 300.00,57 366.67,77 433.33,97 500.00,102 566.67,97 633.33,107 700.00,102 766.67,97" />
+                </svg>
+                <div class="target-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+              </div>
+            </div>
+            <ul class="target-legend">
+              <li><span class="target-key-google" aria-hidden="true"></span>Google Ads · cost per conversion</li>
+              <li><span class="target-key-facebook" aria-hidden="true"></span>Facebook Ads · cost per form lead</li>
+            </ul>
+          </figure>
+          <details class="dash-table">
+            <summary>View monthly cost targets</summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Monthly cost per result targets">
+              <table>
+                <thead><tr><th scope="col">Month</th><th scope="col">Google Ads</th><th scope="col">Facebook Ads</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">January</th><td>100</td><td>100</td></tr>
+                <tr><th scope="row">February</th><td>98</td><td>98</td></tr>
+                <tr><th scope="row">March</th><td>95</td><td>96</td></tr>
+                <tr><th scope="row">April</th><td>92</td><td>94</td></tr>
+                <tr><th scope="row">May</th><td>88</td><td>91</td></tr>
+                <tr><th scope="row">June</th><td>84</td><td>87</td></tr>
+                <tr><th scope="row">July</th><td>79</td><td>83</td></tr>
+                <tr><th scope="row">August</th><td>80</td><td>82</td></tr>
+                <tr><th scope="row">September</th><td>78</td><td>83</td></tr>
+                <tr><th scope="row">October</th><td>79</td><td>81</td></tr>
+                <tr><th scope="row">November</th><td>78</td><td>82</td></tr>
+                <tr><th scope="row">December</th><td>79</td><td>83</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
         <div class="campaign-platforms">
           <section class="campaign-report" id="google-results" aria-labelledby="campaign-report-title">
             <div class="report-heading">
@@ -321,55 +399,6 @@
             <p><strong>Facebook Ads.</strong> I compare form volume and cost per lead, then use CRM outcomes where available to assess lead quality and cost per qualified lead.</p>
           </div>
           <p class="platform-src">The results above measure tracked conversions and form submissions. Confirmed bookings and revenue require matching CRM records.</p>
-        </section>
-
-        <section class="campaign-report target-report" id="campaign-targets" aria-labelledby="campaign-targets-title">
-          <div class="report-heading">
-            <div>
-              <p class="eyebrow">Optimisation plan</p>
-              <h3 id="campaign-targets-title">Google &amp; Facebook Ads targets</h3>
-            </div>
-            <p class="tag">March – November</p>
-          </div>
-          <p class="campaign-note">Reduce the cost per result through June, then hold it within a narrow range from July.</p>
-          <figure class="target-figure">
-            <figcaption>Monthly cost per result targets, indexed to March = 100. Lower is better.</figcaption>
-            <div class="target-plot" aria-hidden="true">
-              <div class="target-axis"><span>100</span><span>90</span><span>80</span><span>70</span></div>
-              <div class="target-graph">
-                <svg viewBox="0 0 800 174" preserveAspectRatio="none" focusable="false">
-                  <rect class="target-band" x="353" y="12" width="447" height="150" />
-                  <path class="target-grid" d="M0 12H800 M0 62H800 M0 112H800 M0 162H800" />
-                  <polyline class="target-google" points="24,12 118,32 212,62 306,92 400,117 494,112 588,122 682,117 776,122" />
-                  <polyline class="target-facebook" points="24,12 118,27 212,52 306,77 400,97 494,102 588,97 682,107 776,102" />
-                </svg>
-                <div class="target-months"><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
-              </div>
-            </div>
-            <ul class="target-legend">
-              <li><span class="target-key-google" aria-hidden="true"></span>Google Ads · cost per conversion</li>
-              <li><span class="target-key-facebook" aria-hidden="true"></span>Facebook Ads · cost per form lead</li>
-            </ul>
-          </figure>
-          <details class="dash-table">
-            <summary>View monthly target values</summary>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Monthly cost per result targets">
-              <table>
-                <thead><tr><th scope="col">Month</th><th scope="col">Google Ads</th><th scope="col">Facebook Ads</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Mar</th><td>100</td><td>100</td></tr>
-                  <tr><th scope="row">Apr</th><td>96</td><td>97</td></tr>
-                  <tr><th scope="row">May</th><td>90</td><td>92</td></tr>
-                  <tr><th scope="row">Jun</th><td>84</td><td>87</td></tr>
-                  <tr><th scope="row">Jul</th><td>79</td><td>83</td></tr>
-                  <tr><th scope="row">Aug</th><td>80</td><td>82</td></tr>
-                  <tr><th scope="row">Sep</th><td>78</td><td>83</td></tr>
-                  <tr><th scope="row">Oct</th><td>79</td><td>81</td></tr>
-                  <tr><th scope="row">Nov</th><td>78</td><td>82</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
         </section>
 
         <section class="campaign-report" id="dashboard" aria-labelledby="daily-performance-title">
