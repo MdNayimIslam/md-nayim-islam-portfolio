@@ -11,6 +11,7 @@
   const menu = document.querySelector('.menu');
   const nav = document.querySelector('#navigation');
   if (menu && nav) {
+    header?.classList.add('menu-ready');
     const setOpen = (open) => {
       menu.setAttribute('aria-expanded', String(open));
       menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -24,7 +25,7 @@
   }
 
   // Reveal on scroll
-  const revealables = document.querySelectorAll('.reveal, .result');
+  const revealables = document.querySelectorAll('.reveal');
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -50,9 +51,6 @@
     if (!(e.target instanceof HTMLVideoElement) || e.target.muted) return;
     document.querySelectorAll('video').forEach((v) => { if (v !== e.target && !v.muted) v.pause(); });
   }, true);
-
-  // Pause decorative autoplay video when reduced motion is requested
-  if (reduce) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 
   // Copy email
   const toast = document.querySelector('.toast');
@@ -117,7 +115,7 @@
           asset.controls = true;
           asset.playsInline = true;
           const poster = link.querySelector('img');
-          if (poster) asset.poster = poster.src;
+          if (poster) asset.poster = poster.currentSrc || poster.src;
           asset.setAttribute('aria-label', title.textContent);
         } else {
           asset.alt = title.textContent;

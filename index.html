@@ -16,8 +16,8 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=annual-campaign-charts">
-  <script src="./app.js?v=annual-campaign-charts" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=portfolio-audit">
+  <script src="./app.js?v=portfolio-audit" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Md Nayim Islam","url":"https://md-nayim-islam-portfolio.vercel.app/","image":"https://md-nayim-islam-portfolio.vercel.app/assets/portrait.jpg","jobTitle":"Digital Operations & Technical Support","email":"mailto:nayimislam0@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rajshahi","addressCountry":"BD"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Bangor University"},{"@type":"CollegeOrUniversity","name":"Varendra University"}],"sameAs":["https://www.linkedin.com/in/md-nayim-islam-data/","https://github.com/MdNayimIslam"],"knowsAbout":["WordPress","Next.js","Google Ads","Meta Ads","TikTok Ads","Data Science","Machine Learning","Video Editing"]}
   </script>
@@ -25,7 +25,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="header" id="top-bar">
+  <header class="header has-nav" id="top-bar">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">n</span><span>Md Nayim Islam</span></a>
     <nav class="nav" id="navigation" aria-label="Main navigation">
       <a href="#work">Case studies</a>
@@ -33,6 +33,7 @@
       <a href="#results">Campaign results</a>
       <a href="#about">Experience</a>
       <a href="./creative-work.html">Creative work</a>
+      <a class="nav-contact" href="#contact">Contact</a>
     </nav>
     <div class="header-actions">
       <a class="btn primary small hire" href="#contact">Contact</a>
@@ -46,12 +47,12 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="status reveal"><i aria-hidden="true"></i> Open to on-site, hybrid and remote roles</p>
-          <h1 id="hero-title" class="reveal" style="--d:.08s">Md Nayim<br><em>Islam.</em></h1>
+          <h1 id="hero-title" class="reveal" style="--d:.08s">Md Nayim <br><em>Islam.</em></h1>
           <p class="hero-lead reveal" style="--d:.16s"><strong>Digital Operations &amp; Technical Support</strong></p>
           <p class="hero-summary reveal" style="--d:.18s">I support websites, booking systems, CRM and campaign reporting across eight UK brands. I hold an MSc in Advanced Data Science with Distinction and use data to understand operational problems and verify fixes.</p>
           <div class="actions reveal" style="--d:.24s">
             <a class="btn primary" href="#work">View case studies <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="btn" href="./assets/trailers/portfolio.mp4" data-media="video" data-title="Portfolio trailer" data-brand="Md Nayim Islam" data-desc="Eight UK brands, real ad results and the creative, in 30 seconds."><span class="play-dot" aria-hidden="true"></span>Watch my showreel</a>
+            <a class="btn" href="./assets/trailers/portfolio-showreel.mp4" data-media="video" data-title="Portfolio trailer" data-brand="Md Nayim Islam" data-desc="Selected UK client work, campaign results and creative production in 30 seconds."><span class="play-dot" aria-hidden="true"></span>Watch my showreel</a>
           </div>
         </div>
         <div class="hero-visual reveal" style="--d:.2s">
@@ -131,7 +132,7 @@
               <li>Built the custom WordPress theme for the public site</li>
               <li>Developed the Patient Portal plugin: eligibility flow, passwordless sign-in, lead capture, and separate patient, doctor, pharmacy and admin portals</li>
               <li>Built a Referral Rewards plugin with WooCommerce: patient wallets, order qualification and auditable payouts</li>
-              <li>Release pipeline that packages and checksums every WordPress build in GitHub Actions</li>
+              <li>Set up GitHub Actions to package WordPress releases and generate checksums</li>
               <li>Supported paid campaigns across Google, Meta and TikTok</li>
             </ul>
             <ul class="chips"><li>WordPress</li><li>PHP 8.3</li><li>WooCommerce</li><li>GitHub Actions</li><li>Google · Meta · TikTok Ads</li></ul>
@@ -140,10 +141,11 @@
         </article>
 
         <article class="case reveal">
-          <div class="case-media">
+          <a class="case-media case-video" href="./assets/showreel.mp4" data-media="video" data-title="Manchester Dermatology Clinic campaign montage" data-brand="Manchester Dermatology Clinic" aria-label="Watch the Manchester Dermatology Clinic campaign montage">
             <span class="badge">Campaign creative</span>
-            <video autoplay muted loop playsinline preload="metadata" poster="./assets/thumbs/showreel-720.webp" aria-label="Montage of campaign videos for Manchester Dermatology Clinic"><source src="./assets/showreel.mp4" type="video/mp4"></video>
-          </div>
+            <img width="540" height="960" src="./assets/thumbs/showreel-720.webp" alt="" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+          </a>
           <div class="case-body">
             <div class="top"><p class="tag">Dermatology &amp; aesthetics · Manchester</p><span class="lock live">Live</span></div>
             <h3>Manchester Dermatology Clinic</h3>
@@ -219,7 +221,7 @@
       </div>
 
       <div class="section-head" id="tours" style="margin-top:110px">
-        <div><p class="eyebrow reveal">Website trailers</p><h2 class="reveal">Every site, <em>in 24 seconds.</em></h2></div>
+        <div><p class="eyebrow reveal">Website trailers</p><h2 class="reveal">Six sites, <em>24 seconds each.</em></h2></div>
         <p class="reveal">Six short videos covering the public websites and my contributions. Offers and pricing shown are from the time each video was made.</p>
       </div>
       <div class="tours">
@@ -656,8 +658,8 @@
         <article class="product reveal" style="--d:.12s">
           <div class="top"><span class="icon" aria-hidden="true">T</span><span class="lock">Software project</span></div>
           <h3>TradePilot AI</h3>
-          <p>A trading-automation platform with a visual bot builder, backtesting and paper trading, built around a strict risk engine.</p>
-          <ul class="feat"><li>16 strategies, 25+ pre-trade risk checks</li><li>No-lookahead backtests, Monte Carlo drawdowns</li><li>Leakage-safe ML signal filter</li></ul>
+          <p>A trading-automation platform with a visual bot builder, backtesting and paper trading, with risk checks for paper trading.</p>
+          <ul class="feat"><li>Strategy rules and pre-trade risk checks</li><li>No-lookahead backtests, Monte Carlo drawdowns</li><li>Machine-learning signal filter</li></ul>
           <ul class="chips"><li>Next.js</li><li>Prisma</li><li>Python</li></ul>
         </article>
         <article class="product reveal">
@@ -683,7 +685,7 @@
 
       <div class="research">
         <article class="reveal"><p class="tag">MSc dissertation · Python</p><h4>Mental health prediction with ML</h4><p>Compared six classifiers on 825 survey responses and assessed how preprocessing and class balancing affect evaluation.</p><a class="link" href="https://github.com/MdNayimIslam/mental-health-quarantine-ml" target="_blank" rel="noopener">View research code</a></article>
-        <article class="reveal" style="--d:.05s"><p class="tag">C++ · MPI · OpenMP</p><h4>Parallel image rendering</h4><p>A serial renderer rebuilt with Pthreads, OpenMP, MPI and hybrid MPI–OpenMP, then benchmarked.</p><a class="link" href="https://github.com/MdNayimIslam/Computer-Graphics-OpenGL" target="_blank" rel="noopener">Graphics source</a></article>
+        <article class="reveal" style="--d:.05s"><p class="tag">C++ · MPI · OpenMP</p><h4>Parallel image rendering</h4><p>MSc coursework comparing a serial renderer with Pthreads, OpenMP, MPI and hybrid MPI–OpenMP implementations.</p></article>
         <article class="reveal" style="--d:.1s"><p class="tag">BSc project · PHP · MySQL</p><h4>Hotel booking website</h4><p>Designed room search, booking and admin workflows for a PHP and MySQL application using AJAX.</p><a class="link internal" href="./hotel-booking.html">View the booking project</a></article>
         <article class="reveal" style="--d:.15s"><p class="tag">Data visualisation</p><h4>Global Burden of Disease</h4><p>25,704 records explored to compare mortality across demographic groups, for Information Visualisation.</p><a class="link" href="https://github.com/MdNayimIslam?tab=repositories" target="_blank" rel="noopener">All repositories</a></article>
       </div>
@@ -721,7 +723,7 @@
             <article class="reveal">
               <div><h3>MSc Advanced Data Science</h3><p class="org">Bangor University, UK · 2024–2025</p></div>
               <div class="grade"><b>Distinction</b><span>180 UK credits</span></div>
-              <div class="marks"><span>GPU &amp; Distributed Programming 88</span><span>Data Science 86</span><span>Research Methods 77</span><span>Information Visualisation 77</span><span>NLP 75</span><span>Dissertation 73</span></div>
+              <div class="marks"><span>GPU &amp; Distributed Programming 88%</span><span>Data Science 86%</span><span>Advanced Research Methods 77%</span><span>Information Visualisation 77%</span><span>Natural Language Processing 75%</span><span>MSc Individual Project 73%</span></div>
             </article>
             <article class="reveal">
               <div><h3>BSc Computer Science &amp; Engineering</h3><p class="org">Varendra University, Rajshahi · 2019–2023</p></div>

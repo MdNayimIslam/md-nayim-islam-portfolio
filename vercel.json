@@ -63,6 +63,11 @@
       "permanent": true
     },
     {
+      "source": "/assets/trailers/portfolio.mp4",
+      "destination": "/assets/trailers/portfolio-showreel.mp4",
+      "permanent": true
+    },
+    {
       "source": "/assets/campaign-performance.pdf",
       "destination": "/assets/campaign-highlights.pdf",
       "permanent": true
