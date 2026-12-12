@@ -28,11 +28,11 @@ function renderRooms() {
     info.textContent = room.feature + ' · ' + money.format(room.nightly) + ' per night';
     choice.type = 'button';
     choice.className = 'pill';
-    choice.textContent = 'Select room';
-    choice.setAttribute('aria-label', 'Select room: ' + room.name);
+    choice.textContent = 'Estimate stay';
+    choice.setAttribute('aria-label', 'Estimate stay: ' + room.name);
     choice.addEventListener('click', () => {
       summary.hidden = false;
-      summary.textContent = 'Sample booking summary: ' + room.name + ', ' + guests + (guests === 1 ? ' guest, ' : ' guests, ') + nights + (nights === 1 ? ' night, ' : ' nights, ') + money.format(room.nightly * nights) + ' total.';
+      summary.textContent = 'Estimated stay: ' + room.name + ', ' + guests + (guests === 1 ? ' guest, ' : ' guests, ') + nights + (nights === 1 ? ' night, ' : ' nights, ') + money.format(room.nightly * nights) + ' total.';
     });
     card.append(heading, info, choice);
     list.append(card);

@@ -35,5 +35,32 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/demos.html",
+      "destination": "/creative-work.html",
+      "permanent": true
+    },
+    {
+      "source": "/demos",
+      "destination": "/creative-work.html",
+      "permanent": true
+    },
+    {
+      "source": "/booking-demo.html",
+      "destination": "/hotel-booking.html",
+      "permanent": true
+    },
+    {
+      "source": "/booking-demo",
+      "destination": "/hotel-booking.html",
+      "permanent": true
+    },
+    {
+      "source": "/assets/ad-performance.pdf",
+      "destination": "/assets/campaign-performance.pdf",
+      "permanent": true
+    }
   ]
 }

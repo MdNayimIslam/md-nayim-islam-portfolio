@@ -23,39 +23,6 @@
     });
   }
 
-  // Rotating roles
-  const roles = document.querySelectorAll('.roles span');
-  if (roles.length > 1 && !reduce) {
-    let i = 0;
-    setInterval(() => {
-      const current = roles[i];
-      i = (i + 1) % roles.length;
-      current.classList.remove('on');
-      current.classList.add('off');
-      roles[i].classList.remove('off');
-      roles[i].classList.add('on');
-      setTimeout(() => current.classList.remove('off'), 750);
-    }, 2400);
-  }
-
-  // Counters
-  const animateCount = (el) => {
-    const target = parseFloat(el.dataset.count);
-    const decimals = Number(el.dataset.decimals || 0);
-    const suffix = el.querySelector('small');
-    const suffixHTML = suffix ? suffix.outerHTML : '';
-    if (reduce || !target) return;
-    const start = performance.now();
-    const duration = 1400;
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 4);
-      el.innerHTML = (target * eased).toLocaleString('en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffixHTML;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-
   // Reveal on scroll
   const revealables = document.querySelectorAll('.reveal, .result');
   if ('IntersectionObserver' in window) {
@@ -63,7 +30,6 @@
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('in');
-        entry.target.querySelectorAll('[data-count]').forEach(animateCount);
         io.unobserve(entry.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
@@ -104,12 +70,13 @@
   // Year
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  // Demo filters
+  // Creative library filters
   const filters = document.querySelector('.filters');
-  const tiles = document.querySelectorAll('.demo-tile');
-  const count = document.querySelector('#demo-count');
+  const tiles = document.querySelectorAll('.creative-tile');
+  const count = document.querySelector('#creative-count');
   if (filters) {
     filters.hidden = false;
+    if (count) count.textContent = tiles.length + ' items';
     filters.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-filter]');
       if (!btn) return;
@@ -189,10 +156,11 @@
   const fmtDay = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const gbp = (v) => '£' + v.toFixed(2);
   const fmt = { clicks: (v) => v.toLocaleString('en-GB'), impressions: (v) => v.toLocaleString('en-GB'), cost: gbp, cpc: gbp, ctr: (v) => v.toFixed(2) + '%', conv: (v) => String(v) };
-  const ctr = (r) => (r.impressions ? r.ctr.toFixed(2) + '%' : '–');
+  const ctr = (r) => r.impressions ? fmt.ctr(r.ctr) : '–';
   const names = { clicks: 'Clicks', impressions: 'Impressions', ctr: 'CTR', cpc: 'Avg. CPC', cost: 'Cost', conv: 'Conversions' };
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+  const reading = document.getElementById('chart-status');
   const tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('aria-hidden', 'true');
   let metric = 'clicks';
 
@@ -201,8 +169,9 @@
   function draw() {
     const W = host.clientWidth, H = host.clientHeight, m = { t: 10, r: 8, b: 26, l: 44 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    if (iw <= 0 || ih <= 0) return;
     const vals = rows.map((r) => r[metric]);
-    const peak = Math.max(...vals) * 1.05, stepV = niceStep(peak), ticks = Math.ceil(peak / stepV), top = stepV * ticks;
+    const peak = Math.max(1, Math.max(...vals) * 1.05), stepV = niceStep(peak), ticks = Math.ceil(peak / stepV), top = stepV * ticks;
     const x = (i) => m.l + (i / (rows.length - 1)) * iw;
     const y = (v) => m.t + ih - (v / top) * ih;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
@@ -223,7 +192,7 @@
     const dot = el('circle', { class: 'focus', r: 4.5, opacity: 0 }, svg);
     const hit = el('rect', { x: m.l - 10, y: 0, width: iw + 20, height: H, fill: 'transparent' }, svg);
     let cur = -1;
-    const show = (i) => {
+    const show = (i, announce = false) => {
       cur = Math.max(0, Math.min(rows.length - 1, i));
       const r = rows[cur], xx = x(cur);
       hair.setAttribute('x1', xx); hair.setAttribute('x2', xx); hair.setAttribute('opacity', 1);
@@ -233,15 +202,24 @@
       [['Clicks', fmt.clicks(r.clicks)], ['Impressions', fmt.impressions(r.impressions)], ['CTR', ctr(r)], ['Avg. CPC', r.clicks ? gbp(r.cpc) : '–'], ['Cost', gbp(r.cost)], ['Conversions', String(r.conv)]].forEach(([k, v]) => {
         const line = document.createElement('div'); const b = document.createElement('b'); b.textContent = v; const s = document.createElement('span'); s.textContent = ' ' + k; line.append(b, s); tip.appendChild(line);
       });
-      const right = xx < W / 2; tip.style.left = (right ? xx + 14 : xx - 14) + 'px'; tip.style.transform = right ? 'none' : 'translateX(-100%)'; tip.classList.add('on');
+      if (announce && reading) {
+        reading.textContent = h.textContent + '. ' + names[metric] + ': ' + fmt[metric](r[metric]) + '.';
+      }
+      const tipWidth = tip.offsetWidth;
+      const preferred = xx < W / 2 ? xx + 14 : xx - 14 - tipWidth;
+      tip.style.left = Math.max(0, Math.min(preferred, W - tipWidth)) + 'px';
+      tip.classList.add('on');
     };
     const hide = () => { hair.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); tip.classList.remove('on'); };
     hit.addEventListener('pointermove', (e) => { const b = svg.getBoundingClientRect(); const px = (e.clientX - b.left) * (W / b.width); show(Math.round((px - m.l) / iw * (rows.length - 1))); });
     hit.addEventListener('pointerleave', hide);
-    host.onfocus = () => show(cur < 0 ? rows.length - 1 : cur);
+    host.onfocus = () => show(cur < 0 ? rows.length - 1 : cur, true);
     host.onblur = hide;
-    host.onkeydown = (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(cur + (e.key === 'ArrowRight' ? 1 : -1)); } };
+    host.onkeydown = (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(cur + (e.key === 'ArrowRight' ? 1 : -1), true); } };
+    tip.classList.remove('on');
+    tip.style.left = '0px';
     host.replaceChildren(svg, tip);
+    if (document.activeElement === host) show(rows.length - 1);
   }
 
   const cards = document.querySelectorAll('#dashboard .gads-cards [data-metric]');
