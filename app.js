@@ -37,6 +37,48 @@
     revealables.forEach((el) => io.observe(el));
   }
 
+  const preview = document.querySelector('.reel-card video');
+  const previewToggle = document.querySelector('.reel-motion');
+  if (preview && previewToggle) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let enabled = !motion.matches;
+    let visible = false;
+
+    const updatePreviewControl = () => {
+      previewToggle.textContent = preview.paused ? 'Play preview' : 'Pause preview';
+    };
+    const syncPreview = () => {
+      if (enabled && visible && !document.hidden) {
+        if (!preview.getAttribute('src')) preview.src = preview.dataset.src;
+        preview.play().catch(updatePreviewControl);
+      } else {
+        preview.pause();
+      }
+    };
+
+    previewToggle.hidden = false;
+    updatePreviewControl();
+    preview.addEventListener('playing', updatePreviewControl);
+    preview.addEventListener('pause', updatePreviewControl);
+    previewToggle.addEventListener('click', () => {
+      enabled = preview.paused;
+      visible = true;
+      syncPreview();
+    });
+    document.addEventListener('visibilitychange', syncPreview);
+    motion.addEventListener('change', () => {
+      if (motion.matches) enabled = false;
+      syncPreview();
+    });
+    if ('IntersectionObserver' in window) {
+      const previewObserver = new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= 0.25;
+        syncPreview();
+      }, { threshold: 0.25 });
+      previewObserver.observe(preview);
+    }
+  }
+
   // Spotlight on service cards
   document.querySelectorAll('.service').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
@@ -85,6 +127,11 @@
       });
       if (count) count.textContent = n + (n === 1 ? ' item' : ' items');
     });
+
+    const requestedFilter = new URLSearchParams(window.location.search).get('filter') || window.location.hash.slice(1);
+    const matchingFilter = [...filters.querySelectorAll('button[data-filter]')]
+      .find((button) => button.dataset.filter === requestedFilter);
+    matchingFilter?.click();
   }
 
   // Media viewer
