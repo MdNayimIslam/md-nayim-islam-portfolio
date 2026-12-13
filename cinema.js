@@ -22,7 +22,7 @@
     ["grocery", "Groco", "University project · Local install", "Browse categories, check out and manage orders in the admin panel. Sample orders only."],
     ["fitness", "Healthy Life", "Flutter app · Web build", "A Flutter workout app with difficulty levels, featured workouts and a workout player."],
     ["blue", "Blue Eye", "Flutter app · Archived screens", "Original emulator screens from the project presentation: image input, voice input and the chatbot."],
-    ["excel", "Campaign reporting", "Workbook · Synthetic data", "An Excel reporting exercise comparing Google, Meta and TikTok on click rate, cost per acquisition and return on ad spend."],
+    ["excel", "Campaign reporting", "Workbook · Synthetic data", "An Excel dashboard comparing Google, Meta and TikTok on click rate, cost per acquisition and return on ad spend."],
     ["models", "Six classifiers", "Local reanalysis", "I kept identical feature rows together and oversampled only within training. Balanced accuracy ranged from 46.6% to 50.9% on one holdout."],
     ["mortality", "Global mortality", "Report figure", "My maps and trend charts show how deaths from venomous animal contact vary between countries and regions over time."],
     ["vocab", "Vocabulary growth", "Report figure", "How the number of distinct words grows as more words are read. This is the original plot from my analysis."],

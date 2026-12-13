@@ -39,6 +39,7 @@ function renderRooms() {
   });
 }
 
+form.addEventListener('change', renderRooms);
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   renderRooms();

@@ -51,7 +51,7 @@
     return P.events({ aria: 'Meta Conversions API sync, styled after Meta Events Manager', dataset: C.dataset, datasetSub: 'Dataset · Conversions API',
       dateLabel: `${day(C.from)} – ${day(C.to)}`,
       kpis: [{ label: 'Lead stage updates', value: nf(C.total), sub: 'from the tracker' }, { label: 'Sent to Meta', value: nf(C.sent), sub: pct(C.sent / C.total) + ' of all updates' }, { label: 'Kept local by rule', value: nf(C.localOnly), sub: 'not sent as events' }, { label: 'Held for review', value: nf(C.ambiguous + C.unmatched), sub: `${nf(C.ambiguous)} ambiguous · ${nf(C.unmatched)} unmatched` }],
-      chartTitle: 'Events received by month',
+      chartTitle: 'Events sent by month',
       chart: { kind: 'bar', labels: C.months.map(([m]) => short(m)), fmtL: v => nf(v), series: [{ values: C.months.map(x => x[1]), color: '#0866ff' }] },
       table: { caption: 'Lead stage events sent through the Conversions API', aria: 'Events sent to Meta by lead stage',
         columns: [{ label: 'Events', align: 'l' }, { label: 'Connection method', align: 'l' }, { label: 'Status', align: 'l' }, { label: 'Total events' }],
@@ -78,15 +78,15 @@
     const ms = r.months, t = k => ms.reduce((a, m) => a + num(m[k]), 0);
     const engRate = t('engagedSessions') / (t('sessions') || 1);
     return P.ga4({ aria: `${b.name} Google Analytics 4 report`, cls: 'rp-window', accountName: b.name, property: r.property, avatar: 'N', dateLabel: range(ms),
-      metrics: [{ label: 'Active users', value: compact(t('users')) }, { label: 'New users', value: compact(t('newUsers')) }, { label: 'Key events', value: compact(t('keyEvents')) }, { label: 'Engagement rate', value: pct(engRate) }],
-      chart: { labels: ms.map(m => short(m.month)), fmtL: v => compact(v), fmtR: v => nf(v), series: [{ name: 'Active users', values: ms.map(m => m.users), color: '#1a73e8' }, { name: 'Key events', values: ms.map(m => m.keyEvents), color: '#12b5cb', axis: 'r', dash: true }] },
+      metrics: [{ label: 'Avg. monthly active users', value: compact(t('users') / ms.length) }, { label: 'New users', value: compact(t('newUsers')) }, { label: 'Key events', value: compact(t('keyEvents')) }, { label: 'Engagement rate', value: pct(engRate) }],
+      chart: { labels: ms.map(m => short(m.month)), fmtL: v => compact(v), fmtR: v => nf(v), series: [{ name: 'Active users', values: ms.map(m => m.users), color: '#1a73e8' }, { name: 'Key events', values: ms.map(m => m.keyEvents), color: '#007587', axis: 'r', dash: true }] },
       side: { title: 'Sessions by', dim: 'Session primary channel group',
-        table: { caption: `Sessions and key events by channel, ${range(ms)}`, aria: `${b.name} sessions by channel`, columns: [{ label: 'Session primary…', align: 'l' }, { label: 'Sessions' }, { label: 'Key events' }],
+        table: { caption: `Sessions and key events by channel, ${range(ms)}`, aria: `${b.name} sessions by channel`, columns: [{ label: 'Channel', align: 'l' }, { label: 'Sessions' }, { label: 'Key events' }],
           rows: r.channels.map(c => ({ cells: [esc(c.channel), nf(c.sessions), nf(c.keyEvents)] })) } },
       table: { caption: `${b.name} Google Analytics 4 metrics by month`, aria: `${b.name} analytics by month`,
         columns: [{ label: 'Month', align: 'l' }, { label: 'Active users' }, { label: 'New users' }, { label: 'Sessions' }, { label: 'Engagement rate' }, { label: 'Average engagement time' }, { label: 'Key events' }],
         rows: ms.map(m => ({ cells: [esc(mon(m.month, true)), nf(m.users), nf(m.newUsers), nf(m.sessions), pct(num(m.engagedSessions) / (num(m.sessions) || 1)), secs(m.avgEngagementSec), nf(m.keyEvents)] })),
-        foot: ['Total', nf(t('users')), nf(t('newUsers')), nf(t('sessions')), pct(engRate), secs(t('avgEngagementSec') / ms.length), nf(t('keyEvents'))] } });
+        foot: ['Period total', '—', nf(t('newUsers')), nf(t('sessions')), pct(engRate), '—', nf(t('keyEvents'))] } });
   };
 
   const clarity = (b, r) => {
@@ -95,7 +95,7 @@
     const total = ms.reduce((a, m) => a + num(m.sessions), 0);
     const ins = (k, label, ic) => ({ label, icon: ic, value: nf1(avg(k)) + '%', note: `Months 4–12 average · ${nf1(first[k])}% in ${mon(first.month)}`, spark: P.sparkline(ms.map(m => m[k]), '#5c2e91') });
     return P.clarity({ aria: `${b.name} Microsoft Clarity dashboard`, cls: 'rp-window', project: r.project, avatar: 'N', dateLabel: range(ms),
-      cards: [{ label: 'Sessions', value: compact(total), sub: 'Total sessions' }, { label: 'Pages per session', value: avg('pagesPerSession').toFixed(2) }, { label: 'Scroll depth', value: nf1(avg('scrollDepth')) + '%' }, { label: 'Active time spent', value: secs(avg('activeTimeSec')) }],
+      cards: [{ label: 'Sessions', value: compact(total), sub: 'Full period' }, { label: 'Pages per session', value: avg('pagesPerSession').toFixed(2), sub: 'Months 4–12 average' }, { label: 'Scroll depth', value: nf1(avg('scrollDepth')) + '%', sub: 'Months 4–12 average' }, { label: 'Active time spent', value: secs(avg('activeTimeSec')), sub: 'Months 4–12 average' }],
       insights: [ins('deadClicks', 'Dead clicks', 'touch'), ins('rageClicks', 'Rage clicks', 'bolt'), ins('quickBacks', 'Quick backs', 'left'), ins('excessiveScroll', 'Excessive scrolling', 'down')],
       devices: Object.entries(r.devices || {}),
       table: { caption: `${b.name} Clarity metrics by month`, aria: `${b.name} Clarity metrics by month`,
@@ -105,15 +105,19 @@
 
   /* ---------- render ---------- */
   const put = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
-  load('./assets/data/tracking.json').then(d => {
+  load('./assets/data/tracking.json?v=reports12').then(d => {
     if (d.leads?.verified === true) put('tk-sheet', sheet(d));
     if (d.capi?.verified === true) put('tk-capi', capi(d));
     if (d.googleConversions?.verified === true) put('tk-gconv', gconv(d));
-  }).catch(() => put('tk-sheet', '<p class="rp-empty">The tracking data could not be loaded. Please refresh the page.</p>'));
+  }).catch(() => {
+    for (const id of ['tk-sheet', 'tk-capi', 'tk-gconv']) {
+      if (!document.getElementById(id)?.textContent.trim()) put(id, '<p class="rp-empty">The tracking data could not be loaded. Please refresh the page.</p>');
+    }
+  });
 
   const web = document.getElementById('tk-web-report');
   if (!web) return;
-  load('./assets/data/analytics.json?v=reports7').then(d => {
+  load('./assets/data/analytics.json?v=reports12').then(d => {
     const TOOLS = [{ id: 'ga4', name: 'Google Analytics 4' }, { id: 'clarity', name: 'Microsoft Clarity' }];
     const ok = r => r && Array.isArray(r.months) && r.months.length && (r.verified === true || r.illustrative === true);
     const brands = (d.brands || []).filter(b => TOOLS.some(t => ok(b[t.id])));
@@ -143,5 +147,5 @@
     tBox.addEventListener('click', e => { const x = e.target.closest('button[data-tool]'); if (!x) return; tool = x.dataset.tool; draw(true); tBox.querySelector(`[data-tool="${CSS.escape(tool)}"]`)?.focus(); });
     draw(false);
     if (location.hash === '#analytics') section.scrollIntoView({ behavior: 'instant' });
-  }).catch(() => { web.textContent = 'Website analytics could not load. Please refresh the page.'; });
+  }).catch(() => { document.getElementById('analytics-view').textContent = 'Website analytics unavailable'; web.textContent = 'Please refresh the page to try again.'; });
 })();

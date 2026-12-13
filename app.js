@@ -17,7 +17,17 @@
       menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       nav.classList.toggle('open', open);
     };
-    menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', e => {
+      const open = menu.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+      if (open && e.detail === 0) nav.querySelector('a')?.focus();
+    });
+    document.addEventListener('click', e => {
+      if (menu.getAttribute('aria-expanded') === 'true' && !header.contains(e.target)) setOpen(false);
+    });
+    header.addEventListener('focusout', e => {
+      if (e.relatedTarget && !header.contains(e.relatedTarget)) setOpen(false);
+    });
     nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setOpen(false); menu.focus(); }

@@ -81,7 +81,7 @@
           { "month": "2026-11", "users": 9720, "newUsers": 7791, "sessions": 13570, "engagedSessions": 8220, "keyEvents": 402, "avgEngagementSec": 79 }
         ],
         "channels": [
-          { "channel": "Paid Social", "sessions": 50543, "keyEvents": 1507 },
+          { "channel": "Paid Social", "sessions": 50543, "keyEvents": 1509 },
           { "channel": "Paid Search", "sessions": 35678, "keyEvents": 1234 },
           { "channel": "Organic Search", "sessions": 29731, "keyEvents": 638 },
           { "channel": "Direct", "sessions": 17839, "keyEvents": 340 },
@@ -195,7 +195,7 @@
           { "month": "2026-11", "users": 5897, "newUsers": 4929, "sessions": 7557, "engagedSessions": 4644, "keyEvents": 200, "avgEngagementSec": 74 }
         ],
         "channels": [
-          { "channel": "Paid Social", "sessions": 27507, "keyEvents": 780 },
+          { "channel": "Paid Social", "sessions": 27508, "keyEvents": 781 },
           { "channel": "Paid Search", "sessions": 19416, "keyEvents": 639 },
           { "channel": "Organic Search", "sessions": 16180, "keyEvents": 330 },
           { "channel": "Direct", "sessions": 9708, "keyEvents": 176 },
@@ -309,7 +309,7 @@
           { "month": "2026-11", "users": 9247, "newUsers": 7673, "sessions": 12123, "engagedSessions": 7448, "keyEvents": 355, "avgEngagementSec": 78 }
         ],
         "channels": [
-          { "channel": "Paid Social", "sessions": 42912, "keyEvents": 1211 },
+          { "channel": "Paid Social", "sessions": 42913, "keyEvents": 1210 },
           { "channel": "Paid Search", "sessions": 30291, "keyEvents": 992 },
           { "channel": "Organic Search", "sessions": 25242, "keyEvents": 513 },
           { "channel": "Direct", "sessions": 15145, "keyEvents": 274 },
@@ -423,7 +423,7 @@
           { "month": "2026-11", "users": 7256, "newUsers": 5754, "sessions": 9324, "engagedSessions": 5760, "keyEvents": 277, "avgEngagementSec": 75 }
         ],
         "channels": [
-          { "channel": "Paid Social", "sessions": 35780, "keyEvents": 998 },
+          { "channel": "Paid Social", "sessions": 35779, "keyEvents": 998 },
           { "channel": "Paid Search", "sessions": 25256, "keyEvents": 818 },
           { "channel": "Organic Search", "sessions": 21047, "keyEvents": 423 },
           { "channel": "Direct", "sessions": 12628, "keyEvents": 226 },
