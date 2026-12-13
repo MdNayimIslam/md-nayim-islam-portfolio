@@ -45,157 +45,64 @@
     roas: num(m.spend) ? num(m.revenue) / num(m.spend) : 0
   });
 
-  /* ---------- chart helpers ---------- */
-  const W = 1200, H = 180;
-  const pathFor = (values, max) => values.map((v, i) => {
-    const x = values.length > 1 ? (i / (values.length - 1)) * W : W / 2;
-    const y = H - 8 - (max ? (num(v) / max) * (H - 24) : 0);
-    return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
-  }).join(' ');
-  const niceMax = v => {
-    if (v <= 0) return 1;
-    const p = Math.pow(10, Math.floor(Math.log10(v)));
-    for (const s of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (s * p >= v) return s * p;
-    return 10 * p;
-  };
-  const grid = `<g class="ga-grid">${[0, 1, 2, 3].map(i => `<line x1="0" x2="${W}" y1="${8 + i * (H - 24) / 3}" y2="${8 + i * (H - 24) / 3}"/>`).join('')}</g>`;
-  const ticks = months => `<div class="ga-ticks">${months.map((m, i) => ((i % 2 === 0 && i !== months.length - 2) || i === months.length - 1)
-    ? `<span${i % 4 === 0 || i === months.length - 1 ? ' class="k"' : ''} style="left:${months.length > 1 ? (i / (months.length - 1)) * 100 : 50}%">${esc(monthName(m.month).replace(' 20', " '"))}</span>` : '').join('')}</div>`;
-  const axis = (max, fmt, side) => `<div class="ga-axis ga-axis-${side}">${[max, max * 2 / 3, max / 3, 0].map(v => `<span>${esc(fmt(v))}</span>`).join('')}</div>`;
+  /* ---------- platform screens (drawn by platform-ui.js) ---------- */
+  const P = window.PlatformUI;
+  const short = m => monthName(m).replace(' 20', " '");
 
-  /* ---------- Google Ads ---------- */
-  const google = (brand, r, months, t) => {
-    const conv = months.map(m => m.conversions), cpa = months.map(m => derive(m).cpa);
-    const cMax = niceMax(Math.max(...conv)), aMax = niceMax(Math.max(...cpa));
-    const rows = months.map(m => { const d = derive(m); return `<tr><th scope="row">${esc(monthName(m.month, true))}</th><td>${nf0.format(m.impressions)}</td><td>${nf0.format(m.clicks)}</td><td>${pct(d.ctr)}</td><td>${gbp(d.cpc)}</td><td>${gbp(m.spend)}</td><td>${nf0.format(m.conversions)}</td><td>${gbp(d.cpa)}</td><td>${gbp(m.revenue)}</td></tr>`; }).join('');
-    return `
-    <section class="ads-window search-report-panel rp-window" aria-label="${esc(brand.name)} Google Ads report">
-      <div class="ga-top">
-        <span class="ga-burger" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="ga-product">Google Ads</span>
-        <span class="ga-acct"><b>${esc(r.account || brand.name)}</b><small>${esc(r.objective || 'Search')} campaigns · GBP</small></span>
-        <span class="ga-date">${esc(rangeLabel(months))}</span>
-      </div>
-      <div class="ga-body">
-        <div class="ga-rail" aria-hidden="true"><span>Create</span><span class="on">Campaigns</span><span>Goals</span><span>Tools</span><span>Billing</span></div>
-        <div class="ga-main">
-          <p class="ga-crumb">All campaigns › <b>Overview</b></p>
-          <dl class="ga-scorecards">
-            <div class="sc-blue"><dt>Conversions</dt><dd>${nf0.format(t.conversions)}</dd></div>
-            <div class="sc-red"><dt>Cost / conv.</dt><dd>${gbp(t.cpa)}</dd></div>
-            <div class="sc-yellow"><dt>Clicks</dt><dd>${compact(t.clicks)}</dd></div>
-            <div class="sc-green"><dt>Cost</dt><dd>£${compact(t.spend)}</dd></div>
-            <div><dt>Conv. value</dt><dd>£${compact(t.revenue)}</dd></div>
-            <div><dt>Conv. value / cost</dt><dd>${t.roas.toFixed(2)}</dd></div>
-          </dl>
-          <div class="ga-chart" aria-hidden="true">
-            ${axis(cMax, v => nf0.format(v), 'l')}
-            <div class="ga-plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}
-              <path class="ga-line ga-imp" d="${pathFor(cpa, aMax)}"/><path class="ga-line ga-clk" d="${pathFor(conv, cMax)}"/></svg></div>
-            ${axis(aMax, v => '£' + nf0.format(v), 'r')}
-            ${ticks(months)}
-          </div>
-          <p class="rp-legend" aria-hidden="true"><span class="k-blue">Conversions</span><span class="k-red">Cost / conv.</span></p>
-          <section class="ga-table-wrap" tabindex="0" aria-label="${esc(brand.name)} Google Ads results by month">
-            <table class="ga-table rp-months">
-              <caption class="visually-hidden">${esc(r.campaign)}, segmented by month</caption>
-              <thead><tr><th scope="col">Month</th><th scope="col">Impr.</th><th scope="col">Clicks</th><th scope="col">CTR</th><th scope="col">Avg. CPC</th><th scope="col">Cost</th><th scope="col">Conversions</th><th scope="col">Cost / conv.</th><th scope="col">Conv. value</th></tr></thead>
-              <tbody>${rows}</tbody>
-              <tfoot><tr><th scope="row">Total: ${esc(r.campaign)}</th><td>${nf0.format(t.impressions)}</td><td>${nf0.format(t.clicks)}</td><td>${pct(t.ctr)}</td><td>${gbp(t.cpc)}</td><td>${gbp(t.spend)}</td><td>${nf0.format(t.conversions)}</td><td>${gbp(t.cpa)}</td><td>${gbp(t.revenue)}</td></tr></tfoot>
-            </table>
-          </section>
-        </div>
-      </div>
-    </section>`;
-  };
+  const google = (brand, r, months, t) => P.googleAds({
+    aria: `${brand.name} Google Ads report`,  cls: 'rp-window',
+    account: r.account || brand.name, accountSub: 'Search campaigns · GBP', avatar: 'N',
+    section: 'campaigns', subActive: 'Overview', title: 'Overview',
+    dateKind: 'Custom', dateLabel: rangeLabel(months),
+    filters: ['Campaign status: All enabled', 'Segment: Month'],
+    metrics: [
+      { label: 'Conversions', value: nf0.format(t.conversions), color: 'blue' },
+      { label: 'Cost / conv.', value: gbp(t.cpa), color: 'red' },
+      { label: 'Clicks', value: compact(t.clicks), color: 'yellow' },
+      { label: 'Cost', value: '£' + compact(t.spend), color: 'green' },
+      { label: 'Conv. value', value: '£' + compact(t.revenue) },
+      { label: 'Conv. value / cost', value: t.roas.toFixed(2) }
+    ],
+    chart: { labels: months.map(m => short(m.month)), fmtL: v => nf0.format(v), fmtR: v => '£' + nf0.format(v),
+      series: [{ name: 'Conversions', values: months.map(m => m.conversions), color: '#1a73e8' }, { name: 'Cost / conv.', values: months.map(m => derive(m).cpa), color: '#d93025', axis: 'r' }] },
+    table: {
+      title: 'Campaigns', caption: `${r.campaign}, segmented by month`, aria: `${brand.name} Google Ads results by month`,
+      columns: [{ label: 'Campaign', align: 'l' }, { label: 'Conversions' }, { label: 'Cost / conv.' }, { label: 'Status', align: 'l' }, { label: 'Impr.' }, { label: 'Clicks' }, { label: 'CTR' }, { label: 'Avg. CPC' }, { label: 'Cost' }, { label: 'Conv. value' }],
+      rows: [{ cls: 'camp', cells: [esc(r.campaign), nf0.format(t.conversions), gbp(t.cpa), P.dot('#1e8e3e', 'Eligible'), nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), gbp(t.cpc), gbp(t.spend), gbp(t.revenue)] }]
+        .concat(months.map(m => { const d = derive(m); return { cls: 'sub', cells: [esc(monthName(m.month, true)), nf0.format(m.conversions), gbp(d.cpa), '', nf0.format(m.impressions), nf0.format(m.clicks), pct(d.ctr), gbp(d.cpc), gbp(m.spend), gbp(m.revenue)] }; })),
+      foot: ['Total: Account', nf0.format(t.conversions), gbp(t.cpa), '', nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), gbp(t.cpc), gbp(t.spend), gbp(t.revenue)]
+    }
+  });
 
-  /* ---------- Meta Ads Manager ---------- */
-  const meta = (brand, r, months, t) => {
-    const max = Math.max(...months.map(m => num(m.conversions))) || 1;
-    const sub = months.map(m => { const d = derive(m); return `<tr class="am-sub"><th scope="row">${esc(monthName(m.month))}</th><td>${nf0.format(m.conversions)}<small>${esc(brand.result)}</small></td><td>${gbp(d.cpa)}</td><td>${gbp(m.spend)}</td><td>${nf0.format(m.impressions)}</td><td>${nf0.format(m.clicks)}</td><td>${pct(d.ctr)}</td><td>${d.roas.toFixed(2)}</td></tr>`; }).join('');
-    return `
-    <section class="ads-window meta-am rp-window" aria-label="${esc(brand.name)} Meta Ads Manager report">
-      <div class="am-top">
-        <span class="am-product">Ads Manager</span>
-        <span class="am-acct"><b>${esc(r.account || brand.name)}</b><small>Facebook &amp; Instagram · GBP</small></span>
-        <span class="am-date">${esc(rangeLabel(months))}</span>
-      </div>
-      <div class="am-tabs" aria-hidden="true"><span class="on">Campaigns</span><span>Ad sets</span><span>Ads</span></div>
-      <div class="am-tools" aria-hidden="true"><span class="am-create">+ Create</span><span class="am-chip">Breakdown: Time › Month</span><span class="am-chip">Columns: Performance</span></div>
-      <dl class="am-kpis">
-        <div><dt>Results</dt><dd>${nf0.format(t.conversions)}<small>${esc(brand.result)}</small></dd></div>
-        <div><dt>Cost per result</dt><dd>${gbp(t.cpa)}</dd></div>
-        <div><dt>Amount spent</dt><dd>${gbp(t.spend, 0)}</dd></div>
-        <div><dt>Purchase ROAS</dt><dd>${t.roas.toFixed(2)}</dd></div>
-      </dl>
-      <div class="am-split">
-        <section class="am-table-wrap" tabindex="0" aria-label="${esc(brand.name)} Meta results by month">
-          <table class="am-table">
-            <caption class="visually-hidden">${esc(r.campaign)}, broken down by month</caption>
-            <thead><tr><th scope="col">Campaign</th><th scope="col">Results</th><th scope="col">Cost per result</th><th scope="col">Amount spent</th><th scope="col">Impressions</th><th scope="col">Link clicks</th><th scope="col">CTR (link)</th><th scope="col">ROAS</th></tr></thead>
-            <tbody>
-              <tr class="am-camp"><th scope="row"><span class="am-toggle" aria-hidden="true"></span>${esc(r.campaign)}<small>${esc(r.objective || 'Sales')} · Active</small></th><td>${nf0.format(t.conversions)}<small>${esc(brand.result)}</small></td><td>${gbp(t.cpa)}</td><td>${gbp(t.spend)}</td><td>${nf0.format(t.impressions)}</td><td>${nf0.format(t.clicks)}</td><td>${pct(t.ctr)}</td><td>${t.roas.toFixed(2)}</td></tr>
-              ${sub}
-            </tbody>
-            <tfoot><tr><th scope="row">Results from 1 campaign</th><td>${nf0.format(t.conversions)}</td><td>${gbp(t.cpa)}</td><td>${gbp(t.spend)}</td><td>${nf0.format(t.impressions)}</td><td>${nf0.format(t.clicks)}</td><td>${pct(t.ctr)}</td><td>${t.roas.toFixed(2)}</td></tr></tfoot>
-          </table>
-        </section>
-        <figure class="am-chart">
-          <figcaption>Results by month</figcaption>
-          <div class="am-bars rp-bars" aria-hidden="true">${months.map((m, i) => `<span style="--h:${Math.max(6, num(m.conversions) / max * 100)}%"${i < 3 ? ' class="early"' : ''}><b>${nf0.format(m.conversions)}</b><i>${esc(monthName(m.month).slice(0, 1))}</i></span>`).join('')}</div>
-          <p>Cost per result <b>${gbp(derive(months[0]).cpa)}</b> in ${esc(monthName(months[0].month))}, <b>${gbp(derive(months[months.length - 1]).cpa)}</b> in ${esc(monthName(months[months.length - 1].month))}.</p>
-        </figure>
-      </div>
-    </section>`;
-  };
+  const meta = (brand, r, months, t) => P.meta({
+    aria: `${brand.name} Meta Ads Manager report`,  cls: 'rp-window',
+    account: r.account || brand.name, accountSub: 'Ad account · GBP', dateLabel: rangeLabel(months), breakdown: 'Month',
+    table: {
+      caption: `${r.campaign}, broken down by month`, aria: `${brand.name} Meta results by month`,
+      columns: [{ label: 'Campaign', align: 'l' }, { label: 'Delivery', align: 'l' }, { label: 'Results' }, { label: 'Cost per result' }, { label: 'Amount spent' }, { label: 'Impressions' }, { label: 'Link clicks' }, { label: 'CTR (link)' }, { label: 'ROAS' }, { label: 'Attribution setting', align: 'l' }],
+      rows: [{ cls: 'camp', cells: [P.toggle(true) + esc(r.campaign), P.dot('#31a24c', 'Active'), nf0.format(t.conversions) + `<small>${esc(brand.result)}</small>`, gbp(t.cpa) + `<small>Per result</small>`, gbp(t.spend), nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), t.roas.toFixed(2), '7-day click or 1-day view'] }]
+        .concat(months.map(m => { const d = derive(m); return { cls: 'sub', cells: [esc(monthName(m.month)), '', nf0.format(m.conversions), gbp(d.cpa), gbp(m.spend), nf0.format(m.impressions), nf0.format(m.clicks), pct(d.ctr), d.roas.toFixed(2), ''] }; })),
+      foot: ['Results from 1 campaign<small>Excludes deleted items</small>', '', nf0.format(t.conversions) + `<small>${esc(brand.result)}</small>`, gbp(t.cpa) + '<small>Per result</small>', gbp(t.spend) + '<small>Total spent</small>', nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), t.roas.toFixed(2), '']
+    },
+    side: { title: 'Performance', sub: `Results · ${esc(brand.result)}`,
+      chart: { kind: 'bar', labels: months.map(m => monthName(m.month).slice(0, 1)), fmtL: v => nf0.format(v), series: [{ values: months.map(m => m.conversions), color: '#0866ff' }] },
+      note: `Cost per result <b>${gbp(derive(months[0]).cpa)}</b> in ${esc(monthName(months[0].month))}, <b>${gbp(derive(months[months.length - 1]).cpa)}</b> in ${esc(monthName(months[months.length - 1].month))}.` }
+  });
 
-  /* ---------- TikTok Ads Manager ---------- */
-  const tiktok = (brand, r, months, t) => {
-    const conv = months.map(m => m.conversions), cost = months.map(m => m.spend);
-    const cMax = niceMax(Math.max(...conv)), sMax = niceMax(Math.max(...cost));
-    const area = pathFor(conv, cMax);
-    const rows = months.map(m => { const d = derive(m); return `<tr><th scope="row">${esc(monthName(m.month))}</th><td>${gbp(m.spend)}</td><td>${nf0.format(m.impressions)}</td><td>${nf0.format(m.clicks)}</td><td>${pct(d.ctr)}</td><td>${gbp(d.cpc)}</td><td>${nf0.format(m.conversions)}</td><td>${gbp(d.cpa)}</td><td>${d.roas.toFixed(2)}</td></tr>`; }).join('');
-    return `
-    <section class="ads-window tt rp-window" aria-label="${esc(brand.name)} TikTok Ads Manager report">
-      <div class="tt-top">
-        <span class="tt-product">TikTok Ads Manager</span>
-        <span class="tt-nav" aria-hidden="true"><span>Dashboard</span><span class="on">Campaign</span><span>Tools</span><span>Analytics</span></span>
-        <span class="tt-acct"><b>${esc(r.account || brand.name)}</b><small>GBP · Europe/London</small></span>
-      </div>
-      <div class="tt-bar">
-        <span class="tt-tabs" aria-hidden="true"><span class="on">Campaign</span><span>Ad group</span><span>Ad</span></span>
-        <span class="tt-date">${esc(rangeLabel(months))}</span>
-      </div>
-      <div class="tt-main">
-        <p class="tt-h">Data overview</p>
-        <dl class="tt-cards">
-          <div class="on-a"><dt>Conversions</dt><dd>${nf0.format(t.conversions)}</dd></div>
-          <div class="on-b"><dt>Cost</dt><dd>${gbp(t.spend, 0)}</dd></div>
-          <div><dt>CPA</dt><dd>${gbp(t.cpa)}</dd></div>
-          <div><dt>Clicks</dt><dd>${compact(t.clicks)}</dd></div>
-          <div><dt>CTR</dt><dd>${pct(t.ctr)}</dd></div>
-          <div><dt>ROAS</dt><dd>${t.roas.toFixed(2)}</dd></div>
-        </dl>
-        <div class="ga-chart tt-chart" aria-hidden="true">
-          ${axis(cMax, v => nf0.format(v), 'l')}
-          <div class="ga-plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}
-            <path class="tt-area" d="${area} L${W} ${H - 8} L0 ${H - 8} Z"/>
-            <path class="ga-line tt-b" d="${pathFor(cost, sMax)}"/><path class="ga-line tt-a" d="${area}"/></svg></div>
-          ${axis(sMax, v => '£' + compact(v), 'r')}
-          ${ticks(months)}
-        </div>
-        <p class="rp-legend" aria-hidden="true"><span class="k-tta">Conversions</span><span class="k-ttb">Cost</span></p>
-        <section class="tt-table-wrap" tabindex="0" aria-label="${esc(brand.name)} TikTok results by month">
-          <table class="tt-table">
-            <caption class="visually-hidden">${esc(r.campaign)}, by month</caption>
-            <thead><tr><th scope="col">Month</th><th scope="col">Cost</th><th scope="col">Impressions</th><th scope="col">Clicks</th><th scope="col">CTR</th><th scope="col">CPC</th><th scope="col">Conversions</th><th scope="col">CPA</th><th scope="col">ROAS</th></tr></thead>
-            <tbody>${rows}</tbody>
-            <tfoot><tr><th scope="row">Total · ${esc(r.campaign)}</th><td>${gbp(t.spend)}</td><td>${nf0.format(t.impressions)}</td><td>${nf0.format(t.clicks)}</td><td>${pct(t.ctr)}</td><td>${gbp(t.cpc)}</td><td>${nf0.format(t.conversions)}</td><td>${gbp(t.cpa)}</td><td>${t.roas.toFixed(2)}</td></tr></tfoot>
-          </table>
-        </section>
-      </div>
-    </section>`;
-  };
+  const tiktok = (brand, r, months, t) => P.tiktok({
+    aria: `${brand.name} TikTok Ads Manager report`,  cls: 'rp-window',
+    account: r.account || brand.name, accountSub: 'GBP · Europe/London', avatar: 'N', dateLabel: rangeLabel(months),
+    metrics: [{ label: 'Conversions', value: nf0.format(t.conversions) }, { label: 'Cost', value: gbp(t.spend, 0) }, { label: 'CPA', value: gbp(t.cpa) }, { label: 'Clicks (destination)', value: compact(t.clicks) }, { label: 'CTR (destination)', value: pct(t.ctr) }, { label: 'ROAS (website)', value: t.roas.toFixed(2) }],
+    chart: { labels: months.map(m => short(m.month)), fmtL: v => nf0.format(v), fmtR: v => '£' + compact(v),
+      series: [{ name: 'Conversions', values: months.map(m => m.conversions), color: '#00a3b4', area: true }, { name: 'Cost', values: months.map(m => m.spend), color: '#fe2c55', axis: 'r' }] },
+    table: {
+      caption: `${r.campaign}, by month`, aria: `${brand.name} TikTok results by month`,
+      columns: [{ label: 'Campaign name', align: 'l' }, { label: 'Status', align: 'l' }, { label: 'Cost' }, { label: 'Impressions' }, { label: 'Clicks (destination)' }, { label: 'CTR (destination)' }, { label: 'CPC (destination)' }, { label: 'Conversions' }, { label: 'CPA' }, { label: 'ROAS' }],
+      rows: [{ cls: 'camp', cells: [P.toggle(true) + esc(r.campaign) + `<small>${esc(r.objective || 'Website conversions')}</small>`, P.dot('#25b864', 'Delivering'), gbp(t.spend), nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), gbp(t.cpc), nf0.format(t.conversions), gbp(t.cpa), t.roas.toFixed(2)] }]
+        .concat(months.map(m => { const d = derive(m); return { cls: 'sub', cells: [esc(monthName(m.month)), '', gbp(m.spend), nf0.format(m.impressions), nf0.format(m.clicks), pct(d.ctr), gbp(d.cpc), nf0.format(m.conversions), gbp(d.cpa), d.roas.toFixed(2)] }; })),
+      foot: ['Total of 1 campaign', '', gbp(t.spend), nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), gbp(t.cpc), nf0.format(t.conversions), gbp(t.cpa), t.roas.toFixed(2)]
+    }
+  });
 
   const RENDER = { google, meta, tiktok };
 
