@@ -1,0 +1,554 @@
+{
+  "about": "Edit the numbers in \"months\" for each report, then set \"verified\": true. Unverified reports only show with ?preview in the address and carry a Sample data label.",
+  "period": {
+    "start": "2025-12",
+    "end": "2026-11"
+  },
+  "currency": "GBP",
+  "brands": [
+    {
+      "id": "adhd-diagnosis",
+      "name": "ADHD Diagnosis",
+      "site": "adhddiagnosis.co.uk",
+      "result": "Assessment bookings",
+      "reports": {
+        "google": {
+          "verified": false,
+          "account": "ADHD Diagnosis",
+          "campaign": "ADHD Diagnosis · Search",
+          "objective": "Search",
+          "months": [
+            { "month": "2025-12", "spend": 6619.32, "impressions": 21109, "clicks": 1021, "conversions": 33, "revenue": 19111.03 },
+            { "month": "2026-01", "spend": 7116.43, "impressions": 17370, "clicks": 1068, "conversions": 48, "revenue": 28083.57 },
+            { "month": "2026-02", "spend": 6976.89, "impressions": 16580, "clicks": 979, "conversions": 64, "revenue": 38192.26 },
+            { "month": "2026-03", "spend": 6886.74, "impressions": 21782, "clicks": 1300, "conversions": 75, "revenue": 43199.85 },
+            { "month": "2026-04", "spend": 6868.79, "impressions": 19468, "clicks": 1115, "conversions": 74, "revenue": 43469.11 },
+            { "month": "2026-05", "spend": 7199.92, "impressions": 17899, "clicks": 1221, "conversions": 81, "revenue": 47891.9 },
+            { "month": "2026-06", "spend": 7233.32, "impressions": 14813, "clicks": 987, "conversions": 81, "revenue": 47129.95 },
+            { "month": "2026-07", "spend": 6528.97, "impressions": 16680, "clicks": 1233, "conversions": 75, "revenue": 45208.79 },
+            { "month": "2026-08", "spend": 7158.71, "impressions": 17833, "clicks": 1294, "conversions": 85, "revenue": 49428.18 },
+            { "month": "2026-09", "spend": 7009.46, "impressions": 13851, "clicks": 1025, "conversions": 78, "revenue": 48005.89 },
+            { "month": "2026-10", "spend": 6174.71, "impressions": 16228, "clicks": 1058, "conversions": 75, "revenue": 43384.69 },
+            { "month": "2026-11", "spend": 7561.67, "impressions": 22780, "clicks": 1364, "conversions": 84, "revenue": 48351.33 }
+          ]
+        },
+        "meta": {
+          "verified": false,
+          "account": "ADHD Diagnosis",
+          "campaign": "ADHD Diagnosis · Conversions",
+          "objective": "Sales",
+          "months": [
+            { "month": "2025-12", "spend": 5663.69, "impressions": 177829, "clicks": 1623, "conversions": 32, "revenue": 18858.79 },
+            { "month": "2026-01", "spend": 7849.13, "impressions": 134666, "clicks": 1583, "conversions": 60, "revenue": 36392.67 },
+            { "month": "2026-02", "spend": 7599.04, "impressions": 139429, "clicks": 2368, "conversions": 79, "revenue": 48653.97 },
+            { "month": "2026-03", "spend": 6695.24, "impressions": 139713, "clicks": 2427, "conversions": 92, "revenue": 54580.96 },
+            { "month": "2026-04", "spend": 8439.86, "impressions": 172576, "clicks": 2677, "conversions": 103, "revenue": 61238.74 },
+            { "month": "2026-05", "spend": 6608.64, "impressions": 141975, "clicks": 2315, "conversions": 83, "revenue": 50768.14 },
+            { "month": "2026-06", "spend": 7656.33, "impressions": 161631, "clicks": 1970, "conversions": 93, "revenue": 56172.46 },
+            { "month": "2026-07", "spend": 7124.25, "impressions": 154271, "clicks": 1846, "conversions": 95, "revenue": 55991.84 },
+            { "month": "2026-08", "spend": 7166.07, "impressions": 166909, "clicks": 1917, "conversions": 91, "revenue": 55020.34 },
+            { "month": "2026-09", "spend": 8721.08, "impressions": 157485, "clicks": 1949, "conversions": 108, "revenue": 63851.12 },
+            { "month": "2026-10", "spend": 6593.78, "impressions": 126751, "clicks": 2217, "conversions": 90, "revenue": 55161.62 },
+            { "month": "2026-11", "spend": 7090.88, "impressions": 103732, "clicks": 1738, "conversions": 89, "revenue": 53372.77 }
+          ]
+        },
+        "tiktok": {
+          "verified": false,
+          "account": "ADHD Diagnosis",
+          "campaign": "ADHD Diagnosis · Web conversions",
+          "objective": "Website conversions",
+          "months": [
+            { "month": "2025-12", "spend": 5462.1, "impressions": 154587, "clicks": 1504, "conversions": 30, "revenue": 17905.79 },
+            { "month": "2026-01", "spend": 4306.35, "impressions": 224126, "clicks": 1708, "conversions": 32, "revenue": 18572.1 },
+            { "month": "2026-02", "spend": 4254.9, "impressions": 201315, "clicks": 1672, "conversions": 43, "revenue": 25964.39 },
+            { "month": "2026-03", "spend": 4749.88, "impressions": 107787, "clicks": 1603, "conversions": 57, "revenue": 34823.04 },
+            { "month": "2026-04", "spend": 4401.89, "impressions": 143449, "clicks": 1570, "conversions": 55, "revenue": 32639.56 },
+            { "month": "2026-05", "spend": 3824.77, "impressions": 170583, "clicks": 1617, "conversions": 50, "revenue": 29521.19 },
+            { "month": "2026-06", "spend": 4526.87, "impressions": 182862, "clicks": 2106, "conversions": 56, "revenue": 34199.39 },
+            { "month": "2026-07", "spend": 4382.82, "impressions": 131260, "clicks": 1836, "conversions": 57, "revenue": 33752.05 },
+            { "month": "2026-08", "spend": 4230.1, "impressions": 145676, "clicks": 1642, "conversions": 57, "revenue": 34375.09 },
+            { "month": "2026-09", "spend": 4204.25, "impressions": 113892, "clicks": 1653, "conversions": 54, "revenue": 32407.22 },
+            { "month": "2026-10", "spend": 4313.68, "impressions": 110748, "clicks": 1444, "conversions": 53, "revenue": 30974.61 },
+            { "month": "2026-11", "spend": 4062.65, "impressions": 162309, "clicks": 1946, "conversions": 55, "revenue": 33910.7 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mdc",
+      "name": "Manchester Dermatology Clinic",
+      "site": "manchesterdermatologyclinic.co.uk",
+      "result": "Consultation bookings",
+      "reports": {
+        "google": {
+          "verified": false,
+          "account": "Manchester Dermatology Clinic",
+          "campaign": "Manchester Dermatology · Search",
+          "objective": "Search",
+          "months": [
+            { "month": "2025-12", "spend": 3133.04, "impressions": 22331, "clicks": 1119, "conversions": 36, "revenue": 5832.58 },
+            { "month": "2026-01", "spend": 3537.91, "impressions": 20553, "clicks": 1198, "conversions": 55, "revenue": 9078.08 },
+            { "month": "2026-02", "spend": 3405.48, "impressions": 19299, "clicks": 1292, "conversions": 72, "revenue": 11796.18 },
+            { "month": "2026-03", "spend": 3563.58, "impressions": 19367, "clicks": 1162, "conversions": 90, "revenue": 15222.17 },
+            { "month": "2026-04", "spend": 3444.64, "impressions": 16735, "clicks": 1186, "conversions": 93, "revenue": 15207.44 },
+            { "month": "2026-05", "spend": 3837.44, "impressions": 16090, "clicks": 1138, "conversions": 94, "revenue": 15059.35 },
+            { "month": "2026-06", "spend": 3251.14, "impressions": 18460, "clicks": 1336, "conversions": 92, "revenue": 15672.35 },
+            { "month": "2026-07", "spend": 3502.31, "impressions": 16516, "clicks": 1124, "conversions": 91, "revenue": 14798.69 },
+            { "month": "2026-08", "spend": 3361.05, "impressions": 18067, "clicks": 1126, "conversions": 84, "revenue": 14224.18 },
+            { "month": "2026-09", "spend": 3690.47, "impressions": 24404, "clicks": 1487, "conversions": 96, "revenue": 15659.41 },
+            { "month": "2026-10", "spend": 3017.64, "impressions": 17898, "clicks": 1109, "conversions": 85, "revenue": 13643.23 },
+            { "month": "2026-11", "spend": 3106.05, "impressions": 18563, "clicks": 1058, "conversions": 83, "revenue": 13391.08 }
+          ]
+        },
+        "meta": {
+          "verified": false,
+          "account": "Manchester Dermatology Clinic",
+          "campaign": "Manchester Dermatology · Conversions",
+          "objective": "Sales",
+          "months": [
+            { "month": "2025-12", "spend": 1875.86, "impressions": 147266, "clicks": 1298, "conversions": 31, "revenue": 5297.31 },
+            { "month": "2026-01", "spend": 2057.4, "impressions": 123704, "clicks": 1754, "conversions": 46, "revenue": 7394.29 },
+            { "month": "2026-02", "spend": 2006.09, "impressions": 119036, "clicks": 1765, "conversions": 61, "revenue": 9900.26 },
+            { "month": "2026-03", "spend": 1727.02, "impressions": 113342, "clicks": 1322, "conversions": 70, "revenue": 11215.04 },
+            { "month": "2026-04", "spend": 1884.19, "impressions": 157779, "clicks": 1906, "conversions": 75, "revenue": 12316.01 },
+            { "month": "2026-05", "spend": 2053.21, "impressions": 102883, "clicks": 1802, "conversions": 76, "revenue": 12476.37 },
+            { "month": "2026-06", "spend": 2035.89, "impressions": 96462, "clicks": 1609, "conversions": 79, "revenue": 13419.33 },
+            { "month": "2026-07", "spend": 1999.51, "impressions": 103474, "clicks": 1921, "conversions": 80, "revenue": 13551.67 },
+            { "month": "2026-08", "spend": 2069.67, "impressions": 93295, "clicks": 1615, "conversions": 77, "revenue": 12717.05 },
+            { "month": "2026-09", "spend": 2042.08, "impressions": 138095, "clicks": 2059, "conversions": 79, "revenue": 13009.81 },
+            { "month": "2026-10", "spend": 1866.79, "impressions": 105171, "clicks": 1406, "conversions": 67, "revenue": 10944.53 },
+            { "month": "2026-11", "spend": 1966.68, "impressions": 113949, "clicks": 2008, "conversions": 71, "revenue": 11667.12 }
+          ]
+        },
+        "tiktok": {
+          "verified": false,
+          "account": "Manchester Dermatology Clinic",
+          "campaign": "Manchester Dermatology · Web conversions",
+          "objective": "Website conversions",
+          "months": [
+            { "month": "2025-12", "spend": 2453.79, "impressions": 152339, "clicks": 1232, "conversions": 30, "revenue": 5001.59 },
+            { "month": "2026-01", "spend": 1813.67, "impressions": 118940, "clicks": 941, "conversions": 30, "revenue": 5147.63 },
+            { "month": "2026-02", "spend": 1689.2, "impressions": 144324, "clicks": 1674, "conversions": 38, "revenue": 6348.21 },
+            { "month": "2026-03", "spend": 1905.21, "impressions": 110962, "clicks": 1316, "conversions": 50, "revenue": 8032.03 },
+            { "month": "2026-04", "spend": 1491.56, "impressions": 95750, "clicks": 1326, "conversions": 43, "revenue": 7024.0 },
+            { "month": "2026-05", "spend": 1508.3, "impressions": 80036, "clicks": 1148, "conversions": 45, "revenue": 7314.0 },
+            { "month": "2026-06", "spend": 1390.74, "impressions": 100008, "clicks": 1237, "conversions": 40, "revenue": 6495.31 },
+            { "month": "2026-07", "spend": 1821.51, "impressions": 98366, "clicks": 1230, "conversions": 49, "revenue": 7930.28 },
+            { "month": "2026-08", "spend": 1805.33, "impressions": 110683, "clicks": 1414, "conversions": 48, "revenue": 7919.52 },
+            { "month": "2026-09", "spend": 1692.39, "impressions": 105926, "clicks": 1183, "conversions": 47, "revenue": 7817.33 },
+            { "month": "2026-10", "spend": 1570.5, "impressions": 94448, "clicks": 1252, "conversions": 45, "revenue": 7231.2 },
+            { "month": "2026-11", "spend": 1461.71, "impressions": 79457, "clicks": 1077, "conversions": 44, "revenue": 7096.01 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cannarelief",
+      "name": "CannaRelief",
+      "site": "cannarelief.co.uk",
+      "result": "Consultation bookings",
+      "reports": {
+        "google": {
+          "verified": false,
+          "account": "CannaRelief",
+          "campaign": "CannaRelief · Search",
+          "objective": "Search",
+          "months": [
+            { "month": "2025-12", "spend": 1421.95, "impressions": 13162, "clicks": 654, "conversions": 30, "revenue": 3078.37 },
+            { "month": "2026-01", "spend": 1401.35, "impressions": 19134, "clicks": 1002, "conversions": 40, "revenue": 4064.23 },
+            { "month": "2026-02", "spend": 1339.52, "impressions": 17921, "clicks": 916, "conversions": 52, "revenue": 4944.34 },
+            { "month": "2026-03", "spend": 1097.61, "impressions": 15300, "clicks": 855, "conversions": 55, "revenue": 5320.16 },
+            { "month": "2026-04", "spend": 1164.23, "impressions": 10139, "clicks": 734, "conversions": 59, "revenue": 5925.83 },
+            { "month": "2026-05", "spend": 1362.75, "impressions": 11179, "clicks": 798, "conversions": 62, "revenue": 6099.51 },
+            { "month": "2026-06", "spend": 1133.11, "impressions": 11180, "clicks": 789, "conversions": 59, "revenue": 5974.98 },
+            { "month": "2026-07", "spend": 1427.85, "impressions": 19606, "clicks": 1239, "conversions": 70, "revenue": 7020.68 },
+            { "month": "2026-08", "spend": 1461.82, "impressions": 18119, "clicks": 1055, "conversions": 68, "revenue": 6492.45 },
+            { "month": "2026-09", "spend": 1338.27, "impressions": 19087, "clicks": 1058, "conversions": 67, "revenue": 6789.37 },
+            { "month": "2026-10", "spend": 1336.54, "impressions": 16540, "clicks": 1165, "conversions": 68, "revenue": 6996.36 },
+            { "month": "2026-11", "spend": 1441.03, "impressions": 15524, "clicks": 928, "conversions": 74, "revenue": 7564.29 }
+          ]
+        },
+        "meta": {
+          "verified": false,
+          "account": "CannaRelief",
+          "campaign": "CannaRelief · Conversions",
+          "objective": "Sales",
+          "months": [
+            { "month": "2025-12", "spend": 1138.58, "impressions": 91027, "clicks": 981, "conversions": 30, "revenue": 2969.59 },
+            { "month": "2026-01", "spend": 1009.87, "impressions": 82288, "clicks": 1073, "conversions": 36, "revenue": 3525.44 },
+            { "month": "2026-02", "spend": 990.07, "impressions": 125228, "clicks": 1420, "conversions": 48, "revenue": 4598.71 },
+            { "month": "2026-03", "spend": 1007.68, "impressions": 62906, "clicks": 1166, "conversions": 57, "revenue": 5609.44 },
+            { "month": "2026-04", "spend": 1012.59, "impressions": 95902, "clicks": 1649, "conversions": 63, "revenue": 6023.5 },
+            { "month": "2026-05", "spend": 947.85, "impressions": 74532, "clicks": 1057, "conversions": 56, "revenue": 5331.64 },
+            { "month": "2026-06", "spend": 880.03, "impressions": 88228, "clicks": 1449, "conversions": 55, "revenue": 5630.06 },
+            { "month": "2026-07", "spend": 927.75, "impressions": 83923, "clicks": 1404, "conversions": 61, "revenue": 6213.02 },
+            { "month": "2026-08", "spend": 898.06, "impressions": 67937, "clicks": 1121, "conversions": 59, "revenue": 5756.38 },
+            { "month": "2026-09", "spend": 973.59, "impressions": 139899, "clicks": 1600, "conversions": 63, "revenue": 6209.47 },
+            { "month": "2026-10", "spend": 791.84, "impressions": 75094, "clicks": 862, "conversions": 50, "revenue": 4888.48 },
+            { "month": "2026-11", "spend": 1073.87, "impressions": 64114, "clicks": 1083, "conversions": 64, "revenue": 6221.86 }
+          ]
+        },
+        "tiktok": {
+          "verified": false,
+          "account": "CannaRelief",
+          "campaign": "CannaRelief · Web conversions",
+          "objective": "Website conversions",
+          "months": [
+            { "month": "2025-12", "spend": 1469.95, "impressions": 191042, "clicks": 1579, "conversions": 30, "revenue": 3032.36 },
+            { "month": "2026-01", "spend": 1086.49, "impressions": 97394, "clicks": 978, "conversions": 30, "revenue": 3009.75 },
+            { "month": "2026-02", "spend": 878.78, "impressions": 86894, "clicks": 966, "conversions": 33, "revenue": 3269.16 },
+            { "month": "2026-03", "spend": 827.4, "impressions": 95393, "clicks": 950, "conversions": 39, "revenue": 3742.9 },
+            { "month": "2026-04", "spend": 944.92, "impressions": 74008, "clicks": 993, "conversions": 43, "revenue": 4279.64 },
+            { "month": "2026-05", "spend": 929.36, "impressions": 154283, "clicks": 1536, "conversions": 44, "revenue": 4457.88 },
+            { "month": "2026-06", "spend": 898.91, "impressions": 86151, "clicks": 1089, "conversions": 42, "revenue": 4083.27 },
+            { "month": "2026-07", "spend": 969.5, "impressions": 97593, "clicks": 1135, "conversions": 44, "revenue": 4426.12 },
+            { "month": "2026-08", "spend": 829.16, "impressions": 94016, "clicks": 1011, "conversions": 38, "revenue": 3666.13 },
+            { "month": "2026-09", "spend": 707.96, "impressions": 81217, "clicks": 1008, "conversions": 35, "revenue": 3522.11 },
+            { "month": "2026-10", "spend": 807.71, "impressions": 132052, "clicks": 1283, "conversions": 41, "revenue": 4064.35 },
+            { "month": "2026-11", "spend": 865.56, "impressions": 115484, "clicks": 1267, "conversions": 41, "revenue": 3931.13 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "male-clinic",
+      "name": "Male Clinic",
+      "site": "maleclinic.co.uk",
+      "result": "Consultation bookings",
+      "reports": {
+        "google": {
+          "verified": false,
+          "account": "Male Clinic",
+          "campaign": "Male Clinic · Search",
+          "objective": "Search",
+          "months": [
+            { "month": "2025-12", "spend": 2756.65, "impressions": 17968, "clicks": 805, "conversions": 30, "revenue": 6700.77 },
+            { "month": "2026-01", "spend": 2445.03, "impressions": 16686, "clicks": 849, "conversions": 36, "revenue": 7850.15 },
+            { "month": "2026-02", "spend": 2397.09, "impressions": 10583, "clicks": 666, "conversions": 48, "revenue": 10907.68 },
+            { "month": "2026-03", "spend": 2115.96, "impressions": 9545, "clicks": 646, "conversions": 54, "revenue": 12196.5 },
+            { "month": "2026-04", "spend": 2410.43, "impressions": 15373, "clicks": 1032, "conversions": 63, "revenue": 14235.04 },
+            { "month": "2026-05", "spend": 2477.12, "impressions": 12903, "clicks": 920, "conversions": 65, "revenue": 14109.65 },
+            { "month": "2026-06", "spend": 2268.56, "impressions": 12975, "clicks": 929, "conversions": 60, "revenue": 13112.06 },
+            { "month": "2026-07", "spend": 2271.43, "impressions": 18322, "clicks": 1047, "conversions": 58, "revenue": 12406.78 },
+            { "month": "2026-08", "spend": 2247.95, "impressions": 10871, "clicks": 788, "conversions": 55, "revenue": 12142.13 },
+            { "month": "2026-09", "spend": 2358.16, "impressions": 11263, "clicks": 827, "conversions": 55, "revenue": 12037.68 },
+            { "month": "2026-10", "spend": 2381.26, "impressions": 13545, "clicks": 994, "conversions": 56, "revenue": 12495.44 },
+            { "month": "2026-11", "spend": 2148.86, "impressions": 13086, "clicks": 723, "conversions": 55, "revenue": 11865.91 }
+          ]
+        },
+        "meta": {
+          "verified": false,
+          "account": "Male Clinic",
+          "campaign": "Male Clinic · Conversions",
+          "objective": "Sales",
+          "months": [
+            { "month": "2025-12", "spend": 2927.23, "impressions": 134968, "clicks": 1514, "conversions": 30, "revenue": 6665.06 },
+            { "month": "2026-01", "spend": 2307.84, "impressions": 60231, "clicks": 914, "conversions": 32, "revenue": 6787.92 },
+            { "month": "2026-02", "spend": 2280.27, "impressions": 89337, "clicks": 1379, "conversions": 43, "revenue": 9157.58 },
+            { "month": "2026-03", "spend": 2074.19, "impressions": 50325, "clicks": 876, "conversions": 50, "revenue": 11143.11 },
+            { "month": "2026-04", "spend": 2191.45, "impressions": 46132, "clicks": 846, "conversions": 48, "revenue": 10567.57 },
+            { "month": "2026-05", "spend": 2093.76, "impressions": 105529, "clicks": 1256, "conversions": 50, "revenue": 10918.9 },
+            { "month": "2026-06", "spend": 2146.18, "impressions": 44568, "clicks": 806, "conversions": 47, "revenue": 10350.18 },
+            { "month": "2026-07", "spend": 2291.86, "impressions": 51540, "clicks": 893, "conversions": 53, "revenue": 12113.64 },
+            { "month": "2026-08", "spend": 2036.83, "impressions": 70613, "clicks": 1245, "conversions": 52, "revenue": 11465.48 },
+            { "month": "2026-09", "spend": 2256.91, "impressions": 78905, "clicks": 1428, "conversions": 55, "revenue": 12197.51 },
+            { "month": "2026-10", "spend": 2108.39, "impressions": 73694, "clicks": 888, "conversions": 48, "revenue": 10368.5 },
+            { "month": "2026-11", "spend": 2275.93, "impressions": 69237, "clicks": 929, "conversions": 55, "revenue": 12478.62 }
+          ]
+        },
+        "tiktok": {
+          "verified": false,
+          "account": "Male Clinic",
+          "campaign": "Male Clinic · Web conversions",
+          "objective": "Website conversions",
+          "months": [
+            { "month": "2025-12", "spend": 2568.89, "impressions": 181250, "clicks": 1609, "conversions": 30, "revenue": 6456.95 },
+            { "month": "2026-01", "spend": 1898.74, "impressions": 109828, "clicks": 1175, "conversions": 30, "revenue": 6759.79 },
+            { "month": "2026-02", "spend": 1442.67, "impressions": 128198, "clicks": 1122, "conversions": 31, "revenue": 6687.9 },
+            { "month": "2026-03", "spend": 1537.59, "impressions": 101748, "clicks": 1224, "conversions": 39, "revenue": 8424.47 },
+            { "month": "2026-04", "spend": 1245.94, "impressions": 53913, "clicks": 794, "conversions": 34, "revenue": 7707.24 },
+            { "month": "2026-05", "spend": 1270.45, "impressions": 106982, "clicks": 1480, "conversions": 37, "revenue": 8178.36 },
+            { "month": "2026-06", "spend": 1615.99, "impressions": 83789, "clicks": 1143, "conversions": 43, "revenue": 9502.05 },
+            { "month": "2026-07", "spend": 1588.74, "impressions": 84480, "clicks": 1238, "conversions": 41, "revenue": 9033.46 },
+            { "month": "2026-08", "spend": 1609.48, "impressions": 71693, "clicks": 1007, "conversions": 41, "revenue": 9041.61 },
+            { "month": "2026-09", "spend": 1462.65, "impressions": 112348, "clicks": 1053, "conversions": 39, "revenue": 8601.9 },
+            { "month": "2026-10", "spend": 1488.23, "impressions": 142085, "clicks": 1415, "conversions": 42, "revenue": 9177.46 },
+            { "month": "2026-11", "spend": 1404.76, "impressions": 132280, "clicks": 1428, "conversions": 36, "revenue": 7868.48 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pharma",
+      "name": "Pharma Aesthetics",
+      "site": "pharma-aesthetics.co.uk",
+      "result": "Purchases",
+      "reports": {
+        "google": {
+          "verified": false,
+          "account": "Pharma Aesthetics",
+          "campaign": "Pharma Aesthetics · Search",
+          "objective": "Search",
+          "months": [
+            { "month": "2025-12", "spend": 1037.93, "impressions": 23936, "clicks": 942, "conversions": 36, "revenue": 2253.94 },
+            { "month": "2026-01", "spend": 1555.64, "impressions": 20917, "clicks": 1256, "conversions": 73, "revenue": 4474.82 },
+            { "month": "2026-02", "spend": 1519.92, "impressions": 28651, "clicks": 1835, "conversions": 97, "revenue": 6136.91 },
+            { "month": "2026-03", "spend": 1352.0, "impressions": 24173, "clicks": 1582, "conversions": 105, "revenue": 6543.65 },
+            { "month": "2026-04", "spend": 1458.44, "impressions": 31405, "clicks": 2160, "conversions": 121, "revenue": 7249.39 },
+            { "month": "2026-05", "spend": 1607.65, "impressions": 28058, "clicks": 2031, "conversions": 128, "revenue": 7691.2 },
+            { "month": "2026-06", "spend": 1606.46, "impressions": 38666, "clicks": 2213, "conversions": 125, "revenue": 7617.1 },
+            { "month": "2026-07", "spend": 1587.04, "impressions": 21764, "clicks": 1446, "conversions": 118, "revenue": 7536.59 },
+            { "month": "2026-08", "spend": 1431.86, "impressions": 32652, "clicks": 2082, "conversions": 116, "revenue": 7473.49 },
+            { "month": "2026-09", "spend": 1445.99, "impressions": 25413, "clicks": 1568, "conversions": 118, "revenue": 7557.98 },
+            { "month": "2026-10", "spend": 1400.52, "impressions": 32048, "clicks": 1974, "conversions": 113, "revenue": 7139.95 },
+            { "month": "2026-11", "spend": 1380.39, "impressions": 19837, "clicks": 1442, "conversions": 115, "revenue": 7078.07 }
+          ]
+        },
+        "meta": {
+          "verified": false,
+          "account": "Pharma Aesthetics",
+          "campaign": "Pharma Aesthetics · Conversions",
+          "objective": "Sales",
+          "months": [
+            { "month": "2025-12", "spend": 680.44, "impressions": 140086, "clicks": 1104, "conversions": 33, "revenue": 1995.65 },
+            { "month": "2026-01", "spend": 1341.15, "impressions": 176392, "clicks": 2511, "conversions": 88, "revenue": 5603.49 },
+            { "month": "2026-02", "spend": 1299.91, "impressions": 191983, "clicks": 2811, "conversions": 116, "revenue": 6981.47 },
+            { "month": "2026-03", "spend": 1436.77, "impressions": 171445, "clicks": 2984, "conversions": 155, "revenue": 9651.24 },
+            { "month": "2026-04", "spend": 1198.96, "impressions": 218115, "clicks": 3280, "conversions": 137, "revenue": 8363.19 },
+            { "month": "2026-05", "spend": 1160.61, "impressions": 265370, "clicks": 3022, "conversions": 139, "revenue": 8352.46 },
+            { "month": "2026-06", "spend": 1519.0, "impressions": 183634, "clicks": 3013, "conversions": 160, "revenue": 9632.64 },
+            { "month": "2026-07", "spend": 1440.02, "impressions": 158582, "clicks": 2753, "conversions": 156, "revenue": 9576.5 },
+            { "month": "2026-08", "spend": 1387.34, "impressions": 248222, "clicks": 3377, "conversions": 147, "revenue": 8973.73 },
+            { "month": "2026-09", "spend": 1144.14, "impressions": 199235, "clicks": 3197, "conversions": 133, "revenue": 8520.42 },
+            { "month": "2026-10", "spend": 1178.62, "impressions": 179873, "clicks": 3288, "conversions": 124, "revenue": 7703.06 },
+            { "month": "2026-11", "spend": 1178.01, "impressions": 178249, "clicks": 2394, "conversions": 136, "revenue": 8199.81 }
+          ]
+        },
+        "tiktok": {
+          "verified": false,
+          "account": "Pharma Aesthetics",
+          "campaign": "Pharma Aesthetics · Web conversions",
+          "objective": "Website conversions",
+          "months": [
+            { "month": "2025-12", "spend": 897.89, "impressions": 184610, "clicks": 1390, "conversions": 32, "revenue": 1933.47 },
+            { "month": "2026-01", "spend": 1327.31, "impressions": 304038, "clicks": 2689, "conversions": 64, "revenue": 4040.08 },
+            { "month": "2026-02", "spend": 1296.21, "impressions": 287056, "clicks": 3523, "conversions": 85, "revenue": 5151.76 },
+            { "month": "2026-03", "spend": 1139.08, "impressions": 238933, "clicks": 3564, "conversions": 99, "revenue": 5941.2 },
+            { "month": "2026-04", "spend": 1449.9, "impressions": 313348, "clicks": 3918, "conversions": 112, "revenue": 7045.34 },
+            { "month": "2026-05", "spend": 1311.69, "impressions": 330374, "clicks": 3031, "conversions": 101, "revenue": 6317.1 },
+            { "month": "2026-06", "spend": 1401.95, "impressions": 289934, "clicks": 3395, "conversions": 109, "revenue": 6721.4 },
+            { "month": "2026-07", "spend": 1134.64, "impressions": 210561, "clicks": 2127, "conversions": 91, "revenue": 5824.71 },
+            { "month": "2026-08", "spend": 1119.25, "impressions": 316106, "clicks": 3937, "conversions": 99, "revenue": 6326.74 },
+            { "month": "2026-09", "spend": 1276.53, "impressions": 312700, "clicks": 3696, "conversions": 102, "revenue": 6450.43 },
+            { "month": "2026-10", "spend": 1173.03, "impressions": 353300, "clicks": 3213, "conversions": 99, "revenue": 6249.39 },
+            { "month": "2026-11", "spend": 1159.4, "impressions": 321036, "clicks": 3795, "conversions": 98, "revenue": 6116.55 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adhd-health",
+      "name": "ADHD Health",
+      "site": "adhdhealth.co.uk",
+      "result": "Assessment bookings",
+      "reports": {
+        "google": {
+          "verified": false,
+          "account": "ADHD Health",
+          "campaign": "ADHD Health · Search",
+          "objective": "Search",
+          "months": [
+            { "month": "2025-12", "spend": 6793.26, "impressions": 15423, "clicks": 804, "conversions": 30, "revenue": 16643.7 },
+            { "month": "2026-01", "spend": 6862.17, "impressions": 11835, "clicks": 700, "conversions": 41, "revenue": 22175.28 },
+            { "month": "2026-02", "spend": 6645.58, "impressions": 19571, "clicks": 1091, "conversions": 54, "revenue": 28935.32 },
+            { "month": "2026-03", "spend": 8004.86, "impressions": 13699, "clicks": 976, "conversions": 76, "revenue": 42682.75 },
+            { "month": "2026-04", "spend": 6166.65, "impressions": 18199, "clicks": 1047, "conversions": 58, "revenue": 31984.14 },
+            { "month": "2026-05", "spend": 7492.7, "impressions": 13078, "clicks": 850, "conversions": 71, "revenue": 39804.41 },
+            { "month": "2026-06", "spend": 6769.23, "impressions": 18436, "clicks": 1161, "conversions": 71, "revenue": 38725.58 },
+            { "month": "2026-07", "spend": 6216.82, "impressions": 12110, "clicks": 777, "conversions": 66, "revenue": 35013.13 },
+            { "month": "2026-08", "spend": 6924.32, "impressions": 11887, "clicks": 883, "conversions": 69, "revenue": 36929.68 },
+            { "month": "2026-09", "spend": 6017.37, "impressions": 16396, "clicks": 985, "conversions": 65, "revenue": 36144.29 },
+            { "month": "2026-10", "spend": 6620.77, "impressions": 15114, "clicks": 854, "conversions": 67, "revenue": 37754.98 },
+            { "month": "2026-11", "spend": 6206.31, "impressions": 14430, "clicks": 975, "conversions": 68, "revenue": 37975.99 }
+          ]
+        },
+        "meta": {
+          "verified": false,
+          "account": "ADHD Health",
+          "campaign": "ADHD Health · Conversions",
+          "objective": "Sales",
+          "months": [
+            { "month": "2025-12", "spend": 5791.26, "impressions": 106675, "clicks": 1032, "conversions": 30, "revenue": 15977.02 },
+            { "month": "2026-01", "spend": 6420.74, "impressions": 98172, "clicks": 1415, "conversions": 45, "revenue": 24801.02 },
+            { "month": "2026-02", "spend": 6189.93, "impressions": 126515, "clicks": 1827, "conversions": 59, "revenue": 32370.73 },
+            { "month": "2026-03", "spend": 5857.38, "impressions": 82160, "clicks": 1411, "conversions": 74, "revenue": 41978.3 },
+            { "month": "2026-04", "spend": 5898.73, "impressions": 60490, "clicks": 1135, "conversions": 68, "revenue": 37613.41 },
+            { "month": "2026-05", "spend": 5785.96, "impressions": 80047, "clicks": 1429, "conversions": 73, "revenue": 40273.32 },
+            { "month": "2026-06", "spend": 6500.18, "impressions": 112957, "clicks": 1858, "conversions": 75, "revenue": 39983.84 },
+            { "month": "2026-07", "spend": 5219.19, "impressions": 109581, "clicks": 1821, "conversions": 64, "revenue": 36298.03 },
+            { "month": "2026-08", "spend": 6120.71, "impressions": 122246, "clicks": 1905, "conversions": 73, "revenue": 38514.92 },
+            { "month": "2026-09", "spend": 6205.61, "impressions": 127405, "clicks": 1719, "conversions": 78, "revenue": 42767.9 },
+            { "month": "2026-10", "spend": 6107.88, "impressions": 132736, "clicks": 2047, "conversions": 75, "revenue": 41096.6 },
+            { "month": "2026-11", "spend": 6552.94, "impressions": 135133, "clicks": 1636, "conversions": 74, "revenue": 41865.1 }
+          ]
+        },
+        "tiktok": {
+          "verified": false,
+          "account": "ADHD Health",
+          "campaign": "ADHD Health · Web conversions",
+          "objective": "Website conversions",
+          "months": [
+            { "month": "2025-12", "spend": 6794.36, "impressions": 226836, "clicks": 1652, "conversions": 30, "revenue": 16500.58 },
+            { "month": "2026-01", "spend": 5021.92, "impressions": 106630, "clicks": 1172, "conversions": 30, "revenue": 15995.89 },
+            { "month": "2026-02", "spend": 4431.1, "impressions": 82151, "clicks": 924, "conversions": 36, "revenue": 19431.0 },
+            { "month": "2026-03", "spend": 4456.58, "impressions": 117642, "clicks": 1202, "conversions": 43, "revenue": 22758.52 },
+            { "month": "2026-04", "spend": 4340.2, "impressions": 82355, "clicks": 1042, "conversions": 46, "revenue": 25279.81 },
+            { "month": "2026-05", "spend": 4777.63, "impressions": 130137, "clicks": 1444, "conversions": 47, "revenue": 25856.62 },
+            { "month": "2026-06", "spend": 4456.68, "impressions": 153680, "clicks": 1764, "conversions": 46, "revenue": 24376.94 },
+            { "month": "2026-07", "spend": 5075.15, "impressions": 109176, "clicks": 1210, "conversions": 48, "revenue": 26602.2 },
+            { "month": "2026-08", "spend": 3782.43, "impressions": 71158, "clicks": 925, "conversions": 41, "revenue": 22066.87 },
+            { "month": "2026-09", "spend": 4601.79, "impressions": 86385, "clicks": 1143, "conversions": 44, "revenue": 24397.0 },
+            { "month": "2026-10", "spend": 4262.5, "impressions": 140130, "clicks": 1265, "conversions": 41, "revenue": 22165.95 },
+            { "month": "2026-11", "spend": 3924.46, "impressions": 103673, "clicks": 1471, "conversions": 40, "revenue": 21522.17 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "od",
+      "name": "Online Dermatologist",
+      "site": "onlinedermatologist.uk",
+      "result": "Consultations",
+      "reports": {
+        "google": {
+          "verified": false,
+          "account": "Online Dermatologist",
+          "campaign": "Online Dermatologist · Search",
+          "objective": "Search",
+          "months": [
+            { "month": "2025-12", "spend": 1107.2, "impressions": 16181, "clicks": 663, "conversions": 31, "revenue": 2429.37 },
+            { "month": "2026-01", "spend": 1372.74, "impressions": 18386, "clicks": 907, "conversions": 52, "revenue": 4018.78 },
+            { "month": "2026-02", "spend": 1339.35, "impressions": 20939, "clicks": 1085, "conversions": 69, "revenue": 5630.73 },
+            { "month": "2026-03", "spend": 1400.02, "impressions": 19045, "clicks": 1231, "conversions": 86, "revenue": 7049.46 },
+            { "month": "2026-04", "spend": 1395.06, "impressions": 20670, "clicks": 1433, "conversions": 88, "revenue": 6936.99 },
+            { "month": "2026-05", "spend": 1435.32, "impressions": 22246, "clicks": 1578, "conversions": 87, "revenue": 6678.96 },
+            { "month": "2026-06", "spend": 1320.67, "impressions": 22019, "clicks": 1476, "conversions": 88, "revenue": 7054.75 },
+            { "month": "2026-07", "spend": 1483.6, "impressions": 21632, "clicks": 1484, "conversions": 92, "revenue": 7085.12 },
+            { "month": "2026-08", "spend": 1306.34, "impressions": 19208, "clicks": 1087, "conversions": 83, "revenue": 6392.31 },
+            { "month": "2026-09", "spend": 1205.59, "impressions": 14650, "clicks": 978, "conversions": 79, "revenue": 6442.34 },
+            { "month": "2026-10", "spend": 1130.31, "impressions": 16016, "clicks": 1129, "conversions": 77, "revenue": 6315.37 },
+            { "month": "2026-11", "spend": 1225.03, "impressions": 17699, "clicks": 1140, "conversions": 74, "revenue": 5871.68 }
+          ]
+        },
+        "meta": {
+          "verified": false,
+          "account": "Online Dermatologist",
+          "campaign": "Online Dermatologist · Conversions",
+          "objective": "Sales",
+          "months": [
+            { "month": "2025-12", "spend": 863.08, "impressions": 175146, "clicks": 1378, "conversions": 30, "revenue": 2331.81 },
+            { "month": "2026-01", "spend": 914.36, "impressions": 107446, "clicks": 1132, "conversions": 43, "revenue": 3349.03 },
+            { "month": "2026-02", "spend": 891.22, "impressions": 66058, "clicks": 1088, "conversions": 57, "revenue": 4668.58 },
+            { "month": "2026-03", "spend": 824.78, "impressions": 73547, "clicks": 1294, "conversions": 68, "revenue": 5440.69 },
+            { "month": "2026-04", "spend": 914.8, "impressions": 108845, "clicks": 1817, "conversions": 71, "revenue": 5441.33 },
+            { "month": "2026-05", "spend": 864.86, "impressions": 131780, "clicks": 2088, "conversions": 74, "revenue": 5645.01 },
+            { "month": "2026-06", "spend": 837.55, "impressions": 102603, "clicks": 1149, "conversions": 65, "revenue": 5181.61 },
+            { "month": "2026-07", "spend": 981.42, "impressions": 93941, "clicks": 1706, "conversions": 73, "revenue": 5785.21 },
+            { "month": "2026-08", "spend": 749.53, "impressions": 92578, "clicks": 1183, "conversions": 64, "revenue": 5091.61 },
+            { "month": "2026-09", "spend": 922.48, "impressions": 95981, "clicks": 1385, "conversions": 72, "revenue": 5816.82 },
+            { "month": "2026-10", "spend": 771.57, "impressions": 101630, "clicks": 1708, "conversions": 66, "revenue": 5216.08 },
+            { "month": "2026-11", "spend": 784.13, "impressions": 92064, "clicks": 1365, "conversions": 68, "revenue": 5539.03 }
+          ]
+        },
+        "tiktok": {
+          "verified": false,
+          "account": "Online Dermatologist",
+          "campaign": "Online Dermatologist · Web conversions",
+          "objective": "Website conversions",
+          "months": [
+            { "month": "2025-12", "spend": 1066.64, "impressions": 188729, "clicks": 1509, "conversions": 30, "revenue": 2391.33 },
+            { "month": "2026-01", "spend": 814.66, "impressions": 124485, "clicks": 1122, "conversions": 31, "revenue": 2455.31 },
+            { "month": "2026-02", "spend": 792.25, "impressions": 121448, "clicks": 1432, "conversions": 41, "revenue": 3305.8 },
+            { "month": "2026-03", "spend": 713.71, "impressions": 115419, "clicks": 1152, "conversions": 44, "revenue": 3345.48 },
+            { "month": "2026-04", "spend": 744.64, "impressions": 129516, "clicks": 1576, "conversions": 47, "revenue": 3609.34 },
+            { "month": "2026-05", "spend": 728.97, "impressions": 95320, "clicks": 1065, "conversions": 46, "revenue": 3767.67 },
+            { "month": "2026-06", "spend": 793.24, "impressions": 109523, "clicks": 1533, "conversions": 55, "revenue": 4321.16 },
+            { "month": "2026-07", "spend": 824.89, "impressions": 96896, "clicks": 1421, "conversions": 50, "revenue": 4036.47 },
+            { "month": "2026-08", "spend": 851.22, "impressions": 125697, "clicks": 1310, "conversions": 52, "revenue": 4071.24 },
+            { "month": "2026-09", "spend": 838.48, "impressions": 164473, "clicks": 1498, "conversions": 52, "revenue": 4073.63 },
+            { "month": "2026-10", "spend": 773.51, "impressions": 192505, "clicks": 1980, "conversions": 50, "revenue": 3987.64 },
+            { "month": "2026-11", "spend": 855.11, "impressions": 179736, "clicks": 1981, "conversions": 53, "revenue": 4094.95 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "uk-uni",
+      "name": "UK University Education",
+      "site": "ukuniversityeducation.com",
+      "result": "Applications",
+      "reports": {
+        "google": {
+          "verified": false,
+          "account": "UK University Education",
+          "campaign": "UK University · Search",
+          "objective": "Search",
+          "months": [
+            { "month": "2025-12", "spend": 2379.19, "impressions": 13978, "clicks": 682, "conversions": 30, "revenue": 5271.91 },
+            { "month": "2026-01", "spend": 1934.38, "impressions": 12170, "clicks": 577, "conversions": 33, "revenue": 5822.01 },
+            { "month": "2026-02", "spend": 1896.45, "impressions": 11642, "clicks": 683, "conversions": 44, "revenue": 7838.03 },
+            { "month": "2026-03", "spend": 1592.66, "impressions": 13826, "clicks": 798, "conversions": 49, "revenue": 8481.07 },
+            { "month": "2026-04", "spend": 1689.25, "impressions": 9203, "clicks": 624, "conversions": 53, "revenue": 9239.57 },
+            { "month": "2026-05", "spend": 1798.94, "impressions": 13197, "clicks": 764, "conversions": 55, "revenue": 9686.48 },
+            { "month": "2026-06", "spend": 1904.35, "impressions": 9190, "clicks": 634, "conversions": 52, "revenue": 9545.68 },
+            { "month": "2026-07", "spend": 1609.43, "impressions": 11388, "clicks": 636, "conversions": 49, "revenue": 8873.17 },
+            { "month": "2026-08", "spend": 1733.94, "impressions": 12746, "clicks": 809, "conversions": 54, "revenue": 9935.89 },
+            { "month": "2026-09", "spend": 1751.6, "impressions": 9752, "clicks": 686, "conversions": 48, "revenue": 8531.52 },
+            { "month": "2026-10", "spend": 2126.87, "impressions": 13693, "clicks": 842, "conversions": 58, "revenue": 10189.21 },
+            { "month": "2026-11", "spend": 1730.01, "impressions": 12702, "clicks": 741, "conversions": 50, "revenue": 8923.57 }
+          ]
+        },
+        "meta": {
+          "verified": false,
+          "account": "UK University Education",
+          "campaign": "UK University · Conversions",
+          "objective": "Sales",
+          "months": [
+            { "month": "2025-12", "spend": 2430.72, "impressions": 164368, "clicks": 1410, "conversions": 32, "revenue": 5952.98 },
+            { "month": "2026-01", "spend": 2863.36, "impressions": 115989, "clicks": 1300, "conversions": 51, "revenue": 9514.82 },
+            { "month": "2026-02", "spend": 2765.93, "impressions": 100845, "clicks": 1645, "conversions": 67, "revenue": 12255.42 },
+            { "month": "2026-03", "spend": 2471.08, "impressions": 107341, "clicks": 1806, "conversions": 80, "revenue": 14199.33 },
+            { "month": "2026-04", "spend": 2372.36, "impressions": 83880, "clicks": 1357, "conversions": 77, "revenue": 13993.12 },
+            { "month": "2026-05", "spend": 2898.15, "impressions": 123179, "clicks": 1579, "conversions": 89, "revenue": 16336.49 },
+            { "month": "2026-06", "spend": 2720.92, "impressions": 115593, "clicks": 1947, "conversions": 86, "revenue": 15505.27 },
+            { "month": "2026-07", "spend": 2737.77, "impressions": 183935, "clicks": 2070, "conversions": 84, "revenue": 15690.13 },
+            { "month": "2026-08", "spend": 3183.49, "impressions": 105307, "clicks": 1958, "conversions": 95, "revenue": 17161.66 },
+            { "month": "2026-09", "spend": 2564.65, "impressions": 135562, "clicks": 1697, "conversions": 81, "revenue": 14266.15 },
+            { "month": "2026-10", "spend": 2845.68, "impressions": 149153, "clicks": 2236, "conversions": 82, "revenue": 15165.76 },
+            { "month": "2026-11", "spend": 2464.94, "impressions": 94355, "clicks": 1719, "conversions": 73, "revenue": 12649.11 }
+          ]
+        },
+        "tiktok": {
+          "verified": false,
+          "account": "UK University Education",
+          "campaign": "UK University · Web conversions",
+          "objective": "Website conversions",
+          "months": [
+            { "month": "2025-12", "spend": 2484.14, "impressions": 223207, "clicks": 1871, "conversions": 30, "revenue": 5532.85 },
+            { "month": "2026-01", "spend": 2570.54, "impressions": 158956, "clicks": 1399, "conversions": 42, "revenue": 7374.07 },
+            { "month": "2026-02", "spend": 2520.14, "impressions": 177501, "clicks": 2375, "conversions": 56, "revenue": 10360.91 },
+            { "month": "2026-03", "spend": 2617.99, "impressions": 170411, "clicks": 2199, "conversions": 68, "revenue": 11827.14 },
+            { "month": "2026-04", "spend": 2621.21, "impressions": 185790, "clicks": 2542, "conversions": 72, "revenue": 13121.39 },
+            { "month": "2026-05", "spend": 2448.91, "impressions": 186037, "clicks": 1989, "conversions": 71, "revenue": 13075.33 },
+            { "month": "2026-06", "spend": 2574.32, "impressions": 175371, "clicks": 2595, "conversions": 73, "revenue": 12635.42 },
+            { "month": "2026-07", "spend": 2461.5, "impressions": 137781, "clicks": 1967, "conversions": 72, "revenue": 12521.2 },
+            { "month": "2026-08", "spend": 2029.0, "impressions": 134311, "clicks": 1424, "conversions": 58, "revenue": 10072.56 },
+            { "month": "2026-09", "spend": 2505.37, "impressions": 179237, "clicks": 2304, "conversions": 72, "revenue": 13202.93 },
+            { "month": "2026-10", "spend": 2186.75, "impressions": 116615, "clicks": 1681, "conversions": 64, "revenue": 11781.67 },
+            { "month": "2026-11", "spend": 2424.85, "impressions": 173307, "clicks": 1698, "conversions": 64, "revenue": 11332.48 }
+          ]
+        }
+      }
+    }
+  ]
+}
