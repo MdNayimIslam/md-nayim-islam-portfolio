@@ -1,0 +1,321 @@
+{
+  "about": "Real, anonymised figures. Counts only: no names, emails, phone numbers or notes.",
+  "leads": {
+    "verified": true,
+    "brand": "ADHD Diagnosis",
+    "asOf": "2026-12-13",
+    "from": "2026-05-20",
+    "file": "ADHD Lead & Patient Tracker",
+    "tabs": [
+      "Leads",
+      "Booked & Paid",
+      "Closed",
+      "Report",
+      "Meta Sync Log",
+      "Lead Status Map",
+      "Service Prices",
+      "Lists"
+    ],
+    "kpis": {
+      "records": 2493,
+      "working": 1969,
+      "paid": 264,
+      "bookedUnpaid": 104,
+      "paymentFailed": 36,
+      "closed": 156,
+      "conversionRate": 0.106,
+      "paidThisMonth": 22,
+      "unworked": 433
+    },
+    "sources": {
+      "facebook": "Facebook lead forms",
+      "instagram": "Instagram lead forms",
+      "booking": "Website booking form",
+      "quiz": "ScoreApp quiz",
+      "chat": "AI chat",
+      "other": "Other / failed payment"
+    },
+    "months": [
+      {
+        "month": "2026-05",
+        "facebook": 0,
+        "instagram": 0,
+        "booking": 35,
+        "quiz": 47,
+        "chat": 0,
+        "other": 0,
+        "booked": 1,
+        "closed": 1
+      },
+      {
+        "month": "2026-06",
+        "facebook": 0,
+        "instagram": 0,
+        "booking": 84,
+        "quiz": 12,
+        "chat": 4,
+        "other": 0,
+        "booked": 41,
+        "closed": 11
+      },
+      {
+        "month": "2026-07",
+        "facebook": 0,
+        "instagram": 0,
+        "booking": 75,
+        "quiz": 55,
+        "chat": 0,
+        "other": 0,
+        "booked": 93,
+        "closed": 29
+      },
+      {
+        "month": "2026-08",
+        "facebook": 581,
+        "instagram": 36,
+        "booking": 48,
+        "quiz": 63,
+        "chat": 0,
+        "other": 3,
+        "booked": 85,
+        "closed": 68
+      },
+      {
+        "month": "2026-09",
+        "facebook": 197,
+        "instagram": 8,
+        "booking": 2,
+        "quiz": 25,
+        "chat": 0,
+        "other": 3,
+        "booked": 49,
+        "closed": 9
+      },
+      {
+        "month": "2026-10",
+        "facebook": 277,
+        "instagram": 6,
+        "booking": 3,
+        "quiz": 27,
+        "chat": 0,
+        "other": 3,
+        "booked": 50,
+        "closed": 22
+      },
+      {
+        "month": "2026-11",
+        "facebook": 236,
+        "instagram": 9,
+        "booking": 6,
+        "quiz": 19,
+        "chat": 0,
+        "other": 4,
+        "booked": 34,
+        "closed": 16
+      },
+      {
+        "month": "2026-12",
+        "facebook": 89,
+        "instagram": 6,
+        "booking": 0,
+        "quiz": 5,
+        "chat": 0,
+        "other": 1,
+        "booked": 15,
+        "closed": 0
+      }
+    ],
+    "outcomes": [
+      [
+        "Voicemail",
+        951
+      ],
+      [
+        "Paid",
+        264
+      ],
+      [
+        "No answer",
+        116
+      ],
+      [
+        "Booked",
+        79
+      ],
+      [
+        "Not interested",
+        66
+      ],
+      [
+        "Busy",
+        65
+      ],
+      [
+        "Wrong number",
+        61
+      ],
+      [
+        "Payment failed",
+        32
+      ],
+      [
+        "Booked, unpaid",
+        25
+      ],
+      [
+        "Email sent",
+        24
+      ],
+      [
+        "Duplicate lead",
+        24
+      ]
+    ],
+    "interest": [
+      [
+        "Adult assessment",
+        1406
+      ],
+      [
+        "Child assessment",
+        580
+      ],
+      [
+        "ADHD screening quiz (strong / some / low)",
+        297
+      ],
+      [
+        "Titration and follow-up care",
+        107
+      ]
+    ]
+  },
+  "capi": {
+    "verified": true,
+    "brand": "ADHD Diagnosis",
+    "dataset": "ADHD Diagnosis · CRM leads",
+    "from": "2026-08-12",
+    "to": "2026-12-07",
+    "total": 1609,
+    "sent": 1447,
+    "localOnly": 142,
+    "ambiguous": 18,
+    "unmatched": 2,
+    "rules": 42,
+    "forms": [
+      [
+        "Child ADHD lead form",
+        530
+      ],
+      [
+        "Adult ADHD £289 lead form",
+        492
+      ],
+      [
+        "Adult ADHD lead form",
+        425
+      ]
+    ],
+    "events": [
+      [
+        "Attempted",
+        1033
+      ],
+      [
+        "Nurture",
+        162
+      ],
+      [
+        "Disqualified",
+        80
+      ],
+      [
+        "Booked",
+        78
+      ],
+      [
+        "Contacted",
+        58
+      ],
+      [
+        "Paid",
+        18
+      ],
+      [
+        "Qualified",
+        11
+      ],
+      [
+        "New",
+        7
+      ]
+    ],
+    "months": [
+      [
+        "2026-08",
+        413
+      ],
+      [
+        "2026-09",
+        374
+      ],
+      [
+        "2026-10",
+        370
+      ],
+      [
+        "2026-11",
+        265
+      ],
+      [
+        "2026-12",
+        25
+      ]
+    ],
+    "mapping": [
+      [
+        "Paid",
+        "Purchase"
+      ],
+      [
+        "Booked",
+        "Schedule"
+      ],
+      [
+        "Qualified",
+        "QualifiedLead"
+      ],
+      [
+        "Contacted, Attempted, Nurture, New, Disqualified",
+        "Lead stage update (not a conversion)"
+      ]
+    ]
+  },
+  "googleConversions": {
+    "verified": true,
+    "account": "Online Dermatologist",
+    "period": "1 Jan – 12 Dec 2026",
+    "actions": [
+      {
+        "name": "Calls from ads",
+        "source": "Call assets",
+        "category": "Phone call lead",
+        "status": "Enabled",
+        "primary": true,
+        "count": "Every",
+        "attribution": "Data-driven",
+        "conversions": 2
+      },
+      {
+        "name": "Purchase",
+        "source": "Website",
+        "category": "Purchase",
+        "status": "Enabled",
+        "primary": true,
+        "count": "Every",
+        "attribution": "Data-driven",
+        "conversions": 1
+      }
+    ]
+  }
+}

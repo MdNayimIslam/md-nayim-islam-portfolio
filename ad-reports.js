@@ -25,7 +25,7 @@
   const pct = v => (num(v) * 100).toFixed(2) + '%';
   const monthName = (m, long) => {
     const [y, mo] = String(m).split('-').map(Number);
-    return new Date(Date.UTC(y, (mo || 1) - 1, 1)).toLocaleDateString('en-GB', { month: long ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' }).replace('Sept', 'Sep');
+    return new Date(Date.UTC(y, (mo || 1) - 1, 1)).toLocaleDateString('en-GB', { month: long ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' }).replace(/\bSept\b/, 'Sep');
   };
   const lastDay = m => { const [y, mo] = String(m).split('-').map(Number); return new Date(Date.UTC(y, mo, 0)).getUTCDate(); };
   const rangeLabel = months => months.length
@@ -62,7 +62,7 @@
     return 10 * p;
   };
   const grid = `<g class="ga-grid">${[0, 1, 2, 3].map(i => `<line x1="0" x2="${W}" y1="${8 + i * (H - 24) / 3}" y2="${8 + i * (H - 24) / 3}"/>`).join('')}</g>`;
-  const ticks = months => `<div class="ga-ticks">${months.map((m, i) => (i % 2 === 0 || i === months.length - 1)
+  const ticks = months => `<div class="ga-ticks">${months.map((m, i) => ((i % 2 === 0 && i !== months.length - 2) || i === months.length - 1)
     ? `<span${i % 4 === 0 || i === months.length - 1 ? ' class="k"' : ''} style="left:${months.length > 1 ? (i / (months.length - 1)) * 100 : 50}%">${esc(monthName(m.month).replace(' 20', " '"))}</span>` : '').join('')}</div>`;
   const axis = (max, fmt, side) => `<div class="ga-axis ga-axis-${side}">${[max, max * 2 / 3, max / 3, 0].map(v => `<span>${esc(fmt(v))}</span>`).join('')}</div>`;
 

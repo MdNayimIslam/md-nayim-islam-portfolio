@@ -51,3 +51,44 @@ in the Results section, and that report becomes visible on the Ad reports page.
   including the comma that separates it from the next block.
 - If the page shows "The reports could not be loaded", a comma or bracket is missing.
   Paste the file into a JSON checker such as jsonlint.com to find the line.
+
+---
+
+# Website analytics (Google Analytics 4 and Microsoft Clarity)
+
+The **Google Analytics & Clarity** section of the Tracking page (`tracking.html`) reads
+`assets/data/analytics.json`. It works the same way as the ad reports:
+
+- Each brand has a `"ga4"` block and a `"clarity"` block, each with `"verified": false`.
+- While nothing is verified, the whole section is hidden from visitors.
+- Preview everything at `tracking.html?preview#analytics`.
+
+**Google Analytics 4** (Reports → Acquisition / Engagement, one month at a time):
+
+| Field | Where to find it in GA4 |
+|---|---|
+| `users` | Active users |
+| `newUsers` | New users |
+| `sessions` | Sessions |
+| `engagedSessions` | Engaged sessions |
+| `keyEvents` | Key events |
+| `avgEngagementSec` | Average engagement time, in seconds |
+
+The `"channels"` list is the year's Sessions and Key events by *Session primary channel group*.
+
+**Microsoft Clarity** (Dashboard, one month at a time):
+
+| Field | Clarity metric |
+|---|---|
+| `sessions` | Sessions |
+| `pagesPerSession` | Pages per session |
+| `scrollDepth` | Scroll depth (%) |
+| `activeTimeSec` | Active time, in seconds |
+| `deadClicks`, `rageClicks`, `quickBacks`, `excessiveScroll` | The % of sessions shown for each insight |
+
+`"devices"` is the share of sessions by device (Mobile, Desktop, Tablet).
+
+# Lead tracking and conversion data
+
+`assets/data/tracking.json` holds the real lead tracker, Meta Conversions API and Google Ads
+conversion figures. It contains **counts only**. Never add names, emails, phone numbers or notes.
