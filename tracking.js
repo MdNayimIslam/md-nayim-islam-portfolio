@@ -18,210 +18,93 @@
   const range = ms => ms.length ? `1 ${mon(ms[0].month)} – ${lastDay(ms[ms.length - 1].month)} ${mon(ms[ms.length - 1].month)}` : '';
   const load = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
-  /* chart helpers (same drawing style as the ad reports) */
-  const W = 1200, H = 180;
-  const niceMax = v => { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); for (const s of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (s * p >= v) return s * p; return 10 * p; };
-  const path = (vals, max) => vals.map((v, i) => (i ? 'L' : 'M') + (vals.length > 1 ? i / (vals.length - 1) * W : W / 2).toFixed(1) + ' ' + (H - 8 - (max ? num(v) / max * (H - 24) : 0)).toFixed(1)).join(' ');
-  const grid = `<g class="ga-grid">${[0, 1, 2, 3].map(i => `<line x1="0" x2="${W}" y1="${8 + i * (H - 24) / 3}" y2="${8 + i * (H - 24) / 3}"/>`).join('')}</g>`;
-  const ticks = ms => `<div class="ga-ticks">${ms.map((m, i) => ((i % 2 === 0 && i !== ms.length - 2) || i === ms.length - 1) ? `<span${i % 4 === 0 || i === ms.length - 1 ? ' class="k"' : ''} style="left:${ms.length > 1 ? i / (ms.length - 1) * 100 : 50}%">${esc(mon(m.month).replace(' 20', " '"))}</span>` : '').join('')}</div>`;
-  const axis = (max, fmt, side) => `<div class="ga-axis ga-axis-${side}">${[max, max * 2 / 3, max / 3, 0].map(v => `<span>${esc(fmt(v))}</span>`).join('')}</div>`;
-  const bars = (items, cls = '') => `<div class="tk-bars ${cls}" aria-hidden="true">${items.map(([label, v, max]) => `<span style="--h:${Math.max(4, v / max * 100)}%"><b>${nf(v)}</b><i>${esc(label)}</i></span>`).join('')}</div>`;
   const hbars = (rows, color) => { const max = Math.max(...rows.map(r => num(r[1]))) || 1; return `<ul class="tk-hbars">${rows.map(([l, v]) => `<li><span>${esc(l)}</span><b>${nf(v)}</b><i style="--w:${num(v) / max * 100}%;--c:${color}"></i></li>`).join('')}</ul>`; };
 
-  /* ---------- 1. Lead and booking records (spreadsheet look) ---------- */
+  const P = window.PlatformUI;
+  const short = m => mon(m).replace(' 20', " '");
+
+  /* ---------- 1. Lead and booking records (Google Sheets) ---------- */
   const sheet = d => {
-    const L = d.leads, k = L.kpis, src = Object.keys(L.sources);
-    const cols = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
-    let r = 0; const row = cells => `<tr><th scope="row" class="gs-rn">${++r}</th>${cells}</tr>`;
-    const months = L.months;
+    const L = d.leads, k = L.kpis, src = Object.keys(L.sources), months = L.months;
     const tot = key => months.reduce((a, m) => a + num(m[key]), 0);
     const leadsOf = m => src.reduce((a, s) => a + num(m[s]), 0);
+    const kc = ['#202124', '#3c4043', '#188038', '#b05a00', '#c5221f', '#5f6368', '#1a73e8', '#188038', '#9334e6'];
     const kHead = ['Report', 'Total records', 'Paid', 'Booked, not paid', 'Payment failed', 'Closed', 'Still working', 'Conversion rate', 'Unworked'];
     const kVal = ['As of ' + day(L.asOf), nf(k.records), nf(k.paid), nf(k.bookedUnpaid), nf(k.paymentFailed), nf(k.closed), nf(k.working), pct(k.conversionRate), nf(k.unworked)];
-    const body =
-      row(kHead.map((h, i) => `<td class="gs-k gs-k${i}">${esc(h)}</td>`).join('')) +
-      row(kVal.map((v, i) => `<td class="gs-v gs-v${i}">${esc(v)}</td>`).join('')) +
-      row(cols.map(() => '<td></td>').join('')) +
-      row(['Month', 'Facebook', 'Instagram', 'Booking form', 'Quiz', 'Chat & other', 'Total leads', 'Booked', 'Closed'].map(h => `<td class="gs-h">${esc(h)}</td>`).join('')) +
-      months.map((m, i) => row(`<td class="gs-l">${esc(i === months.length - 1 && L.asOf.startsWith(m.month) ? mon(m.month, true) + ' (to ' + Number(L.asOf.slice(8)) + 'th)' : mon(m.month, true))}</td><td>${nf(m.facebook)}</td><td>${nf(m.instagram)}</td><td>${nf(m.booking)}</td><td>${nf(m.quiz)}</td><td>${nf(num(m.chat) + num(m.other))}</td><td class="gs-b">${nf(leadsOf(m))}</td><td>${nf(m.booked)}</td><td>${nf(m.closed)}</td>`)).join('') +
-      row(`<td class="gs-t">Total</td><td class="gs-t">${nf(tot('facebook'))}</td><td class="gs-t">${nf(tot('instagram'))}</td><td class="gs-t">${nf(tot('booking'))}</td><td class="gs-t">${nf(tot('quiz'))}</td><td class="gs-t">${nf(tot('chat') + tot('other'))}</td><td class="gs-t">${nf(months.reduce((a, m) => a + leadsOf(m), 0))}</td><td class="gs-t">${nf(tot('booked'))}</td><td class="gs-t">${nf(tot('closed'))}</td>`);
-    return `
-    <section class="ads-window gs" aria-label="Lead and booking tracker, styled after Google Sheets">
-      <div class="gs-top">
-        <span class="gs-doc" aria-hidden="true"></span>
-        <div class="gs-title"><b>${esc(L.file)}</b><span class="gs-menu" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Data</span><span>Tools</span><span>Extensions</span><span>Help</span></span></div>
-        <span class="gs-share" aria-hidden="true">Share</span>
-      </div>
-      <div class="gs-formula" aria-hidden="true"><span class="gs-ref">H2</span><span class="gs-fx">fx</span><span class="gs-ftext">=C2/B2</span></div>
-      <section class="gs-wrap" tabindex="0" aria-label="Lead tracker report and monthly leads">
-        <table class="gs-grid">
-          <caption class="visually-hidden">${esc(L.brand)} lead report as of ${esc(day(L.asOf))}, and leads by month and source</caption>
-          <thead><tr><td class="gs-corner"></td>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
-          <tbody>${body}</tbody>
-        </table>
-      </section>
-      <div class="gs-tabs" aria-hidden="true"><span class="gs-plus">+</span>${L.tabs.map(t => `<span${t === 'Report' ? ' class="on"' : ''}>${esc(t)}</span>`).join('')}</div>
-    </section>
+    const kBg = ['', '', '#e6f4ea', '#fef7e0', '#fce8e6', '', '', '#e6f4ea', ''];
+    const rows = [
+      kHead.map((h, i) => ({ cls: 'k', html: `<span style="display:block;margin:-5px -9px;padding:5px 9px;background:${kc[i]}">${esc(h)}</span>` })),
+      kVal.map((v, i) => ({ cls: 'v' + (i === 0 ? ' s' : ''), html: kBg[i] ? `<span style="display:block;margin:-5px -9px;padding:9px;background:${kBg[i]}">${esc(v)}</span>` : esc(v) })),
+      Array(9).fill(''),
+      ['Month', 'Facebook', 'Instagram', 'Booking form', 'Quiz', 'Chat & other', 'Total leads', 'Booked', 'Closed'].map(h => ({ cls: 'h', v: h })),
+      ...months.map((m, i) => [{ cls: 'l', v: i === months.length - 1 && L.asOf.startsWith(m.month) ? mon(m.month, true) + ' (to ' + Number(L.asOf.slice(8)) + 'th)' : mon(m.month, true) }, nf(m.facebook), nf(m.instagram), nf(m.booking), nf(m.quiz), nf(num(m.chat) + num(m.other)), { cls: 'b', v: nf(leadsOf(m)) }, nf(m.booked), nf(m.closed)]),
+      [{ cls: 't l', v: 'Total' }, ...[tot('facebook'), tot('instagram'), tot('booking'), tot('quiz'), tot('chat') + tot('other'), months.reduce((a, m) => a + leadsOf(m), 0), tot('booked'), tot('closed')].map(v => ({ cls: 't', v: nf(v) }))]
+    ];
+    return P.sheets({ aria: 'Lead and booking tracker, styled after Google Sheets', title: L.file, avatar: 'N', ref: 'H2', formula: '=C2/B2',
+      caption: `${L.brand} lead report as of ${day(L.asOf)}, and leads by month and source`,
+      columns: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'], rows, tabs: L.tabs, activeTab: 'Report' }) + `
     <div class="tk-side">
       <figure class="tk-card"><figcaption>Call outcomes <small>from the Report tab</small></figcaption>${hbars(L.outcomes.slice(0, 8), '#188038')}</figure>
       <figure class="tk-card"><figcaption>What leads asked for <small>all ${nf(k.records)} records</small></figcaption>${hbars(L.interest, '#1a73e8')}</figure>
     </div>`;
   };
 
-  /* ---------- 2. Meta Conversions API sync (Events Manager look) ---------- */
+  /* ---------- 2. Meta Conversions API sync (Events Manager) ---------- */
   const capi = d => {
-    const C = d.capi, max = Math.max(...C.months.map(m => m[1]));
-    const sentPct = C.sent / C.total, emax = C.events[0][1];
-    return `
-    <section class="ads-window em" aria-label="Meta Conversions API sync, styled after Meta Events Manager">
-      <div class="am-top">
-        <span class="am-product">Events Manager</span>
-        <span class="am-acct"><b>${esc(C.dataset)}</b><small>Dataset · Conversions API</small></span>
-        <span class="am-date">${esc(day(C.from))} – ${esc(day(C.to))}</span>
-      </div>
-      <div class="am-tabs" aria-hidden="true"><span class="on">Overview</span><span>Test events</span><span>Diagnostics</span><span>Settings</span></div>
-      <dl class="am-kpis em-kpis">
-        <div><dt>Lead stage updates</dt><dd>${nf(C.total)}<small>from the tracker</small></dd></div>
-        <div><dt>Sent to Meta</dt><dd>${nf(C.sent)}<small>${pct(sentPct)} · all accepted (HTTP 200)</small></dd></div>
-        <div><dt>Kept local by rule</dt><dd>${nf(C.localOnly)}<small>not sent as events</small></dd></div>
-        <div><dt>Held for review</dt><dd>${nf(C.ambiguous + C.unmatched)}<small>${nf(C.ambiguous)} ambiguous · ${nf(C.unmatched)} unmatched</small></dd></div>
-      </dl>
-      <div class="am-split em-split">
-        <section class="am-table-wrap" tabindex="0" aria-label="Events sent to Meta by lead stage">
-          <table class="am-table em-table">
-            <caption class="visually-hidden">Lead stage events sent through the Conversions API</caption>
-            <thead><tr><th scope="col">Event (lead stage)</th><th scope="col">Events received</th><th scope="col">Integration</th><th scope="col">Status</th></tr></thead>
-            <tbody>${C.events.map(([e, v]) => `<tr><th scope="row">${esc(e)}<i class="em-bar" style="--w:${v / emax * 100}%" aria-hidden="true"></i></th><td>${nf(v)}</td><td>Conversions API</td><td><span class="em-dot" aria-hidden="true"></span>Active</td></tr>`).join('')}</tbody>
-            <tfoot><tr><th scope="row">Total sent</th><td>${nf(C.sent)}</td><td></td><td></td></tr></tfoot>
-          </table>
-        </section>
-        <figure class="am-chart">
-          <figcaption>Events received by month</figcaption>
-          ${bars(C.months.map(([m, v]) => [mon(m).slice(0, 3), v, max]), 'em-bars')}
-          <p>Sources: ${C.forms.map(([f, v]) => `${esc(f)} <b>${nf(v)}</b>`).join(', ')}.</p>
-        </figure>
-      </div>
-      <div class="em-map">
-        <p class="em-map-h">Lead stage mapping <small>${nf(C.rules)} matching rules turn call notes into stages</small></p>
-        <section class="table-scroll" tabindex="0" aria-label="Lead stage to Meta event mapping">
-          <table class="am-table em-maptable"><thead><tr><th scope="col">Lead stage in the tracker</th><th scope="col">Meta event</th></tr></thead>
-          <tbody>${C.mapping.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
-        </section>
-      </div>
-    </section>`;
+    const C = d.capi;
+    return P.events({ aria: 'Meta Conversions API sync, styled after Meta Events Manager', dataset: C.dataset, datasetSub: 'Dataset · Conversions API',
+      dateLabel: `${day(C.from)} – ${day(C.to)}`,
+      kpis: [{ label: 'Lead stage updates', value: nf(C.total), sub: 'from the tracker' }, { label: 'Sent to Meta', value: nf(C.sent), sub: pct(C.sent / C.total) + ' · all accepted (HTTP 200)' }, { label: 'Kept local by rule', value: nf(C.localOnly), sub: 'not sent as events' }, { label: 'Held for review', value: nf(C.ambiguous + C.unmatched), sub: `${nf(C.ambiguous)} ambiguous · ${nf(C.unmatched)} unmatched` }],
+      chartTitle: 'Events received by month',
+      chart: { kind: 'bar', labels: C.months.map(([m]) => short(m)), fmtL: v => nf(v), series: [{ values: C.months.map(x => x[1]), color: '#0866ff' }] },
+      table: { caption: 'Lead stage events sent through the Conversions API', aria: 'Events sent to Meta by lead stage',
+        columns: [{ label: 'Events', align: 'l' }, { label: 'Connection method', align: 'l' }, { label: 'Status', align: 'l' }, { label: 'Total events' }],
+        rows: C.events.map(([e, v]) => ({ cells: [`<b>${esc(e)}</b><small>CRM lead stage</small>`, 'Conversions API', P.dot('#31a24c', 'Active'), nf(v)] })),
+        foot: ['Total sent', '', '', nf(C.sent)] },
+      after: `<div class="tk-map"><p class="px-msh">Lead stage mapping <small>${nf(C.rules)} matching rules turn call notes into stages</small></p>
+        ${P.table({ caption: 'Lead stage to Meta event mapping', aria: 'Lead stage to Meta event mapping', columns: [{ label: 'Lead stage in the tracker', align: 'l' }, { label: 'Meta event', align: 'l' }], rows: C.mapping.map(([a, b]) => ({ cells: [`<b>${esc(a)}</b>`, esc(b)] })) })}
+        <p class="px-mnote">Sources: ${C.forms.map(([f, v]) => `${esc(f)} <b>${nf(v)}</b>`).join(', ')}.</p></div>` });
   };
 
   /* ---------- 3. Google Ads conversion actions ---------- */
   const gconv = d => {
     const G = d.googleConversions;
-    return `
-    <section class="ads-window gads" aria-label="Google Ads conversion tracking">
-      <div class="ga-top">
-        <span class="ga-burger" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="ga-product">Google Ads</span>
-        <span class="ga-acct"><b>${esc(G.account)}</b><small>Goals · Conversions</small></span>
-        <span class="ga-date">${esc(G.period)}</span>
-      </div>
-      <div class="ga-body">
-        <div class="ga-rail" aria-hidden="true"><span>Campaigns</span><span class="on">Goals</span><span>Tools</span><span>Billing</span></div>
-        <div class="ga-main">
-          <p class="ga-crumb">Conversions › <b>Summary</b></p>
-          <section class="ga-table-wrap" tabindex="0" aria-label="Conversion actions">
-            <table class="ga-table gc-table">
-              <caption class="visually-hidden">Conversion actions in the ${esc(G.account)} Google Ads account</caption>
-              <thead><tr><th scope="col">Conversion action</th><th scope="col">Action optimisation</th><th scope="col">Conversion source</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Count</th><th scope="col">Attribution</th><th scope="col">All conv.</th></tr></thead>
-              <tbody>${G.actions.map(a => `<tr><th scope="row">${esc(a.name)}</th><td>${a.primary ? 'Primary action' : 'Secondary action'}</td><td>${esc(a.source)}</td><td>${esc(a.category)}</td><td><span class="ga-dot" aria-hidden="true"></span>${esc(a.status)}</td><td>${esc(a.count)}</td><td>${esc(a.attribution)}</td><td>${nf(a.conversions)}</td></tr>`).join('')}</tbody>
-              <tfoot><tr><th scope="row">Total</th><td></td><td></td><td></td><td></td><td></td><td></td><td>${nf(G.actions.reduce((x, a) => x + num(a.conversions), 0))}</td></tr></tfoot>
-            </table>
-          </section>
-        </div>
-      </div>
-    </section>`;
+    return P.googleAds({ aria: 'Google Ads conversion tracking', account: G.account, accountSub: 'Customer ID •••-•••-2497', avatar: 'N',
+      section: 'goals', subActive: 'Summary ', title: 'Summary', dateKind: 'Custom', dateLabel: G.period,
+      table: { title: 'Conversion actions', caption: `Conversion actions in the ${G.account} Google Ads account`, aria: 'Conversion actions',
+        columns: [{ label: 'Conversion action', align: 'l' }, { label: 'Action optimisation', align: 'l' }, { label: 'Conversion source', align: 'l' }, { label: 'Category', align: 'l' }, { label: 'Status', align: 'l' }, { label: 'Count', align: 'l' }, { label: 'Attribution', align: 'l' }, { label: 'All conv.' }],
+        rows: G.actions.map(a => ({ cells: [esc(a.name), a.primary ? 'Primary action' : 'Secondary action', esc(a.source), esc(a.category), P.dot('#1e8e3e', a.status === 'Enabled' ? 'Recording conversions' : a.status), esc(a.count), esc(a.attribution), nf(a.conversions)] })),
+        foot: ['Total', '', '', '', '', '', '', nf(G.actions.reduce((x, a) => x + num(a.conversions), 0))] } });
   };
 
   /* ---------- 4. Website analytics: GA4 and Clarity ---------- */
   const ga4 = (b, r) => {
     const ms = r.months, t = k => ms.reduce((a, m) => a + num(m[k]), 0);
-    const users = ms.map(m => m.users), kev = ms.map(m => m.keyEvents);
-    const uMax = niceMax(Math.max(...users)), kMax = niceMax(Math.max(...kev));
     const engRate = t('engagedSessions') / (t('sessions') || 1);
-    const chMax = Math.max(...r.channels.map(c => num(c.sessions))) || 1;
-    return `
-    <section class="ads-window ga4 rp-window" aria-label="${esc(b.name)} Google Analytics 4 report">
-      <div class="g4-top"><span class="ga-burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="g4-product">Analytics</span><span class="ga-acct"><b>${esc(r.property)}</b><small>All accounts › ${esc(b.name)}</small></span><span class="ga-date">${esc(range(ms))}</span></div>
-      <div class="ga-body">
-        <div class="ga-rail" aria-hidden="true"><span>Home</span><span class="on">Reports</span><span>Explore</span><span>Advertising</span></div>
-        <div class="ga-main">
-          <p class="g4-h">Reports snapshot</p>
-          <div class="g4-grid">
-            <div class="g4-card">
-              <dl class="g4-tabs">
-                <div class="on"><dt>Active users</dt><dd>${compact(t('users'))}</dd></div>
-                <div><dt>New users</dt><dd>${compact(t('newUsers'))}</dd></div>
-                <div class="on2"><dt>Key events</dt><dd>${compact(t('keyEvents'))}</dd></div>
-                <div><dt>Engagement rate</dt><dd>${pct(engRate)}</dd></div>
-              </dl>
-              <div class="ga-chart" aria-hidden="true">
-                ${axis(uMax, v => compact(v), 'l')}
-                <div class="ga-plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}<path class="ga-line g4-k" d="${path(kev, kMax)}"/><path class="ga-line ga-clk" d="${path(users, uMax)}"/></svg></div>
-                ${axis(kMax, v => nf(v), 'r')}
-                ${ticks(ms)}
-              </div>
-              <p class="rp-legend" aria-hidden="true"><span class="k-blue">Active users</span><span class="k-g4">Key events</span></p>
-            </div>
-            <div class="g4-card g4-chan">
-              <p class="g4-ch">Sessions by <b>Session primary channel group</b></p>
-              <section class="ga-table-wrap" tabindex="0" aria-label="${esc(b.name)} sessions by channel">
-                <table class="ga-table g4-table"><caption class="visually-hidden">Sessions and key events by channel, ${esc(range(ms))}</caption>
-                  <thead><tr><th scope="col">Channel</th><th scope="col">Sessions</th><th scope="col">Key events</th></tr></thead>
-                  <tbody>${r.channels.map(c => `<tr><th scope="row">${esc(c.channel)}<i class="g4-bar" style="--w:${num(c.sessions) / chMax * 100}%" aria-hidden="true"></i></th><td>${nf(c.sessions)}</td><td>${nf(c.keyEvents)}</td></tr>`).join('')}</tbody>
-                </table>
-              </section>
-            </div>
-          </div>
-          <section class="ga-table-wrap" tabindex="0" aria-label="${esc(b.name)} analytics by month">
-            <table class="ga-table rp-months"><caption class="visually-hidden">${esc(b.name)} Google Analytics 4 metrics by month</caption>
-              <thead><tr><th scope="col">Month</th><th scope="col">Active users</th><th scope="col">New users</th><th scope="col">Sessions</th><th scope="col">Engagement rate</th><th scope="col">Avg. engagement time</th><th scope="col">Key events</th></tr></thead>
-              <tbody>${ms.map(m => `<tr><th scope="row">${esc(mon(m.month, true))}</th><td>${nf(m.users)}</td><td>${nf(m.newUsers)}</td><td>${nf(m.sessions)}</td><td>${pct(num(m.engagedSessions) / (num(m.sessions) || 1))}</td><td>${secs(m.avgEngagementSec)}</td><td>${nf(m.keyEvents)}</td></tr>`).join('')}</tbody>
-              <tfoot><tr><th scope="row">Total</th><td>${nf(t('users'))}</td><td>${nf(t('newUsers'))}</td><td>${nf(t('sessions'))}</td><td>${pct(engRate)}</td><td>${secs(t('avgEngagementSec') / ms.length)}</td><td>${nf(t('keyEvents'))}</td></tr></tfoot>
-            </table>
-          </section>
-        </div>
-      </div>
-    </section>`;
+    return P.ga4({ aria: `${b.name} Google Analytics 4 report`, cls: 'rp-window', accountName: b.name, property: r.property, avatar: 'N', dateLabel: range(ms),
+      metrics: [{ label: 'Active users', value: compact(t('users')) }, { label: 'New users', value: compact(t('newUsers')) }, { label: 'Key events', value: compact(t('keyEvents')) }, { label: 'Engagement rate', value: pct(engRate) }],
+      chart: { labels: ms.map(m => short(m.month)), fmtL: v => compact(v), fmtR: v => nf(v), series: [{ name: 'Active users', values: ms.map(m => m.users), color: '#1a73e8' }, { name: 'Key events', values: ms.map(m => m.keyEvents), color: '#12b5cb', axis: 'r', dash: true }] },
+      side: { title: 'Sessions by', dim: 'Session primary channel group',
+        table: { caption: `Sessions and key events by channel, ${range(ms)}`, aria: `${b.name} sessions by channel`, columns: [{ label: 'Session primary…', align: 'l' }, { label: 'Sessions' }, { label: 'Key events' }],
+          rows: r.channels.map(c => ({ cells: [esc(c.channel), nf(c.sessions), nf(c.keyEvents)] })) } },
+      table: { caption: `${b.name} Google Analytics 4 metrics by month`, aria: `${b.name} analytics by month`,
+        columns: [{ label: 'Month', align: 'l' }, { label: 'Active users' }, { label: 'New users' }, { label: 'Sessions' }, { label: 'Engagement rate' }, { label: 'Average engagement time' }, { label: 'Key events' }],
+        rows: ms.map(m => ({ cells: [esc(mon(m.month, true)), nf(m.users), nf(m.newUsers), nf(m.sessions), pct(num(m.engagedSessions) / (num(m.sessions) || 1)), secs(m.avgEngagementSec), nf(m.keyEvents)] })),
+        foot: ['Total', nf(t('users')), nf(t('newUsers')), nf(t('sessions')), pct(engRate), secs(t('avgEngagementSec') / ms.length), nf(t('keyEvents'))] } });
   };
 
   const clarity = (b, r) => {
-    const ms = r.months, first = ms[0], last = ms[ms.length - 1], steady = ms.slice(3);
-    const avg = k => (steady.length ? steady : ms).reduce((a, m) => a + num(m[k]), 0) / (steady.length || ms.length);
+    const ms = r.months, first = ms[0], steady = ms.slice(3).length ? ms.slice(3) : ms;
+    const avg = k => steady.reduce((a, m) => a + num(m[k]), 0) / steady.length;
     const total = ms.reduce((a, m) => a + num(m.sessions), 0);
-    const spark = k => { const v = ms.map(m => num(m[k])), mx = Math.max(...v) * 1.1 || 1; return `<svg viewBox="0 0 ${W} 60" preserveAspectRatio="none" aria-hidden="true"><path d="${v.map((x, i) => (i ? 'L' : 'M') + (i / (v.length - 1) * W).toFixed(1) + ' ' + (56 - x / mx * 50).toFixed(1)).join(' ')}"/></svg>`; };
-    const insight = (k, label, good) => `<div class="cl-ins"><dt>${esc(label)}</dt><dd>${nf1(avg(k))}%<small>of sessions, months 4–12</small></dd><p class="cl-chg ${good ? 'up' : ''}">${nf1(first[k])}% in ${esc(mon(first.month))}</p>${spark(k)}</div>`;
-    return `
-    <section class="ads-window cl rp-window" aria-label="${esc(b.name)} Microsoft Clarity dashboard">
-      <div class="cl-top"><span class="cl-product">Clarity</span><span class="cl-proj"><b>${esc(r.project)}</b><small>Project</small></span><span class="cl-nav" aria-hidden="true"><span class="on">Dashboard</span><span>Recordings</span><span>Heatmaps</span><span>Copilot</span></span><span class="ga-date cl-date">${esc(range(ms))}</span></div>
-      <div class="cl-main">
-        <dl class="cl-cards">
-          <div><dt>Sessions</dt><dd>${compact(total)}</dd></div>
-          <div><dt>Pages per session</dt><dd>${avg('pagesPerSession').toFixed(2)}</dd></div>
-          <div><dt>Scroll depth</dt><dd>${nf1(avg('scrollDepth'))}%</dd></div>
-          <div><dt>Active time</dt><dd>${secs(avg('activeTimeSec'))}</dd></div>
-        </dl>
-        <p class="cl-h">User behaviour insights</p>
-        <dl class="cl-insights">
-          ${insight('deadClicks', 'Dead clicks')}${insight('rageClicks', 'Rage clicks')}${insight('quickBacks', 'Quick backs')}${insight('excessiveScroll', 'Excessive scrolling')}
-        </dl>
-        <div class="cl-row">
-          <figure class="cl-dev"><figcaption>Devices</figcaption>${Object.entries(r.devices || {}).map(([k, v]) => `<p><span>${esc(k)}</span><b>${nf(v)}%</b><i style="--w:${num(v)}%"></i></p>`).join('')}</figure>
-          <section class="ga-table-wrap cl-tablewrap" tabindex="0" aria-label="${esc(b.name)} Clarity metrics by month">
-            <table class="ga-table rp-months cl-table"><caption class="visually-hidden">${esc(b.name)} Clarity metrics by month</caption>
-              <thead><tr><th scope="col">Month</th><th scope="col">Sessions</th><th scope="col">Pages / session</th><th scope="col">Scroll depth</th><th scope="col">Dead clicks</th><th scope="col">Rage clicks</th><th scope="col">Quick backs</th></tr></thead>
-              <tbody>${ms.map(m => `<tr><th scope="row">${esc(mon(m.month))}</th><td>${nf(m.sessions)}</td><td>${num(m.pagesPerSession).toFixed(2)}</td><td>${nf1(m.scrollDepth)}%</td><td>${nf1(m.deadClicks)}%</td><td>${nf1(m.rageClicks)}%</td><td>${nf1(m.quickBacks)}%</td></tr>`).join('')}</tbody>
-            </table>
-          </section>
-        </div>
-      </div>
-    </section>`;
+    const ins = (k, label, ic) => ({ label, icon: ic, value: nf1(avg(k)) + '%', note: `Months 4–12 average · ${nf1(first[k])}% in ${mon(first.month)}`, spark: P.sparkline(ms.map(m => m[k]), '#5c2e91') });
+    return P.clarity({ aria: `${b.name} Microsoft Clarity dashboard`, cls: 'rp-window', project: r.project, avatar: 'N', dateLabel: range(ms),
+      cards: [{ label: 'Sessions', value: compact(total), sub: 'Total sessions' }, { label: 'Pages per session', value: avg('pagesPerSession').toFixed(2) }, { label: 'Scroll depth', value: nf1(avg('scrollDepth')) + '%' }, { label: 'Active time spent', value: secs(avg('activeTimeSec')) }],
+      insights: [ins('deadClicks', 'Dead clicks', 'touch'), ins('rageClicks', 'Rage clicks', 'bolt'), ins('quickBacks', 'Quick backs', 'left'), ins('excessiveScroll', 'Excessive scrolling', 'down')],
+      devices: Object.entries(r.devices || {}),
+      table: { caption: `${b.name} Clarity metrics by month`, aria: `${b.name} Clarity metrics by month`,
+        columns: [{ label: 'Month', align: 'l' }, { label: 'Sessions' }, { label: 'Pages / session' }, { label: 'Scroll depth' }, { label: 'Dead clicks' }, { label: 'Rage clicks' }, { label: 'Quick backs' }],
+        rows: ms.map(m => ({ cells: [esc(mon(m.month)), nf(m.sessions), num(m.pagesPerSession).toFixed(2), nf1(m.scrollDepth) + '%', nf1(m.deadClicks) + '%', nf1(m.rageClicks) + '%', nf1(m.quickBacks) + '%'] })) } });
   };
 
   /* ---------- render ---------- */
