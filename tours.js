@@ -55,7 +55,10 @@
   const number = value => String(value).padStart(2, '0');
   const duration = s => Math.floor(s / 60) + ':' + number(Math.floor(s % 60));
   const scene = get('scene'), explore = get('explore');
-  const projectFor = key => ({pharma: '#pharma', intake: '#project-portal', booking: '#project-health'})[key] || '#project-' + key;
+  const projectFor = key => {
+    const id = ({pharma: '#pharma', intake: '#project-portal', booking: '#project-health'})[key] || '#project-' + key;
+    return document.querySelector(id) ? id : './projects.html' + id;
+  };
   let current = -1, activeScene = -1;
   chapters.forEach(([key, title, at]) => scene.add(new Option(duration(Math.ceil(at)) + ' · ' + title, key)));
   function showScene(index) {
@@ -161,8 +164,10 @@
   get('project').addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     player.pause();
-    const target = document.querySelector(get('project').hash);
-    if (target?.hidden) document.querySelector('.project-filters [data-filter="all"]').click();
+    const link = get('project');
+    if (link.pathname !== location.pathname) return;
+    const target = document.querySelector(link.hash);
+    if (target?.hidden) document.querySelector('.project-filters [data-filter="all"]')?.click();
   });
   document.querySelectorAll('[data-view-tour]').forEach(link => {
     link.addEventListener('click', event => {
