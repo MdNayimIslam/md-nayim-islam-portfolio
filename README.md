@@ -26,6 +26,7 @@ Then open http://localhost:8107.
 
 - Campaign figures come from dated Google Ads summaries, Google Ads account data and a Meta notification, and describe only the named campaigns and periods.
 - `assets/trailers/`: a 24-second trailer per client site plus a 30-second portfolio showreel, animated in each client's brand colours (kinetic type, colour wipes, pop-up fact cards). `hero-loop.mp4` is a silent 8-second cut of the showreel for the hero card. Facts and prices on screen were taken from each live site in December 2026; the soundtracks are synthesised.
+- The homepage shows four favourites in the Creative studio section; the full library of 44 concept ads, explainers and intros lives on `demos.html` (open it pre-filtered with `demos.html#concept` or `#animation`).
 - `assets/explainers/`: a 34-second service explainer animation per client, built from each site's own steps, prices and credentials.
 - `assets/intro/`: a 10-second brand intro in 16:9 and 1:1.
 - `assets/ads/kinetic-*.mp4` and `review-*.mp4`: two extra 9:16 ad concepts per site. Review ads quote reviews exactly as shown on the live sites; ADHD Health and Pharma Aesthetics show no review text, so theirs use credentials instead.
