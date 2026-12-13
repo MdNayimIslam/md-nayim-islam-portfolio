@@ -247,9 +247,11 @@
       bBox.innerHTML = brands.map(b => pill(b.id, b.name, b === brand, 'site')).join('');
       tBox.innerHTML = tools.map(t => pill(t.id, t.name, t.id === tool, 'tool')).join('');
       const r = brand[tool], sample = r.verified !== true;
-      out.classList.toggle('rp-sample', sample);
-      out.innerHTML = (sample ? '<p class="rp-flag"><b>Illustrative data</b> These figures demonstrate the dashboard and do not measure actual website traffic.</p>' : '') + (tool === 'ga4' ? ga4(brand, r) : clarity(brand, r));
-      src.textContent = sample ? 'Illustrative monthly analytics for a reporting exercise.'
+      const toolName = tools.find(t => t.id === tool).name;
+      document.getElementById('analytics-view').textContent = brand.name + ' · ' + toolName + (sample ? ' simulation' : ' performance');
+      out.innerHTML = tool === 'ga4' ? ga4(brand, r) : clarity(brand, r);
+      src.hidden = sample;
+      src.textContent = sample ? ''
         : `Styled after ${tool === 'ga4' ? 'Google Analytics 4' : 'Microsoft Clarity'}. Monthly figures from the ${brand.name} ${tool === 'ga4' ? 'property' : 'project'}, ${range(r.months)}. Not affiliated with or endorsed by ${tool === 'ga4' ? 'Google' : 'Microsoft'}.`;
       if (push) { const u = new URL(location.href); u.searchParams.set('site', brand.id); u.searchParams.set('tool', tool); u.hash = 'analytics'; history.replaceState(null, '', u); }
     };

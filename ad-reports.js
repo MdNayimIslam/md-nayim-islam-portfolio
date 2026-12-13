@@ -205,7 +205,7 @@
   const summary = document.getElementById('rp-summary');
   const report = document.getElementById('rp-report');
   const src = document.getElementById('rp-src');
-  const note = document.getElementById('report-disclosure');
+  const title = document.getElementById('campaign-view');
 
   fetch('./assets/data/ad-reports.json?v=reports7', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -235,18 +235,18 @@
         const drop = first.cpa ? Math.round((1 - steady.cpa / first.cpa) * 100) : 0;
         const avgSteady = rest.length ? Math.round(steady.conversions / rest.length) : Math.round(t.conversions / months.length);
         const sample = rep.verified !== true;
-        note.hidden = !sample;
+
 
         summary.innerHTML = `
           <div><b>${nf0.format(t.conversions)}</b><span>${esc(brand.result)} in 12 months</span></div>
           <div><b>${nf0.format(first.conversions)} → ${nf0.format(avgSteady)}</b><span>Monthly ${esc(brand.result.toLowerCase())}: month 1 vs months 4–12 average</span></div>
           <div><b>${drop > 0 ? '−' + drop + '%' : gbp(steady.cpa)}</b><span>${drop > 0 ? `Cost per result, ${gbp(first.cpa)} in month 1 to ${gbp(steady.cpa)} from month 4` : 'Average cost per result from month 4'}</span></div>
           <div><b>${t.roas.toFixed(2)}×</b><span>Return on ad spend (${gbp(t.revenue, 0)} from ${gbp(t.spend, 0)})</span></div>`;
-        report.classList.toggle('rp-sample', sample);
         report.innerHTML = RENDER[platform](brand, rep, months, t);
         const pname = PLATFORMS.find(p => p.id === platform).name;
-        src.innerHTML = sample
-          ? 'Illustrative campaign figures for a 12-month reporting exercise.'
+        title.textContent = brand.name + ' · ' + pname + (sample ? ' simulation' : ' performance');
+        src.hidden = sample;
+        src.innerHTML = sample ? ''
           : `Styled after ${platform === 'meta' ? 'Meta Ads Manager' : platform === 'tiktok' ? 'TikTok Ads Manager' : 'the Google Ads interface'}. Monthly figures from the ${esc(brand.name)} ${esc(pname)} account, ${esc(rangeLabel(months))}. Not affiliated with or endorsed by ${platform === 'meta' ? 'Meta' : platform === 'tiktok' ? 'TikTok' : 'Google'}.`;
 
         if (push) {
