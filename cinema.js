@@ -41,7 +41,7 @@
     ["site", "This portfolio", "Local site", "I built a filterable project library and linked each chapter to its project. The screen shows the homepage before I added this film."]
   ];
 
-  const root = document.querySelector('.cinema');
+  const root = document.querySelector('#project-film .cinema');
   const video = root.querySelector('#film');
   const menu = root.querySelector('#film-menu');
   const strip = root.querySelector('#film-strip');
@@ -79,6 +79,14 @@
     root.querySelector('#film-current').textContent = name;
     root.querySelector('#film-note').textContent = text;
     detail.href = '#project-' + key;
+    const tour = root.querySelector('#film-tour');
+    const entry = document.querySelector('#project-' + key + ' [data-view-tour]');
+    const tourKey = key === 'canna' ? 'canna' : entry?.dataset.viewTour;
+    tour.hidden = !tourKey;
+    if (tourKey) {
+      tour.dataset.viewTour = tourKey;
+      tour.href = '?tour=' + tourKey + '#software-tours';
+    }
     menu.value = key;
     buttons.forEach((b, i) => {
       b.setAttribute('aria-current', String(i === index));
