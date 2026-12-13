@@ -123,6 +123,11 @@
       if (count) count.textContent = n + (n === 1 ? ' item' : ' items');
     });
   }
+  // Open the demos page pre-filtered, e.g. demos.html#concept
+  if (filters && location.hash) {
+    const pre = filters.querySelector('button[data-filter="' + location.hash.slice(1).replace(/[^a-z]/g, '') + '"]');
+    if (pre) pre.click();
+  }
 
   // Media viewer
   const viewer = document.querySelector('#media-dialog');
