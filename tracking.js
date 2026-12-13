@@ -111,7 +111,7 @@
   const gconv = d => {
     const G = d.googleConversions;
     return `
-    <section class="ads-window gads" aria-label="Google Ads conversion tracking">
+    <section class="ads-window search-report-panel" aria-label="Google Ads conversion tracking">
       <div class="ga-top">
         <span class="ga-burger" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="ga-product">Google Ads</span>

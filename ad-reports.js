@@ -69,7 +69,7 @@
     const cMax = niceMax(Math.max(...conv)), aMax = niceMax(Math.max(...cpa));
     const rows = months.map(m => { const d = derive(m); return `<tr><th scope="row">${esc(monthName(m.month, true))}</th><td>${nf0.format(m.impressions)}</td><td>${nf0.format(m.clicks)}</td><td>${pct(d.ctr)}</td><td>${gbp(d.cpc)}</td><td>${gbp(m.spend)}</td><td>${nf0.format(m.conversions)}</td><td>${gbp(d.cpa)}</td><td>${gbp(m.revenue)}</td></tr>`; }).join('');
     return `
-    <section class="ads-window gads rp-window" aria-label="${esc(brand.name)} Google Ads report">
+    <section class="ads-window search-report-panel rp-window" aria-label="${esc(brand.name)} Google Ads report">
       <div class="ga-top">
         <span class="ga-burger" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="ga-product">Google Ads</span>

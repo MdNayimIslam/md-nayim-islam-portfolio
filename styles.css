@@ -1010,7 +1010,7 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
 .ads-window svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
 /* Google Ads */
-.gads { font-family: Roboto, "Segoe UI", Arial, sans-serif; }
+.search-report-panel { font-family: Roboto, "Segoe UI", Arial, sans-serif; }
 .ga-top { display: flex; align-items: center; gap: 18px; padding: 10px 18px; border-bottom: 1px solid #dadce0; }
 .ga-burger { display: grid; gap: 3px; width: 18px; } .ga-burger i { height: 2px; background: #5f6368; border-radius: 2px; }
 .ga-product { font-size: 18px; color: #5f6368; white-space: nowrap; }
@@ -1049,7 +1049,7 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
 .ga-table tfoot th, .ga-table tfoot td { font-weight: 500; color: #202124; border-bottom: 0; background: #f8f9fa; }
 .ga-table td:nth-child(2), .ga-table td:nth-child(3) { text-align: left; }
 .ga-dot { display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; background: #1e8e3e; }
-.gads .dash-table summary { color: #1a73e8; }
+.search-report-panel .dash-table summary { color: #1a73e8; }
 .ga-summaries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; font-family: Roboto, "Segoe UI", Arial, sans-serif; }
 .ga-summary { padding: 18px 20px; background: #fff; border: 1px solid #dadce0; border-radius: 12px; color: #202124; box-shadow: 0 1px 2px #3c404326; }
 .ga-sum-head { font-size: 12px; color: #5f6368; }
