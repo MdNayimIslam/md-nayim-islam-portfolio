@@ -2,26 +2,28 @@
 (() => {
   const tours = [
     {"key": "reel", "title": "Software in motion", "source": "Showreel · 2:12 · Instrumental", "note": "Explore 41 chapters of software, client websites and research. Jump to a chapter or choose a full tour above.", "labels": [], "seconds": 132},
-    {"key": "black", "title": "Blackhold", "source": "Vercel · Public interface", "note": "See how the same workspace adapts from a wide desktop to a tablet and a phone. The views show the empty console.", "labels": ["Desktop", "Tablet", "Mobile", "Mobile layout"], "seconds": 24},
-    {"key": "ledger", "title": "LedgerLens", "source": "Local app · Sample invoices", "note": "Load three documents, then compare invoice INV-1048 with its extracted fields.", "labels": ["Upload", "Document status", "Invoice review"], "seconds": 17},
-    {"key": "crm", "title": "CRM Pro", "source": "React interface · Sample data", "note": "Follow an enquiry from the overview to the lead pipeline and contact list.", "labels": ["Overview", "Activity", "Pipeline", "Contacts"], "seconds": 17},
-    {"key": "canna", "title": "CannaRelief", "source": "Public site · Desktop and mobile", "note": "Explore the clinic homepage, compare fees and follow the four steps to the eligibility form.", "labels": ["Homepage", "Pricing", "Care pathway", "Eligibility"], "seconds": 24},
-    {"key": "intake", "title": "CannaRelief Portal", "source": "Local front end · Sample profile", "note": "See the profile checklist and inspect the document and address forms in two separate sample states. No records were submitted.", "labels": ["Checklist", "Document form", "Address form"], "seconds": 13},
-    {"key": "adhd", "title": "ADHD Diagnosis", "source": "Public site · Desktop and mobile", "note": "See how the site presents the assessment journey, compares fees and explains the adult service.", "labels": ["Homepage", "Three steps", "Fees", "Adult assessment"], "seconds": 24},
-    {"key": "health", "title": "ADHD Health", "source": "Public site · Desktop and mobile", "note": "Follow the two routes for adults and children, then see the steps and follow-up options.", "labels": ["Homepage", "Booking options", "How it works", "Follow-up"], "seconds": 24},
-    {"key": "portalos", "title": "Portal OS", "source": "React dashboard · Sample data", "note": "Review the appointment list and open the controls for rearranging the dashboard.", "labels": ["Appointments", "Layout settings", "Widget controls"], "seconds": 14},
-    {"key": "clinic", "title": "ClinicFlow", "source": "Local front end · Sample records", "note": "Open the patient directory from the team overview and start a new record. No patient information was used.", "labels": ["Overview", "Directory", "New entry"], "seconds": 12},
-    {"key": "split", "title": "Split Pay", "source": "Local pages · Example schedule", "note": "Compare the instalments for a £600 purchase and see how the payment process works.", "labels": ["Calculator", "Eligibility", "Instalments", "Payment steps"], "seconds": 17},
-    {"key": "delta", "title": "Delta", "source": "Local web app", "note": "Start at the learning map, explore the lab catalogue and open the model reference.", "labels": ["Learning map", "Live labs", "Model settings"], "seconds": 12},
+    {"key": "black", "title": "Blackhold", "source": "Local install · Sample project", "note": "Run a security assessment on a sample project, read the findings, reassess with the fix, then see the history, remediation plan and mobile view.", "labels": ["New assessment", "Findings", "Reassess with the fix", "Remediation"], "seconds": 69},
+    {"key": "store", "title": "Janmaya Commerce", "source": "Local install · Demo catalogue", "note": "Shop the bilingual storefront and add a saree to the cart, then run the store: dashboard, orders, stock, themes and the AI assistant. No payment was taken.", "labels": ["Storefront", "Product page", "Business dashboard", "AI business assistant"], "seconds": 112},
+    {"key": "ledger", "title": "LedgerLens", "source": "Local install · Sample invoices", "note": "Process a batch of fictional invoices, reconcile it, correct a total from 250 to 264 and read text from scanned documents.", "labels": ["Process a batch", "Reconciliation", "Correct the total", "OCR on scans"], "seconds": 103},
+    {"key": "crm", "title": "CRM Pro", "source": "Local install · Sample leads", "note": "Sign in, add a lead and move it through the pipeline, then open contacts, conversations, campaigns and analytics.", "labels": ["Overview", "Lead pipeline", "Contacts", "Analytics"], "seconds": 69},
+    {"key": "pilot", "title": "TradePilot AI", "source": "Local install · Simulated data", "note": "Run bots, backtest, build a strategy, set risk limits and paper trade, all with simulated market data.", "labels": ["Dashboard", "Backtesting", "Risk control centre", "Paper trading"], "seconds": 66},
+    {"key": "portalos", "title": "Portal OS", "source": "Local install · Sample clinic", "note": "Create a clinic, add a service and a patient, then use the calendar, clinical notes, stock, reports and automations.", "labels": ["Clinic overview", "Add a patient", "Calendar", "Clinical notes"], "seconds": 65},
+    {"key": "clinic", "title": "ClinicFlow", "source": "Local install · Sample patients", "note": "Add a patient, book an appointment, write treatment notes and raise an invoice in this clinic management system.", "labels": ["Clinic overview", "Patient record", "Calendar", "Invoices and payments"], "seconds": 71},
+    {"key": "split", "title": "Split Pay", "source": "Local install · Test mode", "note": "See the public pages, then the admin side: partner clinics, the risk policy, launch checks and the audit log. No payment was taken.", "labels": ["Public website", "How it works", "Admin overview", "Risk policy"], "seconds": 59},
+    {"key": "canna", "title": "CannaRelief", "source": "Live public website", "note": "A tour of cannarelief.co.uk: how it works, conditions, pricing, clinic transfer, the eligibility check and FAQs. No form was submitted.", "labels": ["Homepage", "How it works", "Pricing", "Eligibility check"], "seconds": 89},
+    {"key": "intake", "title": "CannaRelief Portal", "source": "Local install · Sample patient", "note": "Check suitability, sign in with a code, complete the profile and forms, then see the lead record the team receives. Emails stayed in a local log.", "labels": ["Suitability check", "Patient profile", "Clinical suitability form", "Leads for the team"], "seconds": 81},
+    {"key": "adhd", "title": "ADHD Diagnosis", "source": "Live public website", "note": "A tour of adhddiagnosis.co.uk: adult and child assessments, titration, prices and the booking page. Nothing was booked.", "labels": ["Homepage", "Adult assessment", "Pricing", "Booking"], "seconds": 77},
+    {"key": "health", "title": "ADHD Health", "source": "Live public website", "note": "A tour of adhdhealth.co.uk: adult and child routes, treatment, how it works, fees and online booking. Nothing was booked.", "labels": ["Homepage", "Adults", "Fees", "Book online"], "seconds": 80},
+    {"key": "booking", "title": "ADHD Health Booking", "source": "Local install · Sample bookings", "note": "The ADHD Health booking plugin: a patient books a service, then the team manages the calendar, requests, phone bookings and emails. No payment was taken.", "labels": ["Choose a service", "Date and time", "Team dashboard", "Calendar"], "seconds": 69},
+    {"key": "od", "title": "Online Dermatologist", "source": "Local install · WordPress theme", "note": "The theme running on a local WordPress: pricing, how it works, condition pages, FAQs and booking. No form was submitted.", "labels": ["Homepage", "Pricing", "Condition pages", "Book a consultation"], "seconds": 73},
+    {"key": "fitness", "title": "Healthy Life", "source": "Local run · Flutter web build", "note": "The Healthy Life workout app built for the web: home, workout levels, featured courses and the workout video.", "labels": ["Launch", "Home", "Featured workouts", "Workout player"], "seconds": 32},
+    {"key": "delta", "title": "Delta", "source": "Local run · Web app", "note": "A machine learning course app: the lifecycle map, chapters, live gradient descent and k-means labs, drills and search.", "labels": ["Lifecycle map", "Live lab: gradient descent", "Live lab: k-means", "Search everything"], "seconds": 80},
     {"key": "blue", "title": "Blue Eye", "source": "Archived emulator screens", "note": "Four original screens from the project presentation show the menu, image input, voice control and chatbot.", "labels": ["Home", "Image input", "Voice input", "Chatbot"], "seconds": 17},
-    {"key": "hotel", "title": "NHotel", "source": "PHP home page · Sample rooms", "note": "Select arrival and departure dates and browse the room cards on the hotel homepage.", "labels": ["Home", "Stay dates", "Room cards"], "seconds": 14},
-    {"key": "plab", "title": "PLAB Academy", "source": "Local web page", "note": "Browse the homepage and compare the course options for PLAB preparation and practical training.", "labels": ["Homepage", "Courses", "Workshops"], "seconds": 16},
-    {"key": "od", "title": "Online Dermatologist", "source": "Local PHP template", "note": "Explore the consultation pricing template, from package comparison to the billing support links.", "labels": ["Introduction", "Fee comparison", "Support"], "seconds": 15},
-    {"key": "grocery", "title": "Groco", "source": "PHP pages · Sample basket", "note": "Browse the product grid, inspect a three-item basket and open the checkout form.", "labels": ["Catalogue", "Basket", "Checkout"], "seconds": 11},
-    {"key": "market", "title": "Market dashboard", "source": "Streamlit views · Simulated data", "note": "Read three local views of the dashboard using simulated records. The trading service was disconnected.", "labels": ["Overview", "History", "RSI chart"], "seconds": 14},
-    {"key": "pilot", "title": "TradePilot AI", "source": "React module · Simulated data", "note": "Inspect the compounding settings, allocation controls and growth projection in an offline scenario.", "labels": ["Settings", "Allocation", "Projection"], "seconds": 15},
-    {"key": "store", "title": "Janmaya Desktop", "source": "Local desktop pages", "note": "Inspect the store address form and the offline recovery screen as separate desktop views.", "labels": ["Store address", "Offline screen"], "seconds": 11},
-    {"key": "music", "title": "Music player", "source": "Local UI · Silent recording", "note": "Watch the selected title change twice with the next-track control. This interface study uses the original project artwork.", "labels": ["Playlist", "Next track", "Title change"], "seconds": 15},
+    {"key": "hotel", "title": "NHotel", "source": "Local install · Fictional guests", "note": "Search rooms, sign in, book a stay and see it in My bookings, then manage bookings, rooms and guests in the admin panel. No payment was taken.", "labels": ["Homepage", "Room details", "Confirm booking", "Admin dashboard"], "seconds": 69},
+    {"key": "plab", "title": "PLAB Academy", "source": "Local run · Front end", "note": "The PLAB 1 and PLAB 2 hubs, SimMan and life support courses, the event calendar and the student dashboard. Sign-in service not connected.", "labels": ["Homepage", "PLAB 1 hub", "SimMan training", "Student dashboard"], "seconds": 91},
+    {"key": "grocery", "title": "Groco", "source": "Local install · Sample orders", "note": "A university project: add products to the cart, check out, see the order, then manage orders and messages as admin.", "labels": ["Homepage and categories", "Add to cart", "Checkout", "Admin panel"], "seconds": 79},
+    {"key": "market", "title": "Market dashboard", "source": "Local run · Simulated prices", "note": "An RSI and moving-average trading monitor with presets and risk settings. Prices were simulated and no orders were placed.", "labels": ["Live overview", "RSI chart and bot status", "Strategy presets", "Risk settings"], "seconds": 50},
+    {"key": "music", "title": "Music player", "source": "Local run · Static site", "note": "Play a song, skip to the next track, pick a song from the playlist, then seek and pause.", "labels": ["Playlist", "Play", "Pick a song", "Seek and pause"], "seconds": 41},
     {"key": "calc", "title": "Calculator", "source": "Original Java app", "note": "See the calculator handle 84 divided by 7, from the first button presses to the result.", "labels": ["Enter 84", "Divide by 7", "Result"], "seconds": 14},
     {"key": "lcs", "title": "Sequences & sorting", "source": "C++ · Terminal output", "note": "The common subsequence has length four. The sorting program then groups ten entries into zeros, ones and twos.", "labels": ["Subsequence", "Three-way sort"], "seconds": 10},
     {"key": "cpu", "title": "CPU scheduling", "source": "C · Terminal output", "note": "Compare the waiting times for two sets of processes under first-come, first-served scheduling.", "labels": ["Four processes", "Three processes"], "seconds": 10},
@@ -50,7 +52,7 @@
     ["grocery", "Groco", 58.5],
     ["market", "Market dashboard", 61.5],
     ["pilot", "TradePilot AI", 64.5],
-    ["store", "Janmaya Desktop", 67.5],
+    ["store", "Janmaya Commerce", 67.5],
     ["music", "Music player", 70.5],
     ["calc", "Calculator", 73.5],
     ["lcs", "Sequences & sorting", 76.5],
@@ -79,7 +81,7 @@
   const number = value => String(value).padStart(2, '0');
   const duration = s => Math.floor(s / 60) + ':' + number(Math.floor(s % 60));
   const scene = get('scene'), explore = get('explore');
-  const projectFor = key => key === 'pharma' ? '#pharma' : '#project-' + (key === 'intake' ? 'portal' : key);
+  const projectFor = key => ({pharma: '#pharma', intake: '#project-portal', booking: '#project-health'})[key] || '#project-' + key;
   let current = -1, activeScene = -1;
   chapters.forEach(([key, title, at]) => scene.add(new Option(duration(Math.ceil(at)) + ' · ' + title, key)));
   function showScene(index) {
@@ -132,10 +134,10 @@
     const path = './assets/tours/' + key + '/';
     player.pause();
     player.poster = path + 'cover.webp';
-    const compact = matchMedia('(max-width: 700px)').matches &&
-      ['reel','black','canna','adhd','health'].includes(key);
+    const silent = ['blue','calc','lcs','cpu','pattern','roots'].includes(key);
+    const compact = matchMedia('(max-width: 700px)').matches && !silent;
     player.src = path + (compact ? 'mobile.mp4' : 'tour.mp4');
-    player.setAttribute('aria-label', title + (key === 'reel' ? ' · Instrumental music' : ' · Silent tour'));
+    player.setAttribute('aria-label', title + (silent ? ' · Silent tour' : ' · Tour with music'));
     player.querySelector('a').href = player.src;
     player.querySelector('a').textContent = 'Open ' + title;
     menu.selectedIndex = current;
