@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hotel booking case study by Md Nayim Islam, with an interactive room search and price estimate.">
+  <title>Hotel Booking Project | Md Nayim Islam</title>
+  <link rel="canonical" href="https://md-nayim-islam-portfolio.vercel.app/hotel-booking.html">
+  <meta name="theme-color" content="#f7f3ea">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./hotel-booking.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header solid">
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">n</span><span>Md Nayim Islam</span></a>
+    <a class="btn small" href="./index.html#products">← Back to projects</a>
+  </header>
+  <main id="main" class="wrap booking-project page-hero">
+    <p class="eyebrow">BSc Computer Science &amp; Engineering · 2023</p>
+    <h1>Hotel <em>booking.</em></h1>
+    <p>I built a PHP and MySQL application for room search, booking and administration. This walkthrough illustrates the search and pricing logic with example room types and rates.</p>
+    <div class="booking-layout">
+      <form id="room-search" class="booking-form">
+        <label>Guests <select name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></label>
+        <label>Nights <select name="nights"><option value="1">1 night</option><option value="2" selected>2 nights</option><option value="3">3 nights</option><option value="4">4 nights</option><option value="5">5 nights</option></select></label>
+        <button class="btn primary" type="submit">Compare rooms</button>
+      </form>
+      <section aria-labelledby="rooms-title">
+        <h2 id="rooms-title">Matching rooms</h2>
+        <p id="room-count" role="status"></p>
+        <div id="room-list"></div>
+        <p id="booking-summary" role="status" hidden></p>
+      </section>
+    </div>
+    <noscript><p>Enable JavaScript to compare rooms and estimate the cost of a stay.</p></noscript>
+    <a class="link" href="https://github.com/MdNayimIslam/HotelBookingWebsite">View the project code on GitHub</a>
+  </main>
+</body>
+</html>

@@ -35,5 +35,42 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/demos.html",
+      "destination": "/creative-work.html",
+      "permanent": true
+    },
+    {
+      "source": "/demos",
+      "destination": "/creative-work.html",
+      "permanent": true
+    },
+    {
+      "source": "/booking-demo.html",
+      "destination": "/hotel-booking.html",
+      "permanent": true
+    },
+    {
+      "source": "/booking-demo",
+      "destination": "/hotel-booking.html",
+      "permanent": true
+    },
+    {
+      "source": "/assets/ad-performance.pdf",
+      "destination": "/assets/campaign-highlights.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/assets/trailers/portfolio.mp4",
+      "destination": "/assets/trailers/portfolio-showreel.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/assets/campaign-performance.pdf",
+      "destination": "/assets/campaign-highlights.pdf",
+      "permanent": true
+    }
   ]
 }

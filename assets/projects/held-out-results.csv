@@ -1,0 +1,7 @@
+Dataset,Model,Training rows before oversampling,Held-out rows,Balanced accuracy (%),Group split seed,Grouping,Resampling,scikit-learn
+RHMCD-20,Extra trees,658,166,49.5,48,Identical encoded predictor rows,Oversampled minority in training only,1.6.1
+RHMCD-20,Random forest,658,166,49.4,48,Identical encoded predictor rows,Oversampled minority in training only,1.6.1
+RHMCD-20,Decision trees,658,166,47.5,48,Identical encoded predictor rows,Oversampled minority in training only,1.6.1
+RHMCD-20,SVC,658,166,46.6,48,Identical encoded predictor rows,Oversampled minority in training only,1.6.1
+RHMCD-20,K-Neighbors,658,166,50.9,48,Identical encoded predictor rows,Oversampled minority in training only,1.6.1
+RHMCD-20,Logistic regression,658,166,47.6,48,Identical encoded predictor rows,Oversampled minority in training only,1.6.1
