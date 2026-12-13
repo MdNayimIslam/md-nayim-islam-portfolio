@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measurement &amp; Tracking | Md Nayim Islam Portfolio</title>
+  <meta name="description" content="Lead and booking records, Meta Conversions API sync, Google Ads conversion tracking and website analytics, by Md Nayim Islam.">
+  <meta name="theme-color" content="#f7f3ea">
+  <link rel="canonical" href="https://md-nayim-islam-portfolio.vercel.app/tracking.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Md Nayim Islam Portfolio">
+  <meta property="og:title" content="Measurement &amp; Tracking | Md Nayim Islam">
+  <meta property="og:description" content="Lead and booking records, Meta Conversions API sync, Google Ads conversion tracking and website analytics, by Md Nayim Islam.">
+  <meta property="og:url" content="https://md-nayim-islam-portfolio.vercel.app/tracking.html">
+  <meta property="og:image" content="https://md-nayim-islam-portfolio.vercel.app/assets/portfolio-share.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md Nayim Islam, Digital Operations and Technical Support">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=nayim1">
+  <link rel="icon" href="./assets/nayim-icon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="./assets/favicon.svg?v=nayim1" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=f310414-p1">
+  <script defer src="./tracking.js?v=f310414-p1"></script>
+  <script src="./app.js?v=final-2" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header has-nav">
+    <a class="brand" href="./index.html"><img class="brand-mark" src="./assets/favicon.svg?v=nayim1" width="36" height="36" alt=""><span>Md Nayim Islam</span></a>
+    <nav class="nav" id="navigation" aria-label="Main navigation">
+      <a href="./index.html#work">Case studies</a>
+      <a href="./index.html#results" aria-current="page">Results</a>
+      <a href="./creative-work.html">Creative</a>
+      <a href="./index.html#software-tours">Software</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./index.html#about">Experience</a>
+      <a class="nav-contact" href="./index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn primary small hire" href="./index.html#contact">Contact</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap page-hero tk-hero" aria-labelledby="tk-title">
+      <p class="eyebrow reveal">Measurement &amp; tracking</p>
+      <h1 id="tk-title" class="reveal">From click to <em>paid booking.</em></h1>
+      <p class="reveal">How leads are recorded, followed up and reported back to the ad platforms, with real figures from the ADHD Diagnosis lead tracker and the Online Dermatologist Google Ads account.</p>
+      <ul class="tk-stack reveal" aria-label="Tools on this page"><li>Google Sheets lead tracker</li><li>Meta Conversions API</li><li>Google Ads conversion tracking</li><li data-analytics-tool="ga4" hidden>Google Analytics 4</li><li data-analytics-tool="clarity" hidden>Microsoft Clarity</li></ul>
+    </section>
+
+    <section class="wrap section tk-section" id="leads" aria-labelledby="leads-title">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Lead and booking records</p><h2 id="leads-title" class="reveal">From lead to <em>booking.</em></h2></div>
+        <p>Facebook and Instagram lead forms, website bookings, quiz results and chat leads all land in one tracker for ADHD Diagnosis. Each call is logged until the lead books, pays or closes.</p>
+      </div>
+      <div class="tk-sheetgrid" id="tk-sheet"></div>
+      <p class="platform-src">Styled after Google Sheets. Counts from the ADHD Diagnosis lead tracker, 20 May – 13 December 2026. The monthly totals group the 2,493 records by status. Of 368 bookings, 264 were paid and 104 were awaiting payment. Personal details and call notes are excluded. Not affiliated with Google.</p>
+    </section>
+
+    <section class="wrap section tk-section" id="capi" aria-labelledby="capi-title">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Conversion tracking</p><h2 id="capi-title" class="reveal">Lead quality, <em>sent back to Meta.</em></h2></div>
+        <p>The tracker uses 42 rules to classify leads from call notes. The Meta Conversions API reports stage changes such as bookings and payments.</p>
+      </div>
+      <div id="tk-capi"></div>
+      <p class="platform-src">Styled after Meta Events Manager. Figures from the tracker’s Meta sync log, 12 August – 7 December 2026. Not affiliated with Meta.</p>
+    </section>
+
+    <section class="wrap section tk-section" id="google-conversions" aria-labelledby="gconv-title">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Google Ads</p><h2 id="gconv-title" class="reveal">Conversion <em>actions.</em></h2></div>
+        <p>Phone calls from ads and website purchases are both tracked as primary conversions with data-driven attribution, so bidding learns from real enquiries and sales.</p>
+      </div>
+      <div id="tk-gconv"></div>
+      <p class="platform-src">Styled after Google Ads. Conversion actions in the Online Dermatologist account, retrieved through Supermetrics on 13 December 2026. Not affiliated with Google.</p>
+    </section>
+
+    <section class="wrap section tk-section rp" id="analytics" aria-labelledby="analytics-title" hidden>
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Website analytics</p><h2 id="analytics-title" class="reveal">Google Analytics <em>&amp; Clarity.</em></h2></div>
+        <p>Traffic, engagement and key events from Google Analytics 4, and on-page behaviour from Microsoft Clarity, month by month.</p>
+      </div>
+      <p class="rp-note" id="tk-preview-note" hidden><b>Preview mode.</b> Sample reports are hidden from visitors until their figures are replaced and set to verified.</p>
+      <div class="rp-controls">
+        <div class="rp-pills" id="tk-brands" role="group" aria-label="Website"></div>
+        <div class="rp-pills rp-plat-pills" id="tk-tools" role="group" aria-label="Tool"></div>
+      </div>
+      <div class="rp-report" id="tk-web-report"></div>
+      <p class="platform-src" id="tk-web-src"></p>
+    </section>
+
+    <noscript><p class="wrap rp-empty">Turn on JavaScript to view the reports.</p></noscript>
+</main>
+
+  <footer class="wrap footer">
+    <span>© <span data-year>2026</span> Md Nayim Islam. Designed and built with AI-assisted development.</span>
+    <nav aria-label="Footer"><a href="./index.html">Home</a><a href="./creative-work.html">Creative work</a><a href="./tracking.html">Tracking</a><a href="https://github.com/MdNayimIslam" target="_blank" rel="noopener">GitHub</a><a href="#main">Back to top ↑</a></nav>
+  </footer>
+</body>
+</html>

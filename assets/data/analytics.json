@@ -1,0 +1,445 @@
+{
+  "about": "Sample figures for layout. Replace each brand's months with real Google Analytics 4 and Microsoft Clarity numbers, then set \"verified\": true. Unverified reports only show with ?preview.",
+  "brands": [
+    {
+      "id": "adhd-diagnosis",
+      "name": "ADHD Diagnosis",
+      "site": "adhddiagnosis.co.uk",
+      "ga4": {
+        "verified": false,
+        "property": "adhddiagnosis.co.uk – GA4",
+        "months": [
+          { "month": "2025-12", "users": 7700, "newUsers": 6148, "sessions": 10267, "engagedSessions": 4928, "keyEvents": 123, "avgEngagementSec": 42 },
+          { "month": "2026-01", "users": 10080, "newUsers": 8396, "sessions": 14005, "engagedSessions": 7283, "keyEvents": 224, "avgEngagementSec": 51 },
+          { "month": "2026-02", "users": 12320, "newUsers": 10383, "sessions": 15872, "engagedSessions": 8888, "keyEvents": 317, "avgEngagementSec": 60 },
+          { "month": "2026-03", "users": 13758, "newUsers": 10790, "sessions": 19369, "engagedSessions": 12555, "keyEvents": 598, "avgEngagementSec": 71 },
+          { "month": "2026-04", "users": 15105, "newUsers": 11945, "sessions": 20378, "engagedSessions": 12790, "keyEvents": 492, "avgEngagementSec": 73 },
+          { "month": "2026-05", "users": 13889, "newUsers": 10955, "sessions": 19455, "engagedSessions": 12864, "keyEvents": 569, "avgEngagementSec": 77 },
+          { "month": "2026-06", "users": 14942, "newUsers": 12193, "sessions": 20660, "engagedSessions": 13379, "keyEvents": 555, "avgEngagementSec": 81 },
+          { "month": "2026-07", "users": 15824, "newUsers": 12382, "sessions": 21876, "engagedSessions": 13454, "keyEvents": 550, "avgEngagementSec": 69 },
+          { "month": "2026-08", "users": 16566, "newUsers": 13581, "sessions": 22593, "engagedSessions": 14683, "keyEvents": 630, "avgEngagementSec": 82 },
+          { "month": "2026-09", "users": 16119, "newUsers": 13340, "sessions": 22401, "engagedSessions": 13553, "keyEvents": 618, "avgEngagementSec": 72 },
+          { "month": "2026-10", "users": 15240, "newUsers": 12730, "sessions": 20760, "engagedSessions": 12897, "keyEvents": 614, "avgEngagementSec": 70 },
+          { "month": "2026-11", "users": 14868, "newUsers": 11629, "sessions": 20750, "engagedSessions": 13491, "keyEvents": 601, "avgEngagementSec": 78 }
+        ],
+        "channels": [
+          { "channel": "Paid Social", "sessions": 77651, "keyEvents": 2231 },
+          { "channel": "Paid Search", "sessions": 54813, "keyEvents": 1827 },
+          { "channel": "Organic Search", "sessions": 45677, "keyEvents": 945 },
+          { "channel": "Direct", "sessions": 27406, "keyEvents": 504 },
+          { "channel": "Organic Social", "sessions": 11419, "keyEvents": 158 },
+          { "channel": "Referral", "sessions": 6852, "keyEvents": 110 },
+          { "channel": "Email", "sessions": 4568, "keyEvents": 116 }
+        ]
+      },
+      "clarity": {
+        "verified": false,
+        "project": "adhddiagnosis.co.uk",
+        "months": [
+          { "month": "2025-12", "sessions": 9360, "pagesPerSession": 2.02, "scrollDepth": 32.8, "activeTimeSec": 38, "deadClicks": 15.3, "rageClicks": 3.8, "quickBacks": 18.0, "excessiveScroll": 6.8 },
+          { "month": "2026-01", "sessions": 13427, "pagesPerSession": 2.03, "scrollDepth": 38.6, "activeTimeSec": 42, "deadClicks": 12.6, "rageClicks": 3.0, "quickBacks": 14.5, "excessiveScroll": 5.5 },
+          { "month": "2026-02", "sessions": 14321, "pagesPerSession": 2.42, "scrollDepth": 48.6, "activeTimeSec": 50, "deadClicks": 10.7, "rageClicks": 2.7, "quickBacks": 11.5, "excessiveScroll": 4.7 },
+          { "month": "2026-03", "sessions": 18273, "pagesPerSession": 2.19, "scrollDepth": 53.3, "activeTimeSec": 60, "deadClicks": 9.3, "rageClicks": 2.3, "quickBacks": 11.3, "excessiveScroll": 4.2 },
+          { "month": "2026-04", "sessions": 19379, "pagesPerSession": 2.5, "scrollDepth": 53.2, "activeTimeSec": 62, "deadClicks": 9.5, "rageClicks": 2.3, "quickBacks": 10.2, "excessiveScroll": 3.9 },
+          { "month": "2026-05", "sessions": 17683, "pagesPerSession": 2.38, "scrollDepth": 50.8, "activeTimeSec": 56, "deadClicks": 9.8, "rageClicks": 2.6, "quickBacks": 12.2, "excessiveScroll": 4.2 },
+          { "month": "2026-06", "sessions": 18993, "pagesPerSession": 2.51, "scrollDepth": 53.9, "activeTimeSec": 64, "deadClicks": 8.8, "rageClicks": 2.4, "quickBacks": 10.3, "excessiveScroll": 4.2 },
+          { "month": "2026-07", "sessions": 20709, "pagesPerSession": 2.3, "scrollDepth": 56.2, "activeTimeSec": 60, "deadClicks": 8.6, "rageClicks": 2.1, "quickBacks": 10.5, "excessiveScroll": 3.7 },
+          { "month": "2026-08", "sessions": 21747, "pagesPerSession": 2.08, "scrollDepth": 50.6, "activeTimeSec": 60, "deadClicks": 10.0, "rageClicks": 2.5, "quickBacks": 11.6, "excessiveScroll": 4.2 },
+          { "month": "2026-09", "sessions": 21230, "pagesPerSession": 2.49, "scrollDepth": 48.8, "activeTimeSec": 53, "deadClicks": 10.4, "rageClicks": 2.6, "quickBacks": 12.1, "excessiveScroll": 4.6 },
+          { "month": "2026-10", "sessions": 19411, "pagesPerSession": 2.21, "scrollDepth": 50.6, "activeTimeSec": 58, "deadClicks": 9.0, "rageClicks": 2.4, "quickBacks": 11.7, "excessiveScroll": 4.4 },
+          { "month": "2026-11", "sessions": 18959, "pagesPerSession": 2.23, "scrollDepth": 49.8, "activeTimeSec": 54, "deadClicks": 10.2, "rageClicks": 2.4, "quickBacks": 12.0, "excessiveScroll": 4.3 }
+        ],
+        "devices": {
+          "Mobile": 68,
+          "Desktop": 27,
+          "Tablet": 5
+        }
+      }
+    },
+    {
+      "id": "mdc",
+      "name": "Manchester Dermatology Clinic",
+      "site": "manchesterdermatologyclinic.co.uk",
+      "ga4": {
+        "verified": false,
+        "property": "manchesterdermatologyclinic.co.uk – GA4",
+        "months": [
+          { "month": "2025-12", "users": 4950, "newUsers": 4120, "sessions": 6439, "engagedSessions": 3091, "keyEvents": 77, "avgEngagementSec": 42 },
+          { "month": "2026-01", "users": 6480, "newUsers": 5328, "sessions": 8463, "engagedSessions": 4401, "keyEvents": 135, "avgEngagementSec": 51 },
+          { "month": "2026-02", "users": 7920, "newUsers": 6686, "sessions": 10974, "engagedSessions": 6145, "keyEvents": 219, "avgEngagementSec": 60 },
+          { "month": "2026-03", "users": 9608, "newUsers": 7560, "sessions": 13310, "engagedSessions": 8333, "keyEvents": 394, "avgEngagementSec": 72 },
+          { "month": "2026-04", "users": 9956, "newUsers": 8465, "sessions": 13015, "engagedSessions": 8631, "keyEvents": 401, "avgEngagementSec": 77 },
+          { "month": "2026-05", "users": 9548, "newUsers": 7640, "sessions": 12930, "engagedSessions": 8560, "keyEvents": 354, "avgEngagementSec": 77 },
+          { "month": "2026-06", "users": 9935, "newUsers": 7964, "sessions": 13108, "engagedSessions": 8095, "keyEvents": 393, "avgEngagementSec": 67 },
+          { "month": "2026-07", "users": 10433, "newUsers": 8684, "sessions": 13960, "engagedSessions": 9299, "keyEvents": 379, "avgEngagementSec": 67 },
+          { "month": "2026-08", "users": 10094, "newUsers": 8243, "sessions": 14308, "engagedSessions": 9314, "keyEvents": 407, "avgEngagementSec": 67 },
+          { "month": "2026-09", "users": 10691, "newUsers": 8570, "sessions": 14534, "engagedSessions": 9180, "keyEvents": 393, "avgEngagementSec": 67 },
+          { "month": "2026-10", "users": 9935, "newUsers": 8162, "sessions": 14046, "engagedSessions": 9332, "keyEvents": 425, "avgEngagementSec": 74 },
+          { "month": "2026-11", "users": 9720, "newUsers": 7791, "sessions": 13570, "engagedSessions": 8220, "keyEvents": 402, "avgEngagementSec": 79 }
+        ],
+        "channels": [
+          { "channel": "Paid Social", "sessions": 50543, "keyEvents": 1507 },
+          { "channel": "Paid Search", "sessions": 35678, "keyEvents": 1234 },
+          { "channel": "Organic Search", "sessions": 29731, "keyEvents": 638 },
+          { "channel": "Direct", "sessions": 17839, "keyEvents": 340 },
+          { "channel": "Organic Social", "sessions": 7433, "keyEvents": 106 },
+          { "channel": "Referral", "sessions": 4460, "keyEvents": 74 },
+          { "channel": "Email", "sessions": 2973, "keyEvents": 78 }
+        ]
+      },
+      "clarity": {
+        "verified": false,
+        "project": "manchesterdermatologyclinic.co.uk",
+        "months": [
+          { "month": "2025-12", "sessions": 6034, "pagesPerSession": 1.67, "scrollDepth": 33.8, "activeTimeSec": 34, "deadClicks": 14.6, "rageClicks": 3.9, "quickBacks": 18.0, "excessiveScroll": 6.7 },
+          { "month": "2026-01", "sessions": 7964, "pagesPerSession": 2.14, "scrollDepth": 40.0, "activeTimeSec": 45, "deadClicks": 12.6, "rageClicks": 3.0, "quickBacks": 13.8, "excessiveScroll": 5.5 },
+          { "month": "2026-02", "sessions": 10532, "pagesPerSession": 2.21, "scrollDepth": 48.1, "activeTimeSec": 50, "deadClicks": 10.3, "rageClicks": 2.5, "quickBacks": 12.6, "excessiveScroll": 4.9 },
+          { "month": "2026-03", "sessions": 12306, "pagesPerSession": 2.14, "scrollDepth": 48.6, "activeTimeSec": 52, "deadClicks": 10.3, "rageClicks": 2.4, "quickBacks": 12.1, "excessiveScroll": 4.3 },
+          { "month": "2026-04", "sessions": 12530, "pagesPerSession": 2.52, "scrollDepth": 48.7, "activeTimeSec": 58, "deadClicks": 10.3, "rageClicks": 2.5, "quickBacks": 11.0, "excessiveScroll": 4.6 },
+          { "month": "2026-05", "sessions": 12119, "pagesPerSession": 2.5, "scrollDepth": 55.9, "activeTimeSec": 59, "deadClicks": 9.5, "rageClicks": 2.4, "quickBacks": 10.6, "excessiveScroll": 3.8 },
+          { "month": "2026-06", "sessions": 12573, "pagesPerSession": 2.19, "scrollDepth": 48.7, "activeTimeSec": 55, "deadClicks": 10.4, "rageClicks": 2.3, "quickBacks": 11.9, "excessiveScroll": 4.3 },
+          { "month": "2026-07", "sessions": 12762, "pagesPerSession": 2.33, "scrollDepth": 52.8, "activeTimeSec": 60, "deadClicks": 8.6, "rageClicks": 2.3, "quickBacks": 11.3, "excessiveScroll": 4.3 },
+          { "month": "2026-08", "sessions": 13772, "pagesPerSession": 2.45, "scrollDepth": 50.5, "activeTimeSec": 58, "deadClicks": 10.5, "rageClicks": 2.7, "quickBacks": 11.9, "excessiveScroll": 4.1 },
+          { "month": "2026-09", "sessions": 13710, "pagesPerSession": 2.14, "scrollDepth": 53.4, "activeTimeSec": 61, "deadClicks": 10.0, "rageClicks": 2.4, "quickBacks": 10.9, "excessiveScroll": 4.2 },
+          { "month": "2026-10", "sessions": 13317, "pagesPerSession": 2.24, "scrollDepth": 56.1, "activeTimeSec": 59, "deadClicks": 8.8, "rageClicks": 2.3, "quickBacks": 9.9, "excessiveScroll": 4.0 },
+          { "month": "2026-11", "sessions": 12974, "pagesPerSession": 2.13, "scrollDepth": 51.3, "activeTimeSec": 52, "deadClicks": 9.8, "rageClicks": 2.3, "quickBacks": 11.6, "excessiveScroll": 4.2 }
+        ],
+        "devices": {
+          "Mobile": 68,
+          "Desktop": 27,
+          "Tablet": 5
+        }
+      }
+    },
+    {
+      "id": "cannarelief",
+      "name": "CannaRelief",
+      "site": "cannarelief.co.uk",
+      "ga4": {
+        "verified": false,
+        "property": "cannarelief.co.uk – GA4",
+        "months": [
+          { "month": "2025-12", "users": 3850, "newUsers": 3290, "sessions": 5227, "engagedSessions": 2509, "keyEvents": 63, "avgEngagementSec": 42 },
+          { "month": "2026-01", "users": 5040, "newUsers": 4232, "sessions": 7120, "engagedSessions": 3702, "keyEvents": 114, "avgEngagementSec": 51 },
+          { "month": "2026-02", "users": 6160, "newUsers": 5041, "sessions": 8187, "engagedSessions": 4585, "keyEvents": 164, "avgEngagementSec": 60 },
+          { "month": "2026-03", "users": 7680, "newUsers": 6132, "sessions": 10848, "engagedSessions": 7129, "keyEvents": 330, "avgEngagementSec": 72 },
+          { "month": "2026-04", "users": 7647, "newUsers": 6328, "sessions": 10505, "engagedSessions": 6739, "keyEvents": 320, "avgEngagementSec": 74 },
+          { "month": "2026-05", "users": 7355, "newUsers": 6156, "sessions": 10276, "engagedSessions": 6859, "keyEvents": 275, "avgEngagementSec": 80 },
+          { "month": "2026-06", "users": 7017, "newUsers": 5505, "sessions": 9303, "engagedSessions": 6126, "keyEvents": 249, "avgEngagementSec": 74 },
+          { "month": "2026-07", "users": 7605, "newUsers": 5963, "sessions": 10544, "engagedSessions": 6393, "keyEvents": 264, "avgEngagementSec": 77 },
+          { "month": "2026-08", "users": 7397, "newUsers": 6026, "sessions": 9541, "engagedSessions": 6106, "keyEvents": 231, "avgEngagementSec": 72 },
+          { "month": "2026-09", "users": 7674, "newUsers": 6067, "sessions": 10397, "engagedSessions": 6314, "keyEvents": 295, "avgEngagementSec": 77 },
+          { "month": "2026-10", "users": 7500, "newUsers": 6091, "sessions": 10629, "engagedSessions": 6401, "keyEvents": 256, "avgEngagementSec": 67 },
+          { "month": "2026-11", "users": 7650, "newUsers": 6258, "sessions": 10269, "engagedSessions": 6162, "keyEvents": 249, "avgEngagementSec": 76 }
+        ],
+        "channels": [
+          { "channel": "Paid Social", "sessions": 38368, "keyEvents": 1064 },
+          { "channel": "Paid Search", "sessions": 27083, "keyEvents": 872 },
+          { "channel": "Organic Search", "sessions": 22569, "keyEvents": 451 },
+          { "channel": "Direct", "sessions": 13542, "keyEvents": 240 },
+          { "channel": "Organic Social", "sessions": 5642, "keyEvents": 75 },
+          { "channel": "Referral", "sessions": 3385, "keyEvents": 53 },
+          { "channel": "Email", "sessions": 2257, "keyEvents": 55 }
+        ]
+      },
+      "clarity": {
+        "verified": false,
+        "project": "cannarelief.co.uk",
+        "months": [
+          { "month": "2025-12", "sessions": 4990, "pagesPerSession": 1.92, "scrollDepth": 30.9, "activeTimeSec": 40, "deadClicks": 15.0, "rageClicks": 4.0, "quickBacks": 17.0, "excessiveScroll": 6.6 },
+          { "month": "2026-01", "sessions": 6501, "pagesPerSession": 2.04, "scrollDepth": 40.2, "activeTimeSec": 43, "deadClicks": 12.0, "rageClicks": 3.0, "quickBacks": 14.3, "excessiveScroll": 5.4 },
+          { "month": "2026-02", "sessions": 7567, "pagesPerSession": 2.19, "scrollDepth": 48.3, "activeTimeSec": 50, "deadClicks": 10.0, "rageClicks": 2.6, "quickBacks": 11.8, "excessiveScroll": 4.6 },
+          { "month": "2026-03", "sessions": 9848, "pagesPerSession": 2.28, "scrollDepth": 53.1, "activeTimeSec": 59, "deadClicks": 9.7, "rageClicks": 2.3, "quickBacks": 11.2, "excessiveScroll": 4.1 },
+          { "month": "2026-04", "sessions": 9623, "pagesPerSession": 2.39, "scrollDepth": 55.3, "activeTimeSec": 59, "deadClicks": 9.4, "rageClicks": 2.0, "quickBacks": 10.2, "excessiveScroll": 3.8 },
+          { "month": "2026-05", "sessions": 9457, "pagesPerSession": 2.35, "scrollDepth": 54.7, "activeTimeSec": 58, "deadClicks": 9.7, "rageClicks": 2.2, "quickBacks": 11.0, "excessiveScroll": 4.2 },
+          { "month": "2026-06", "sessions": 8725, "pagesPerSession": 2.33, "scrollDepth": 54.5, "activeTimeSec": 60, "deadClicks": 9.3, "rageClicks": 2.3, "quickBacks": 11.3, "excessiveScroll": 4.0 },
+          { "month": "2026-07", "sessions": 10080, "pagesPerSession": 2.39, "scrollDepth": 49.5, "activeTimeSec": 56, "deadClicks": 9.6, "rageClicks": 2.4, "quickBacks": 10.7, "excessiveScroll": 4.2 },
+          { "month": "2026-08", "sessions": 9128, "pagesPerSession": 2.31, "scrollDepth": 49.1, "activeTimeSec": 59, "deadClicks": 9.9, "rageClicks": 2.5, "quickBacks": 12.0, "excessiveScroll": 4.3 },
+          { "month": "2026-09", "sessions": 9803, "pagesPerSession": 2.18, "scrollDepth": 52.0, "activeTimeSec": 61, "deadClicks": 10.2, "rageClicks": 2.5, "quickBacks": 10.6, "excessiveScroll": 4.4 },
+          { "month": "2026-10", "sessions": 10275, "pagesPerSession": 2.18, "scrollDepth": 51.0, "activeTimeSec": 54, "deadClicks": 10.4, "rageClicks": 2.4, "quickBacks": 12.3, "excessiveScroll": 4.4 },
+          { "month": "2026-11", "sessions": 9959, "pagesPerSession": 2.28, "scrollDepth": 51.4, "activeTimeSec": 55, "deadClicks": 9.9, "rageClicks": 2.5, "quickBacks": 10.5, "excessiveScroll": 4.3 }
+        ],
+        "devices": {
+          "Mobile": 68,
+          "Desktop": 27,
+          "Tablet": 5
+        }
+      }
+    },
+    {
+      "id": "male-clinic",
+      "name": "Male Clinic",
+      "site": "maleclinic.co.uk",
+      "ga4": {
+        "verified": false,
+        "property": "maleclinic.co.uk – GA4",
+        "months": [
+          { "month": "2025-12", "users": 2750, "newUsers": 2286, "sessions": 3786, "engagedSessions": 1817, "keyEvents": 45, "avgEngagementSec": 42 },
+          { "month": "2026-01", "users": 3600, "newUsers": 2947, "sessions": 4863, "engagedSessions": 2529, "keyEvents": 78, "avgEngagementSec": 51 },
+          { "month": "2026-02", "users": 4400, "newUsers": 3726, "sessions": 5954, "engagedSessions": 3334, "keyEvents": 119, "avgEngagementSec": 60 },
+          { "month": "2026-03", "users": 5420, "newUsers": 4275, "sessions": 7507, "engagedSessions": 5004, "keyEvents": 202, "avgEngagementSec": 74 },
+          { "month": "2026-04", "users": 5334, "newUsers": 4271, "sessions": 6837, "engagedSessions": 4270, "keyEvents": 211, "avgEngagementSec": 77 },
+          { "month": "2026-05", "users": 5571, "newUsers": 4700, "sessions": 7742, "engagedSessions": 5121, "keyEvents": 231, "avgEngagementSec": 72 },
+          { "month": "2026-06", "users": 5470, "newUsers": 4389, "sessions": 7224, "engagedSessions": 4582, "keyEvents": 215, "avgEngagementSec": 81 },
+          { "month": "2026-07", "users": 5492, "newUsers": 4567, "sessions": 7338, "engagedSessions": 4684, "keyEvents": 181, "avgEngagementSec": 67 },
+          { "month": "2026-08", "users": 5185, "newUsers": 4103, "sessions": 7056, "engagedSessions": 4288, "keyEvents": 183, "avgEngagementSec": 70 },
+          { "month": "2026-09", "users": 5639, "newUsers": 4816, "sessions": 7416, "engagedSessions": 4656, "keyEvents": 197, "avgEngagementSec": 77 },
+          { "month": "2026-10", "users": 5597, "newUsers": 4761, "sessions": 7622, "engagedSessions": 4693, "keyEvents": 198, "avgEngagementSec": 69 },
+          { "month": "2026-11", "users": 5897, "newUsers": 4929, "sessions": 7557, "engagedSessions": 4644, "keyEvents": 200, "avgEngagementSec": 74 }
+        ],
+        "channels": [
+          { "channel": "Paid Social", "sessions": 27507, "keyEvents": 780 },
+          { "channel": "Paid Search", "sessions": 19416, "keyEvents": 639 },
+          { "channel": "Organic Search", "sessions": 16180, "keyEvents": 330 },
+          { "channel": "Direct", "sessions": 9708, "keyEvents": 176 },
+          { "channel": "Organic Social", "sessions": 4045, "keyEvents": 55 },
+          { "channel": "Referral", "sessions": 2427, "keyEvents": 39 },
+          { "channel": "Email", "sessions": 1618, "keyEvents": 40 }
+        ]
+      },
+      "clarity": {
+        "verified": false,
+        "project": "maleclinic.co.uk",
+        "months": [
+          { "month": "2025-12", "sessions": 3527, "pagesPerSession": 2.0, "scrollDepth": 34.2, "activeTimeSec": 38, "deadClicks": 14.8, "rageClicks": 3.8, "quickBacks": 17.8, "excessiveScroll": 7.0 },
+          { "month": "2026-01", "sessions": 4400, "pagesPerSession": 1.87, "scrollDepth": 39.1, "activeTimeSec": 46, "deadClicks": 12.0, "rageClicks": 3.2, "quickBacks": 14.5, "excessiveScroll": 5.3 },
+          { "month": "2026-02", "sessions": 5372, "pagesPerSession": 2.3, "scrollDepth": 48.3, "activeTimeSec": 56, "deadClicks": 10.2, "rageClicks": 2.7, "quickBacks": 12.6, "excessiveScroll": 4.5 },
+          { "month": "2026-03", "sessions": 7113, "pagesPerSession": 2.42, "scrollDepth": 49.8, "activeTimeSec": 58, "deadClicks": 10.4, "rageClicks": 2.6, "quickBacks": 11.2, "excessiveScroll": 4.1 },
+          { "month": "2026-04", "sessions": 6505, "pagesPerSession": 2.44, "scrollDepth": 55.4, "activeTimeSec": 62, "deadClicks": 9.0, "rageClicks": 2.5, "quickBacks": 10.9, "excessiveScroll": 3.9 },
+          { "month": "2026-05", "sessions": 7377, "pagesPerSession": 2.48, "scrollDepth": 49.5, "activeTimeSec": 60, "deadClicks": 9.8, "rageClicks": 2.6, "quickBacks": 11.3, "excessiveScroll": 4.5 },
+          { "month": "2026-06", "sessions": 6872, "pagesPerSession": 2.33, "scrollDepth": 51.3, "activeTimeSec": 57, "deadClicks": 9.7, "rageClicks": 2.3, "quickBacks": 11.4, "excessiveScroll": 4.4 },
+          { "month": "2026-07", "sessions": 6672, "pagesPerSession": 2.67, "scrollDepth": 57.5, "activeTimeSec": 63, "deadClicks": 9.4, "rageClicks": 2.1, "quickBacks": 10.5, "excessiveScroll": 3.9 },
+          { "month": "2026-08", "sessions": 6793, "pagesPerSession": 2.39, "scrollDepth": 51.2, "activeTimeSec": 56, "deadClicks": 8.9, "rageClicks": 2.5, "quickBacks": 11.0, "excessiveScroll": 4.3 },
+          { "month": "2026-09", "sessions": 7107, "pagesPerSession": 2.57, "scrollDepth": 52.4, "activeTimeSec": 53, "deadClicks": 9.1, "rageClicks": 2.2, "quickBacks": 11.8, "excessiveScroll": 4.1 },
+          { "month": "2026-10", "sessions": 7304, "pagesPerSession": 2.46, "scrollDepth": 52.3, "activeTimeSec": 60, "deadClicks": 9.6, "rageClicks": 2.3, "quickBacks": 10.5, "excessiveScroll": 4.1 },
+          { "month": "2026-11", "sessions": 6920, "pagesPerSession": 2.34, "scrollDepth": 51.4, "activeTimeSec": 55, "deadClicks": 10.4, "rageClicks": 2.5, "quickBacks": 11.2, "excessiveScroll": 4.2 }
+        ],
+        "devices": {
+          "Mobile": 68,
+          "Desktop": 27,
+          "Tablet": 5
+        }
+      }
+    },
+    {
+      "id": "pharma",
+      "name": "Pharma Aesthetics",
+      "site": "pharma-aesthetics.co.uk",
+      "ga4": {
+        "verified": false,
+        "property": "pharma-aesthetics.co.uk – GA4",
+        "months": [
+          { "month": "2025-12", "users": 6050, "newUsers": 4803, "sessions": 8422, "engagedSessions": 4043, "keyEvents": 101, "avgEngagementSec": 42 },
+          { "month": "2026-01", "users": 7920, "newUsers": 6513, "sessions": 10510, "engagedSessions": 5465, "keyEvents": 168, "avgEngagementSec": 51 },
+          { "month": "2026-02", "users": 9680, "newUsers": 8223, "sessions": 12750, "engagedSessions": 7140, "keyEvents": 255, "avgEngagementSec": 60 },
+          { "month": "2026-03", "users": 10622, "newUsers": 8463, "sessions": 13929, "engagedSessions": 9157, "keyEvents": 354, "avgEngagementSec": 72 },
+          { "month": "2026-04", "users": 11376, "newUsers": 9604, "sessions": 14900, "engagedSessions": 9421, "keyEvents": 439, "avgEngagementSec": 78 },
+          { "month": "2026-05", "users": 11062, "newUsers": 9430, "sessions": 15514, "engagedSessions": 9930, "keyEvents": 473, "avgEngagementSec": 72 },
+          { "month": "2026-06", "users": 11102, "newUsers": 9390, "sessions": 14892, "engagedSessions": 9164, "keyEvents": 421, "avgEngagementSec": 73 },
+          { "month": "2026-07", "users": 12093, "newUsers": 9532, "sessions": 16929, "engagedSessions": 10856, "keyEvents": 446, "avgEngagementSec": 79 },
+          { "month": "2026-08", "users": 11665, "newUsers": 9449, "sessions": 16439, "engagedSessions": 10949, "keyEvents": 419, "avgEngagementSec": 78 },
+          { "month": "2026-09", "users": 11494, "newUsers": 9176, "sessions": 15771, "engagedSessions": 9521, "keyEvents": 439, "avgEngagementSec": 79 },
+          { "month": "2026-10", "users": 11837, "newUsers": 9554, "sessions": 16448, "engagedSessions": 10448, "keyEvents": 505, "avgEngagementSec": 71 },
+          { "month": "2026-11", "users": 13227, "newUsers": 10746, "sessions": 18321, "engagedSessions": 11462, "keyEvents": 450, "avgEngagementSec": 72 }
+        ],
+        "channels": [
+          { "channel": "Paid Social", "sessions": 59441, "keyEvents": 1693 },
+          { "channel": "Paid Search", "sessions": 41958, "keyEvents": 1386 },
+          { "channel": "Organic Search", "sessions": 34965, "keyEvents": 717 },
+          { "channel": "Direct", "sessions": 20979, "keyEvents": 382 },
+          { "channel": "Organic Social", "sessions": 8741, "keyEvents": 120 },
+          { "channel": "Referral", "sessions": 5245, "keyEvents": 84 },
+          { "channel": "Email", "sessions": 3496, "keyEvents": 88 }
+        ]
+      },
+      "clarity": {
+        "verified": false,
+        "project": "pharma-aesthetics.co.uk",
+        "months": [
+          { "month": "2025-12", "sessions": 8064, "pagesPerSession": 1.98, "scrollDepth": 31.0, "activeTimeSec": 38, "deadClicks": 15.4, "rageClicks": 3.7, "quickBacks": 18.0, "excessiveScroll": 7.0 },
+          { "month": "2026-01", "sessions": 9761, "pagesPerSession": 1.95, "scrollDepth": 38.6, "activeTimeSec": 46, "deadClicks": 12.9, "rageClicks": 3.0, "quickBacks": 13.5, "excessiveScroll": 5.5 },
+          { "month": "2026-02", "sessions": 11737, "pagesPerSession": 2.01, "scrollDepth": 46.5, "activeTimeSec": 52, "deadClicks": 10.4, "rageClicks": 2.6, "quickBacks": 11.8, "excessiveScroll": 4.9 },
+          { "month": "2026-03", "sessions": 13152, "pagesPerSession": 2.45, "scrollDepth": 48.9, "activeTimeSec": 59, "deadClicks": 9.4, "rageClicks": 2.6, "quickBacks": 12.0, "excessiveScroll": 4.1 },
+          { "month": "2026-04", "sessions": 13441, "pagesPerSession": 2.61, "scrollDepth": 55.1, "activeTimeSec": 62, "deadClicks": 8.7, "rageClicks": 2.2, "quickBacks": 10.5, "excessiveScroll": 4.1 },
+          { "month": "2026-05", "sessions": 14262, "pagesPerSession": 2.31, "scrollDepth": 50.5, "activeTimeSec": 58, "deadClicks": 10.4, "rageClicks": 2.5, "quickBacks": 11.3, "excessiveScroll": 4.6 },
+          { "month": "2026-06", "sessions": 13619, "pagesPerSession": 2.63, "scrollDepth": 55.8, "activeTimeSec": 65, "deadClicks": 8.6, "rageClicks": 2.2, "quickBacks": 9.8, "excessiveScroll": 4.0 },
+          { "month": "2026-07", "sessions": 16360, "pagesPerSession": 2.3, "scrollDepth": 53.9, "activeTimeSec": 59, "deadClicks": 9.5, "rageClicks": 2.3, "quickBacks": 10.6, "excessiveScroll": 4.0 },
+          { "month": "2026-08", "sessions": 15202, "pagesPerSession": 2.4, "scrollDepth": 52.0, "activeTimeSec": 58, "deadClicks": 9.6, "rageClicks": 2.5, "quickBacks": 10.1, "excessiveScroll": 4.3 },
+          { "month": "2026-09", "sessions": 14217, "pagesPerSession": 2.59, "scrollDepth": 52.6, "activeTimeSec": 58, "deadClicks": 9.6, "rageClicks": 2.5, "quickBacks": 11.2, "excessiveScroll": 4.1 },
+          { "month": "2026-10", "sessions": 15340, "pagesPerSession": 2.42, "scrollDepth": 48.3, "activeTimeSec": 56, "deadClicks": 10.4, "rageClicks": 2.4, "quickBacks": 12.0, "excessiveScroll": 4.4 },
+          { "month": "2026-11", "sessions": 16750, "pagesPerSession": 2.51, "scrollDepth": 50.9, "activeTimeSec": 54, "deadClicks": 9.7, "rageClicks": 2.4, "quickBacks": 10.4, "excessiveScroll": 4.0 }
+        ],
+        "devices": {
+          "Mobile": 68,
+          "Desktop": 27,
+          "Tablet": 5
+        }
+      }
+    },
+    {
+      "id": "adhd-health",
+      "name": "ADHD Health",
+      "site": "adhdhealth.co.uk",
+      "ga4": {
+        "verified": false,
+        "property": "adhdhealth.co.uk – GA4",
+        "months": [
+          { "month": "2025-12", "users": 4400, "newUsers": 3444, "sessions": 5872, "engagedSessions": 2819, "keyEvents": 70, "avgEngagementSec": 42 },
+          { "month": "2026-01", "users": 5760, "newUsers": 4917, "sessions": 7522, "engagedSessions": 3911, "keyEvents": 120, "avgEngagementSec": 51 },
+          { "month": "2026-02", "users": 7040, "newUsers": 5620, "sessions": 9172, "engagedSessions": 5136, "keyEvents": 183, "avgEngagementSec": 60 },
+          { "month": "2026-03", "users": 7760, "newUsers": 6106, "sessions": 10693, "engagedSessions": 6526, "keyEvents": 306, "avgEngagementSec": 75 },
+          { "month": "2026-04", "users": 8076, "newUsers": 6621, "sessions": 11034, "engagedSessions": 6668, "keyEvents": 298, "avgEngagementSec": 73 },
+          { "month": "2026-05", "users": 8688, "newUsers": 7410, "sessions": 11583, "engagedSessions": 7411, "keyEvents": 323, "avgEngagementSec": 78 },
+          { "month": "2026-06", "users": 8540, "newUsers": 7308, "sessions": 11060, "engagedSessions": 7398, "keyEvents": 268, "avgEngagementSec": 82 },
+          { "month": "2026-07", "users": 8576, "newUsers": 6982, "sessions": 11336, "engagedSessions": 7109, "keyEvents": 288, "avgEngagementSec": 79 },
+          { "month": "2026-08", "users": 8292, "newUsers": 6517, "sessions": 10821, "engagedSessions": 6816, "keyEvents": 321, "avgEngagementSec": 78 },
+          { "month": "2026-09", "users": 9338, "newUsers": 7565, "sessions": 12795, "engagedSessions": 8154, "keyEvents": 334, "avgEngagementSec": 74 },
+          { "month": "2026-10", "users": 8916, "newUsers": 7288, "sessions": 12201, "engagedSessions": 7414, "keyEvents": 331, "avgEngagementSec": 78 },
+          { "month": "2026-11", "users": 9247, "newUsers": 7673, "sessions": 12123, "engagedSessions": 7448, "keyEvents": 355, "avgEngagementSec": 78 }
+        ],
+        "channels": [
+          { "channel": "Paid Social", "sessions": 42912, "keyEvents": 1211 },
+          { "channel": "Paid Search", "sessions": 30291, "keyEvents": 992 },
+          { "channel": "Organic Search", "sessions": 25242, "keyEvents": 513 },
+          { "channel": "Direct", "sessions": 15145, "keyEvents": 274 },
+          { "channel": "Organic Social", "sessions": 6311, "keyEvents": 85 },
+          { "channel": "Referral", "sessions": 3786, "keyEvents": 60 },
+          { "channel": "Email", "sessions": 2524, "keyEvents": 63 }
+        ]
+      },
+      "clarity": {
+        "verified": false,
+        "project": "adhdhealth.co.uk",
+        "months": [
+          { "month": "2025-12", "sessions": 5339, "pagesPerSession": 2.03, "scrollDepth": 32.6, "activeTimeSec": 34, "deadClicks": 14.6, "rageClicks": 3.8, "quickBacks": 17.3, "excessiveScroll": 7.0 },
+          { "month": "2026-01", "sessions": 7034, "pagesPerSession": 2.2, "scrollDepth": 40.2, "activeTimeSec": 48, "deadClicks": 12.9, "rageClicks": 3.2, "quickBacks": 14.0, "excessiveScroll": 5.3 },
+          { "month": "2026-02", "sessions": 8648, "pagesPerSession": 2.2, "scrollDepth": 47.4, "activeTimeSec": 56, "deadClicks": 10.7, "rageClicks": 2.8, "quickBacks": 12.5, "excessiveScroll": 4.5 },
+          { "month": "2026-03", "sessions": 10019, "pagesPerSession": 2.52, "scrollDepth": 53.6, "activeTimeSec": 57, "deadClicks": 9.3, "rageClicks": 2.3, "quickBacks": 10.6, "excessiveScroll": 4.0 },
+          { "month": "2026-04", "sessions": 10465, "pagesPerSession": 2.33, "scrollDepth": 49.0, "activeTimeSec": 54, "deadClicks": 10.3, "rageClicks": 2.5, "quickBacks": 11.3, "excessiveScroll": 4.2 },
+          { "month": "2026-05", "sessions": 11165, "pagesPerSession": 2.1, "scrollDepth": 50.3, "activeTimeSec": 54, "deadClicks": 9.7, "rageClicks": 2.5, "quickBacks": 11.5, "excessiveScroll": 4.4 },
+          { "month": "2026-06", "sessions": 10469, "pagesPerSession": 2.52, "scrollDepth": 54.1, "activeTimeSec": 60, "deadClicks": 9.4, "rageClicks": 2.4, "quickBacks": 9.7, "excessiveScroll": 4.3 },
+          { "month": "2026-07", "sessions": 10979, "pagesPerSession": 2.38, "scrollDepth": 49.8, "activeTimeSec": 56, "deadClicks": 9.4, "rageClicks": 2.4, "quickBacks": 10.7, "excessiveScroll": 4.5 },
+          { "month": "2026-08", "sessions": 9965, "pagesPerSession": 2.35, "scrollDepth": 55.2, "activeTimeSec": 63, "deadClicks": 9.0, "rageClicks": 2.4, "quickBacks": 10.5, "excessiveScroll": 4.0 },
+          { "month": "2026-09", "sessions": 12251, "pagesPerSession": 2.44, "scrollDepth": 55.5, "activeTimeSec": 57, "deadClicks": 8.8, "rageClicks": 2.4, "quickBacks": 9.8, "excessiveScroll": 4.3 },
+          { "month": "2026-10", "sessions": 11489, "pagesPerSession": 2.21, "scrollDepth": 54.3, "activeTimeSec": 62, "deadClicks": 8.5, "rageClicks": 2.1, "quickBacks": 10.1, "excessiveScroll": 3.8 },
+          { "month": "2026-11", "sessions": 11034, "pagesPerSession": 2.28, "scrollDepth": 51.5, "activeTimeSec": 55, "deadClicks": 10.0, "rageClicks": 2.5, "quickBacks": 11.0, "excessiveScroll": 4.2 }
+        ],
+        "devices": {
+          "Mobile": 68,
+          "Desktop": 27,
+          "Tablet": 5
+        }
+      }
+    },
+    {
+      "id": "od",
+      "name": "Online Dermatologist",
+      "site": "onlinedermatologist.uk",
+      "ga4": {
+        "verified": false,
+        "property": "onlinedermatologist.uk – GA4",
+        "months": [
+          { "month": "2025-12", "users": 3300, "newUsers": 2707, "sessions": 4339, "engagedSessions": 2083, "keyEvents": 52, "avgEngagementSec": 42 },
+          { "month": "2026-01", "users": 4320, "newUsers": 3527, "sessions": 5600, "engagedSessions": 2912, "keyEvents": 90, "avgEngagementSec": 51 },
+          { "month": "2026-02", "users": 5280, "newUsers": 4425, "sessions": 6809, "engagedSessions": 3813, "keyEvents": 136, "avgEngagementSec": 60 },
+          { "month": "2026-03", "users": 6213, "newUsers": 5283, "sessions": 8070, "engagedSessions": 5261, "keyEvents": 211, "avgEngagementSec": 74 },
+          { "month": "2026-04", "users": 6485, "newUsers": 5378, "sessions": 8341, "engagedSessions": 5302, "keyEvents": 231, "avgEngagementSec": 70 },
+          { "month": "2026-05", "users": 6341, "newUsers": 5211, "sessions": 8323, "engagedSessions": 5381, "keyEvents": 208, "avgEngagementSec": 73 },
+          { "month": "2026-06", "users": 6825, "newUsers": 5745, "sessions": 9616, "engagedSessions": 6401, "keyEvents": 242, "avgEngagementSec": 77 },
+          { "month": "2026-07", "users": 6184, "newUsers": 4986, "sessions": 7962, "engagedSessions": 5120, "keyEvents": 234, "avgEngagementSec": 67 },
+          { "month": "2026-08", "users": 6314, "newUsers": 5157, "sessions": 8913, "engagedSessions": 5675, "keyEvents": 225, "avgEngagementSec": 76 },
+          { "month": "2026-09", "users": 6804, "newUsers": 5642, "sessions": 9412, "engagedSessions": 6078, "keyEvents": 287, "avgEngagementSec": 71 },
+          { "month": "2026-10", "users": 6509, "newUsers": 5431, "sessions": 8664, "engagedSessions": 5322, "keyEvents": 258, "avgEngagementSec": 76 },
+          { "month": "2026-11", "users": 7212, "newUsers": 6024, "sessions": 9331, "engagedSessions": 6140, "keyEvents": 246, "avgEngagementSec": 68 }
+        ],
+        "channels": [
+          { "channel": "Paid Social", "sessions": 32429, "keyEvents": 917 },
+          { "channel": "Paid Search", "sessions": 22891, "keyEvents": 751 },
+          { "channel": "Organic Search", "sessions": 19076, "keyEvents": 388 },
+          { "channel": "Direct", "sessions": 11446, "keyEvents": 207 },
+          { "channel": "Organic Social", "sessions": 4769, "keyEvents": 65 },
+          { "channel": "Referral", "sessions": 2861, "keyEvents": 45 },
+          { "channel": "Email", "sessions": 1908, "keyEvents": 47 }
+        ]
+      },
+      "clarity": {
+        "verified": false,
+        "project": "onlinedermatologist.uk",
+        "months": [
+          { "month": "2025-12", "sessions": 3997, "pagesPerSession": 1.83, "scrollDepth": 32.9, "activeTimeSec": 39, "deadClicks": 15.6, "rageClicks": 3.7, "quickBacks": 18.0, "excessiveScroll": 6.7 },
+          { "month": "2026-01", "sessions": 5382, "pagesPerSession": 2.01, "scrollDepth": 39.2, "activeTimeSec": 45, "deadClicks": 12.4, "rageClicks": 3.3, "quickBacks": 15.0, "excessiveScroll": 5.7 },
+          { "month": "2026-02", "sessions": 6360, "pagesPerSession": 2.28, "scrollDepth": 48.6, "activeTimeSec": 51, "deadClicks": 9.9, "rageClicks": 2.5, "quickBacks": 12.8, "excessiveScroll": 4.9 },
+          { "month": "2026-03", "sessions": 7430, "pagesPerSession": 2.32, "scrollDepth": 55.3, "activeTimeSec": 61, "deadClicks": 9.1, "rageClicks": 2.4, "quickBacks": 10.5, "excessiveScroll": 3.9 },
+          { "month": "2026-04", "sessions": 8013, "pagesPerSession": 2.36, "scrollDepth": 52.2, "activeTimeSec": 60, "deadClicks": 8.6, "rageClicks": 2.3, "quickBacks": 10.2, "excessiveScroll": 4.3 },
+          { "month": "2026-05", "sessions": 8041, "pagesPerSession": 2.5, "scrollDepth": 52.7, "activeTimeSec": 57, "deadClicks": 9.9, "rageClicks": 2.5, "quickBacks": 11.8, "excessiveScroll": 4.5 },
+          { "month": "2026-06", "sessions": 9256, "pagesPerSession": 2.52, "scrollDepth": 51.6, "activeTimeSec": 59, "deadClicks": 8.9, "rageClicks": 2.2, "quickBacks": 10.0, "excessiveScroll": 4.1 },
+          { "month": "2026-07", "sessions": 7650, "pagesPerSession": 2.33, "scrollDepth": 55.2, "activeTimeSec": 57, "deadClicks": 9.4, "rageClicks": 2.3, "quickBacks": 10.8, "excessiveScroll": 4.0 },
+          { "month": "2026-08", "sessions": 8593, "pagesPerSession": 2.2, "scrollDepth": 53.9, "activeTimeSec": 63, "deadClicks": 8.6, "rageClicks": 2.5, "quickBacks": 10.6, "excessiveScroll": 4.0 },
+          { "month": "2026-09", "sessions": 8738, "pagesPerSession": 2.23, "scrollDepth": 52.4, "activeTimeSec": 58, "deadClicks": 9.8, "rageClicks": 2.5, "quickBacks": 11.1, "excessiveScroll": 4.2 },
+          { "month": "2026-10", "sessions": 7810, "pagesPerSession": 2.47, "scrollDepth": 51.0, "activeTimeSec": 59, "deadClicks": 10.1, "rageClicks": 2.5, "quickBacks": 11.0, "excessiveScroll": 4.3 },
+          { "month": "2026-11", "sessions": 8696, "pagesPerSession": 2.32, "scrollDepth": 49.0, "activeTimeSec": 53, "deadClicks": 9.9, "rageClicks": 2.6, "quickBacks": 12.3, "excessiveScroll": 4.2 }
+        ],
+        "devices": {
+          "Mobile": 68,
+          "Desktop": 27,
+          "Tablet": 5
+        }
+      }
+    },
+    {
+      "id": "uk-uni",
+      "name": "UK University Education",
+      "site": "ukuniversityeducation.com",
+      "ga4": {
+        "verified": false,
+        "property": "ukuniversityeducation.com – GA4",
+        "months": [
+          { "month": "2025-12", "users": 3575, "newUsers": 2895, "sessions": 4747, "engagedSessions": 2279, "keyEvents": 57, "avgEngagementSec": 42 },
+          { "month": "2026-01", "users": 4680, "newUsers": 3770, "sessions": 6189, "engagedSessions": 3218, "keyEvents": 99, "avgEngagementSec": 51 },
+          { "month": "2026-02", "users": 5720, "newUsers": 4669, "sessions": 7710, "engagedSessions": 4318, "keyEvents": 154, "avgEngagementSec": 60 },
+          { "month": "2026-03", "users": 7085, "newUsers": 5550, "sessions": 9649, "engagedSessions": 5978, "keyEvents": 255, "avgEngagementSec": 76 },
+          { "month": "2026-04", "users": 7353, "newUsers": 6202, "sessions": 9926, "engagedSessions": 6353, "keyEvents": 245, "avgEngagementSec": 72 },
+          { "month": "2026-05", "users": 7082, "newUsers": 5674, "sessions": 9672, "engagedSessions": 6153, "keyEvents": 276, "avgEngagementSec": 71 },
+          { "month": "2026-06", "users": 6986, "newUsers": 5666, "sessions": 9563, "engagedSessions": 5754, "keyEvents": 247, "avgEngagementSec": 78 },
+          { "month": "2026-07", "users": 6825, "newUsers": 5668, "sessions": 9071, "engagedSessions": 5785, "keyEvents": 229, "avgEngagementSec": 70 },
+          { "month": "2026-08", "users": 7401, "newUsers": 5885, "sessions": 9925, "engagedSessions": 6240, "keyEvents": 263, "avgEngagementSec": 81 },
+          { "month": "2026-09", "users": 7295, "newUsers": 6199, "sessions": 9669, "engagedSessions": 6253, "keyEvents": 266, "avgEngagementSec": 81 },
+          { "month": "2026-10", "users": 7514, "newUsers": 5869, "sessions": 9789, "engagedSessions": 6136, "keyEvents": 268, "avgEngagementSec": 68 },
+          { "month": "2026-11", "users": 7256, "newUsers": 5754, "sessions": 9324, "engagedSessions": 5760, "keyEvents": 277, "avgEngagementSec": 75 }
+        ],
+        "channels": [
+          { "channel": "Paid Social", "sessions": 35780, "keyEvents": 998 },
+          { "channel": "Paid Search", "sessions": 25256, "keyEvents": 818 },
+          { "channel": "Organic Search", "sessions": 21047, "keyEvents": 423 },
+          { "channel": "Direct", "sessions": 12628, "keyEvents": 226 },
+          { "channel": "Organic Social", "sessions": 5262, "keyEvents": 70 },
+          { "channel": "Referral", "sessions": 3157, "keyEvents": 49 },
+          { "channel": "Email", "sessions": 2105, "keyEvents": 52 }
+        ]
+      },
+      "clarity": {
+        "verified": false,
+        "project": "ukuniversityeducation.com",
+        "months": [
+          { "month": "2025-12", "sessions": 4369, "pagesPerSession": 2.04, "scrollDepth": 33.8, "activeTimeSec": 36, "deadClicks": 14.6, "rageClicks": 4.0, "quickBacks": 18.0, "excessiveScroll": 6.9 },
+          { "month": "2026-01", "sessions": 5747, "pagesPerSession": 2.02, "scrollDepth": 39.8, "activeTimeSec": 49, "deadClicks": 12.8, "rageClicks": 2.9, "quickBacks": 14.2, "excessiveScroll": 5.2 },
+          { "month": "2026-02", "sessions": 7298, "pagesPerSession": 2.4, "scrollDepth": 47.2, "activeTimeSec": 56, "deadClicks": 10.1, "rageClicks": 2.6, "quickBacks": 11.5, "excessiveScroll": 4.8 },
+          { "month": "2026-03", "sessions": 8829, "pagesPerSession": 2.3, "scrollDepth": 55.8, "activeTimeSec": 59, "deadClicks": 9.6, "rageClicks": 2.3, "quickBacks": 9.9, "excessiveScroll": 3.8 },
+          { "month": "2026-04", "sessions": 8945, "pagesPerSession": 2.33, "scrollDepth": 53.7, "activeTimeSec": 60, "deadClicks": 9.1, "rageClicks": 2.1, "quickBacks": 11.1, "excessiveScroll": 4.0 },
+          { "month": "2026-05", "sessions": 8856, "pagesPerSession": 2.39, "scrollDepth": 53.4, "activeTimeSec": 60, "deadClicks": 9.9, "rageClicks": 2.4, "quickBacks": 11.6, "excessiveScroll": 4.0 },
+          { "month": "2026-06", "sessions": 8884, "pagesPerSession": 2.36, "scrollDepth": 50.5, "activeTimeSec": 59, "deadClicks": 10.1, "rageClicks": 2.6, "quickBacks": 11.0, "excessiveScroll": 4.5 },
+          { "month": "2026-07", "sessions": 8687, "pagesPerSession": 2.19, "scrollDepth": 48.3, "activeTimeSec": 52, "deadClicks": 9.5, "rageClicks": 2.4, "quickBacks": 11.2, "excessiveScroll": 4.6 },
+          { "month": "2026-08", "sessions": 9035, "pagesPerSession": 2.14, "scrollDepth": 53.3, "activeTimeSec": 59, "deadClicks": 8.8, "rageClicks": 2.4, "quickBacks": 10.8, "excessiveScroll": 4.2 },
+          { "month": "2026-09", "sessions": 9298, "pagesPerSession": 2.23, "scrollDepth": 49.7, "activeTimeSec": 60, "deadClicks": 9.0, "rageClicks": 2.6, "quickBacks": 10.6, "excessiveScroll": 4.1 },
+          { "month": "2026-10", "sessions": 8975, "pagesPerSession": 2.41, "scrollDepth": 50.1, "activeTimeSec": 61, "deadClicks": 9.3, "rageClicks": 2.3, "quickBacks": 10.8, "excessiveScroll": 4.0 },
+          { "month": "2026-11", "sessions": 8698, "pagesPerSession": 2.16, "scrollDepth": 52.7, "activeTimeSec": 55, "deadClicks": 10.2, "rageClicks": 2.3, "quickBacks": 10.8, "excessiveScroll": 4.5 }
+        ],
+        "devices": {
+          "Mobile": 68,
+          "Desktop": 27,
+          "Tablet": 5
+        }
+      }
+    }
+  ]
+}
