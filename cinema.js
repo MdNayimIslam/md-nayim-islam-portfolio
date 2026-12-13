@@ -72,14 +72,14 @@
     root.querySelector('#film-kind').textContent = kind;
     root.querySelector('#film-current').textContent = name;
     root.querySelector('#film-note').textContent = text;
-    detail.href = '#project-' + key;
+    detail.href = (document.getElementById('project-' + key) ? '' : './index.html') + '#project-' + key;
     const tour = root.querySelector('#film-tour');
     const entry = document.querySelector('#project-' + key + ' [data-view-tour]');
     const tourKey = ['canna', 'health', 'adhd'].includes(key) ? key : entry?.dataset.viewTour;
     tour.hidden = !tourKey;
     if (tourKey) {
       tour.dataset.viewTour = tourKey;
-      tour.href = '?tour=' + tourKey + '#software-tours';
+      tour.href = (document.getElementById('software-tours') ? '' : './index.html') + '?tour=' + tourKey + '#software-tours';
     }
     menu.value = key;
     buttons.forEach((b, i) => {
@@ -136,9 +136,10 @@
   });
   detail.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
     video.pause();
     const target = document.getElementById(detail.hash.slice(1));
+    if (!target || detail.pathname !== location.pathname) return;
+    event.preventDefault();
     if (target.hidden) document.querySelector('.project-filters [data-filter="all"]').click();
     history.replaceState(null, '', detail.hash);
     target.tabIndex = -1;
