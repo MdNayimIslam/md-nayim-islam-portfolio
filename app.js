@@ -34,6 +34,69 @@
     });
   }
 
+  // Keep direct links into expandable case studies and the campaign plan usable.
+  function openLinkedSection() {
+    const target = document.getElementById(location.hash.slice(1));
+    const panel = target?.closest('details:not([open])');
+    if (!panel) return;
+    panel.open = true;
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  openLinkedSection();
+  window.addEventListener('hashchange', openLinkedSection);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash) openLinkedSection();
+  });
+
+  // Narrow report panels show one pair of metrics at a time. The full table
+  // stays intact for wide screens, printing and the "All columns" option.
+  function addColumnPickers(root) {
+    root.querySelectorAll('.px-tw > table.px-t').forEach(table => {
+      const wrap = table.parentElement;
+      const headings = Array.from(table.tHead.rows[0].cells, cell => cell.textContent.trim());
+      if (headings.length <= 3 || wrap.classList.contains('metrics-ready')) return;
+      const remaining = headings.map((_, i) => i).slice(1);
+      const groups = [];
+      const defaults = [
+        ['Conversions', 'Cost / conv.'], ['Results', 'Cost per result'],
+        ['Conversions', 'CPA'], ['Status', 'Total events'], ['Count', 'All conv.']
+      ];
+      for (const pair of defaults) {
+        if (!pair.every(label => headings.includes(label))) continue;
+        groups.push(pair.map(label => headings.indexOf(label)));
+        for (const col of groups[0]) remaining.splice(remaining.indexOf(col), 1);
+        break;
+      }
+      while (remaining.length) groups.push(remaining.splice(0, 2));
+      const label = document.createElement('label');
+      label.className = 'metric-choice';
+      label.append('Columns');
+      const select = document.createElement('select');
+      groups.forEach((group, i) => select.add(new Option(group.map(col => headings[col]).join(' + '), String(i))));
+      select.add(new Option('All columns · scroll across', 'all'));
+      const change = () => {
+        const group = groups[select.value];
+        table.classList.toggle('compact-columns', Boolean(group));
+        for (const row of table.rows) {
+          for (const cell of row.cells) {
+            cell.classList.toggle('extra-column', Boolean(group && cell.cellIndex && !group.includes(cell.cellIndex)));
+          }
+        }
+        wrap.scrollLeft = 0;
+      };
+      select.addEventListener('change', change);
+      label.append(select);
+      wrap.prepend(label);
+      wrap.classList.add('metrics-ready');
+      change();
+    });
+  }
+  addColumnPickers(document);
+  document.querySelectorAll('#rp-report, #tk-capi, #tk-gconv, #tk-web-report').forEach(root => {
+    new MutationObserver(() => addColumnPickers(root)).observe(root, { childList: true });
+  });
+
   // Reveal on scroll
   const revealables = document.querySelectorAll('.reveal');
   if (!reduce && 'IntersectionObserver' in window) {
