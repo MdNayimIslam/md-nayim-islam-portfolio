@@ -55,7 +55,7 @@
     const image = new Image(416, 234);
     image.alt = '';
     image.loading = 'lazy';
-    image.src = './assets/cinema/' + key + '.webp?v=c63d80b';
+    image.src = './assets/cinema/' + key + '.webp?v=' + (key === 'site' ? '2' : 'c63d80b');
     const caption = document.createElement('span');
     caption.textContent = title;
     button.append(image, caption);
