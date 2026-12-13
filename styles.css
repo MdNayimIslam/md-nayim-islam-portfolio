@@ -935,3 +935,19 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
   #tour-summary { font-size:15px; }
   #tour-kind { font-size:12px; }
 }
+
+#tour-seek { display:grid; gap:10px; min-width:0; }
+#tour-seek label { color:#ffcf92; font:14px var(--mono); }
+#tour-scene { width:100%; min-width:0; font:500 16px var(--sans); padding:12px 6px; color:white; border:1px solid #ffffff50; border-radius:10px; background:#21283c; }
+#tour-explore { width:100%; border:0; padding:12px 8px; color:#121b28; background:#ffd896; font:600 16px var(--sans); cursor:pointer; border-radius:10px; }
+#tour-explore:hover { background:#ffe8bf; }
+.tour-copy { min-width:0; align-content:center; }
+#software-tours, [id^="project-"] { scroll-margin-top:106px; }
+.case-media:has(> img[src*="/tours/"]) {
+  background: radial-gradient(ellipse at 70% 24%,color-mix(in srgb,var(--c),transparent 52%),transparent 75%),#101626;
+}
+.case-media > img[src*="/tours/"] {
+  width:92%; height:auto; inset:50% auto auto 4%; translate:0 -50%;
+  border-radius:12px; box-shadow:0 14px 46px #0006;
+}
+.case-foot .links, .client-card .foot { flex-wrap:wrap; gap:10px 16px; }

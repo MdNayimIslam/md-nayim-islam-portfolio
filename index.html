@@ -16,9 +16,9 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=tours-1">
-  <script defer src="./tours.js?v=1"></script>
-  <script defer src="./cinema.js?v=2"></script>
+  <link rel="stylesheet" href="./styles.css?v=film3">
+  <script defer src="./tours.js?v=3"></script>
+  <script defer src="./cinema.js?v=3"></script>
   <script src="./app.js?v=film-1" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Md Nayim Islam","url":"https://md-nayim-islam-portfolio.vercel.app/","image":"https://md-nayim-islam-portfolio.vercel.app/assets/portrait.jpg","jobTitle":"Digital Operations & Technical Support","email":"mailto:nayimislam0@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rajshahi","addressCountry":"BD"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Bangor University"},{"@type":"CollegeOrUniversity","name":"Varendra University"}],"sameAs":["https://www.linkedin.com/in/md-nayim-islam-data/","https://github.com/MdNayimIslam"],"knowsAbout":["WordPress","Next.js","Google Ads","Meta Ads","TikTok Ads","Data Science","Machine Learning","Video Editing"]}
@@ -58,7 +58,7 @@
           <p class="hero-lead reveal" style="--d:.16s"><strong>Digital Operations &amp; Technical Support</strong></p>
           <p class="hero-summary reveal" style="--d:.18s">I help eight UK brands manage websites, booking systems and campaign reporting. I also build tools for reviewing invoices, managing appointments and analysing data. I hold an MSc in Advanced Data Science with Distinction.</p>
           <div class="actions reveal" style="--d:.24s">
-            <a class="btn primary" href="#software-tours">Software tours <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn primary" href="?tour=reel#software-tours" data-view-tour="reel">Software reel · 2:12 <span class="arrow" aria-hidden="true">↗</span></a>
             <a class="btn reel-btn" href="./assets/trailers/portfolio-showreel.mp4" data-media="video" data-title="Portfolio showreel" data-brand="Md Nayim Islam" data-desc="Selected UK client work, campaign results and creative production in 30 seconds."><span class="play-dot" aria-hidden="true"></span>Client reel · 0:30</a>
             <a class="link internal" href="?filter=all#products">Browse all projects</a>
           </div>
@@ -71,7 +71,7 @@
           <div class="reel-card">
             <video poster="./assets/thumbs/hero-loop.webp" data-src="./assets/trailers/hero-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             <button class="reel-motion" type="button" hidden>Pause preview</button>
-            <a class="reel-tag" href="./assets/trailers/portfolio-showreel.mp4" data-media="video" data-title="Portfolio showreel" data-brand="Md Nayim Islam" data-desc="Selected UK client work, campaign results and creative production in 30 seconds."><span class="play-dot" aria-hidden="true"></span>Watch showreel · 0:30</a>
+            <a class="reel-tag" href="./assets/trailers/portfolio-showreel.mp4" data-media="video" data-title="Portfolio showreel" data-brand="Md Nayim Islam" data-desc="Selected UK client work, campaign results and creative production in 30 seconds."><span class="play-dot" aria-hidden="true"></span>Client reel · 0:30</a>
           </div>
           <div class="float f1"><span class="ico" aria-hidden="true">MSc</span><div><b>Distinction</b><span>Advanced Data Science, Bangor</span></div></div>
           <div class="float f3"><span class="ico" aria-hidden="true">FB</span><div><b>495 form leads</b><span>Facebook Ads · Aug 2026</span></div></div>
@@ -104,12 +104,12 @@
 
     <section class="wrap" id="software-tours" aria-labelledby="tours-title">
       <div class="section-head">
-        <div><p class="eyebrow">22 tours · 65 screens</p><h2 id="tours-title">Software in <em>action.</em></h2></div>
-        <p>Watch a workflow or open a screen to read the details. Each tour identifies the source of the footage and where sample data was used.</p>
+        <div><p class="eyebrow">25 tours · 78 screens</p><h2 id="tours-title">Software in <em>action.</em></h2></div>
+        <p>Start with the two-minute film, then choose a project for a closer look. Each tour identifies its source and any sample data.</p>
       </div>
       <div class="cinema tour-room">
         <div class="tour-toolbar">
-          <select id="tour-menu" aria-label="Choose software" hidden></select>
+          <select id="tour-menu" aria-label="Choose showreel or software tour" hidden></select>
           <div class="cinema-controls" hidden>
             <button type="button" id="tour-prev" aria-label="Previous software tour">←</button>
             <span id="tour-position"></span>
@@ -117,22 +117,27 @@
           </div>
         </div>
         <div class="cinema-main">
-          <video id="tour-player" controls muted playsinline preload="none" width="1440" height="900" poster="./assets/tours/crm/cover.webp" src="./assets/tours/crm/tour.mp4" aria-label="CRM Pro software tour" aria-describedby="tour-summary">
-            <a href="./assets/tours/crm/tour.mp4">Open CRM Pro</a>
+          <video id="tour-player" controls muted playsinline preload="none" width="1440" height="900" poster="./assets/tours/reel/cover.webp" src="./assets/tours/reel/tour.mp4" aria-label="Software in motion · Music only" aria-describedby="tour-summary">
+            <a href="./assets/tours/reel/tour.mp4">Open showreel</a>
           </video>
           <div class="tour-copy">
             <div aria-live="polite" aria-atomic="true">
-              <p id="tour-kind">React interface · Sample data</p>
-              <h3 id="tour-title">CRM Pro</h3>
-              <p id="tour-summary">Follow an enquiry from the overview to the lead pipeline and contact list.</p>
+              <p id="tour-kind">Showreel · 2:12 · Instrumental</p>
+              <h3 id="tour-title">Software in motion</h3>
+              <p id="tour-summary">Explore 41 chapters of software, client websites and research. Jump to a chapter or choose a full tour above.</p>
+            </div>
+            <div id="tour-seek" hidden>
+              <label for="tour-scene">Jump to a chapter</label>
+              <select id="tour-scene"></select>
+              <button type="button" id="tour-explore">Open full tour</button>
             </div>
             <div class="tour-frames" role="group" aria-label="Enlarge a screen" hidden>
-              <a data-media="image" href="./assets/tours/crm/1.webp"><img alt="" width="160" height="100" loading="lazy"><span></span></a>
-              <a data-media="image" href="./assets/tours/crm/2.webp"><img alt="" width="160" height="100" loading="lazy"><span></span></a>
-              <a data-media="image" href="./assets/tours/crm/3.webp"><img alt="" width="160" height="100" loading="lazy"><span></span></a>
-              <a data-media="image" href="./assets/tours/crm/4.webp"><img alt="" width="160" height="100" loading="lazy"><span></span></a>
+              <a data-media="image" href="./assets/tours/black/1.webp"><img alt="" width="160" height="100" loading="lazy"><span></span></a>
+              <a data-media="image" href="./assets/tours/black/2.webp"><img alt="" width="160" height="100" loading="lazy"><span></span></a>
+              <a data-media="image" href="./assets/tours/black/3.webp"><img alt="" width="160" height="100" loading="lazy"><span></span></a>
+              <a data-media="image" href="./assets/tours/black/4.webp"><img alt="" width="160" height="100" loading="lazy"><span></span></a>
             </div>
-            <div class="tour-actions"><a id="tour-project" href="#project-crm">View project →</a><a id="tour-file" href="./assets/tours/crm/tour.mp4" target="_blank" rel="noopener">Open MP4 ↗</a></div>
+            <div class="tour-actions"><a id="tour-project" href="#project-film">View project →</a><a id="tour-file" href="./assets/tours/reel/tour.mp4" target="_blank" rel="noopener">Full-size MP4 ↗</a></div>
           </div>
         </div>
         <div id="tour-strip" role="group" aria-label="Software tours" hidden></div>
@@ -142,8 +147,8 @@
 
     <section class="wrap" id="project-film" aria-labelledby="film-title">
       <div class="section-head">
-        <div><p class="eyebrow">38 chapters · 3 min 48 sec</p><h2 id="film-title">Projects in <em>motion.</em></h2></div>
-        <p>A short overview of my software, research and design work, combining screen captures, report figures and illustrated workflows. <a class="link" href="#software-tours">Browse software tours ↑</a></p>
+        <div><p class="eyebrow">38 chapters · 3 min 48 sec</p><h2 id="film-title">Project <em>archive.</em></h2></div>
+        <p>A closer look at the work behind 38 projects, with screen captures, report figures and illustrated workflows. <a class="link" href="#software-tours">Browse software tours ↑</a></p>
       </div>
       <div class="cinema">
         <div class="cinema-main">
@@ -225,7 +230,7 @@
         <article class="case reveal" style="--c:#7b5cff">
           <div class="case-media">
             <span class="badge">Patient portal</span>
-            <img width="720" height="434" src="./assets/thumbs/cannarelief-720.webp" alt="CannaRelief patient portal sign-in screen" loading="lazy">
+            <img width="1440" height="900" src="./assets/tours/canna/4.webp" alt="CannaRelief eligibility page" loading="lazy">
           </div>
           <div class="case-body">
             <div class="top"><p class="tag">Medical cannabis clinic · UK</p><span class="lock live">Live</span></div>
@@ -239,7 +244,7 @@
               <li>Supported paid campaigns across Google, Meta and TikTok</li>
             </ul>
             <ul class="chips"><li>WordPress</li><li>PHP 8.3</li><li>WooCommerce</li><li>GitHub Actions</li><li>Google · Meta · TikTok Ads</li></ul>
-            <div class="case-foot"><div class="links"><a class="link" href="https://cannarelief.co.uk/" target="_blank" rel="noopener">cannarelief.co.uk</a><a class="link" href="./assets/trailers/cannarelief.mp4" data-media="video" data-title="CannaRelief: website trailer" data-brand="Website trailer">Watch trailer</a></div></div>
+            <div class="case-foot"><div class="links"><a class="link" href="https://cannarelief.co.uk/" target="_blank" rel="noopener">cannarelief.co.uk</a><a class="link" href="./assets/tours/canna/tour.mp4" data-media="video" data-title="CannaRelief: website trailer" data-brand="Website trailer">Watch trailer</a><a class="link internal" href="?tour=canna#software-tours" data-view-tour="canna">Explore 4 views</a></div></div>
           </div>
         </article>
 
@@ -251,7 +256,7 @@
           </a>
           <div class="case-body">
             <div class="top"><p class="tag">Dermatology &amp; aesthetics · Manchester</p><span class="lock live">Live</span></div>
-            <h3>Manchester Dermatology Clinic</h3>
+            <h3 id="project-mdc">Manchester Dermatology Clinic</h3>
             <p class="lede">Treatment campaigns for Hydro Facial, PRP hair restoration and fungal nail, with the video, static ads and landing pages behind them.</p>
             <div class="case-metrics">
               <div><b>US$21.87</b><span>Cost per conversion</span></div>
@@ -271,7 +276,7 @@
         <article class="case reveal" style="--c:#e5484d">
           <div class="case-media">
             <span class="badge">Assessment funnel</span>
-            <img width="720" height="720" src="./assets/thumbs/adhd-art-720.webp" alt="Adult ADHD pre-assessment advertisement" loading="lazy">
+            <img width="1440" height="900" src="./assets/tours/adhd/1.webp" alt="ADHD Diagnosis homepage and booking options" loading="lazy">
           </div>
           <div class="case-body">
             <div class="top"><p class="tag">ADHD assessment &amp; treatment · UK</p><span class="lock live">Live</span></div>
@@ -288,7 +293,7 @@
               <li>Conversion measurement, SEO and performance work, plus webhooks to the booking system</li>
               <li>Supported Meta lead ads and produced an animated explainer and static creative</li>
             </ul>
-            <div class="case-foot"><div class="links"><a class="link" href="https://adhddiagnosis.co.uk/" target="_blank" rel="noopener">adhddiagnosis.co.uk</a><a class="link" href="./assets/trailers/adhddiagnosis.mp4" data-media="video" data-title="ADHD Diagnosis: website trailer" data-brand="Website trailer">Watch trailer</a></div><span class="tag">Since March 2025</span></div>
+            <div class="case-foot"><div class="links"><a class="link" href="https://adhddiagnosis.co.uk/" target="_blank" rel="noopener">adhddiagnosis.co.uk</a><a class="link" href="./assets/tours/adhd/tour.mp4" data-media="video" data-title="ADHD Diagnosis: website trailer" data-brand="Website trailer">Watch trailer</a><a class="link internal" href="?tour=adhd#software-tours" data-view-tour="adhd">Explore 4 views</a></div><span class="tag">Since March 2025</span></div>
           </div>
         </article>
       </div>
@@ -301,7 +306,7 @@
           <p>I helped build a custom WordPress theme and booking integration to bring appointment selection and payment into one workflow.</p>
           <ul class="feat"><li>Stripe or WooCommerce payment</li><li>Automatic sync to Cliniko</li><li>Clinician availability, coupons and reminders</li><li>API and webhooks for other systems</li></ul>
           <ul class="chips"><li>WordPress</li><li>Stripe</li><li>Cliniko</li><li>Ads</li></ul>
-          <div class="foot"><a class="link" href="https://adhdhealth.co.uk/" target="_blank" rel="noopener">adhdhealth.co.uk</a><a class="link" href="./assets/trailers/adhdhealth.mp4" data-media="video" data-title="ADHD Health: website trailer" data-brand="Website trailer">Watch trailer</a></div>
+          <div class="foot"><a class="link" href="https://adhdhealth.co.uk/" target="_blank" rel="noopener">adhdhealth.co.uk</a><a class="link" href="./assets/tours/health/tour.mp4" data-media="video" data-title="ADHD Health: website trailer" data-brand="Website trailer">Watch trailer</a><a class="link internal" href="?tour=health#software-tours" data-view-tour="health">Explore 4 views</a></div>
         </article>
         <article class="product reveal client-card" style="--d:.06s; --c:#2f9d6f">
           <div class="top"><span class="icon" aria-hidden="true">P</span><span class="lock live">Live</span></div>
@@ -315,7 +320,7 @@
         <article class="product reveal client-card" style="--d:.12s; --c:#3d8bff">
           <div class="top"><span class="icon" aria-hidden="true">M</span><span class="lock live">Live</span></div>
           <p class="tag">Men’s health &amp; aesthetics · UK</p>
-          <h3>Male Clinic</h3>
+          <h3 id="project-maleclinic">Male Clinic</h3>
           <p>Website support and paid campaigns for a men’s health clinic: treatment pages for PRP, TRT, laser and IV drips, with consultation booking and flexible payment.</p>
           <ul class="feat"><li>Service and treatment pages</li><li>Consultation booking with Klarna and Clearpay</li><li>Google, Meta and TikTok campaigns</li><li>Campaign creative</li></ul>
           <ul class="chips"><li>WordPress</li><li>Google Ads</li><li>Meta</li><li>TikTok</li></ul>
@@ -328,7 +333,7 @@
         <p class="reveal">Six short videos covering the public websites and my contributions. Offers and pricing shown are from the time each video was made.</p>
       </div>
       <div class="tours">
-        <a class="tour reveal" style="--d:0.00s" href="./assets/trailers/cannarelief.mp4" data-media="video" data-title="CannaRelief: website trailer" data-brand="cannarelief.co.uk" data-desc="A 24-second trailer for cannarelief.co.uk: the offer, the key pages and the work behind them.">
+        <a class="tour reveal" style="--d:0.00s" href="./assets/tours/canna/tour.mp4" data-media="video" data-title="CannaRelief: website trailer" data-brand="cannarelief.co.uk" data-desc="Explore the clinic homepage, compare fees and follow the four steps to the eligibility form.">
           <div class="thumb"><img width="720" height="405" src="./assets/thumbs/trailers-cannarelief-720.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:24</span></div>
           <div class="txt"><div><p class="tag">Medical cannabis clinic</p><h3>CannaRelief</h3></div><span class="go">Watch trailer</span></div>
         </a>
@@ -336,11 +341,11 @@
           <div class="thumb"><img width="720" height="405" src="./assets/thumbs/trailers-mdc-720.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:24</span></div>
           <div class="txt"><div><p class="tag">Dermatology &amp; aesthetics</p><h3>Manchester Dermatology Clinic</h3></div><span class="go">Watch trailer</span></div>
         </a>
-        <a class="tour reveal" style="--d:0.12s" href="./assets/trailers/adhddiagnosis.mp4" data-media="video" data-title="ADHD Diagnosis: website trailer" data-brand="adhddiagnosis.co.uk" data-desc="A 24-second trailer for adhddiagnosis.co.uk: the offer, the key pages and the work behind them.">
+        <a class="tour reveal" style="--d:0.12s" href="./assets/tours/adhd/tour.mp4" data-media="video" data-title="ADHD Diagnosis: website trailer" data-brand="adhddiagnosis.co.uk" data-desc="See how the site presents the assessment journey, compares fees and explains the adult service.">
           <div class="thumb"><img width="720" height="405" src="./assets/thumbs/trailers-adhddiagnosis-720.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:24</span></div>
           <div class="txt"><div><p class="tag">ADHD assessment &amp; treatment</p><h3>ADHD Diagnosis</h3></div><span class="go">Watch trailer</span></div>
         </a>
-        <a class="tour reveal" style="--d:0.00s" href="./assets/trailers/adhdhealth.mp4" data-media="video" data-title="ADHD Health: website trailer" data-brand="adhdhealth.co.uk" data-desc="A 24-second trailer for adhdhealth.co.uk: the offer, the key pages and the work behind them.">
+        <a class="tour reveal" style="--d:0.00s" href="./assets/tours/health/tour.mp4" data-media="video" data-title="ADHD Health: website trailer" data-brand="adhdhealth.co.uk" data-desc="Follow the two routes for adults and children, then see the steps and follow-up options.">
           <div class="thumb"><img width="720" height="405" src="./assets/thumbs/trailers-adhdhealth-720.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">0:24</span></div>
           <div class="txt"><div><p class="tag">Online ADHD clinic</p><h3>ADHD Health</h3></div><span class="go">Watch trailer</span></div>
         </a>
@@ -596,7 +601,7 @@
       </div>
       <div class="project-list" id="project-list">
         <article class="project-card" id="project-ledger" data-topics="featured data web">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/ledger/tour.mp4" data-media="video" data-title="LedgerLens" data-brand="Local app · Sample invoices" data-desc="Load three documents, then compare invoice INV-1048 with its extracted fields."><img src="./assets/tours/ledger/cover.webp" loading="lazy" width="960" height="600" alt="Watch LedgerLens · Local app · Sample invoices"><span aria-hidden="true">▶ 0:16</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/ledger/tour.mp4" data-media="video" data-title="LedgerLens" data-brand="Local app · Sample invoices" data-desc="Load three documents, then compare invoice INV-1048 with its extracted fields."><img src="./assets/tours/ledger/cover.webp" loading="lazy" width="960" height="600" alt="Watch LedgerLens · Local app · Sample invoices"><span aria-hidden="true">▶ 0:17</span></a>
           <p class="tag">Document intelligence · React &amp; Node.js</p>
           <h3>LedgerLens</h3>
           <p>I built a tool that flags invoice discrepancies and records corrections. In a 14-file synthetic benchmark, it matched all 112 expected fields and rejected one damaged PDF.</p>
@@ -605,7 +610,7 @@
           <div class="tour-links"><a class="link" data-media="video" data-title="LedgerLens walkthrough" data-brand="Invoice review · 1 min" href="./assets/projects/ledgerlens.mp4">Full walkthrough</a> <a class="link internal" href="?tour=ledger#software-tours" data-view-tour="ledger">Explore 3 views</a></div>
         </article>
         <article class="project-card" id="project-blue" data-topics="featured apps data">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/blue/tour.mp4" data-media="video" data-title="Blue Eye" data-brand="Archived emulator screens" data-desc="Four original screens from the project presentation show the menu, image input, voice control and chatbot."><img src="./assets/tours/blue/cover.webp" loading="lazy" width="960" height="600" alt="Watch Blue Eye · Archived emulator screens"><span aria-hidden="true">▶ 0:16</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/blue/tour.mp4" data-media="video" data-title="Blue Eye" data-brand="Archived emulator screens" data-desc="Four original screens from the project presentation show the menu, image input, voice control and chatbot."><img src="./assets/tours/blue/cover.webp" loading="lazy" width="960" height="600" alt="Watch Blue Eye · Archived emulator screens"><span aria-hidden="true">▶ 0:17</span></a>
           <p class="tag">Flutter · TensorFlow Lite · Dialogflow</p>
           <h3>Blue Eye</h3>
           <p>For my eighth-semester project, I connected a Flutter interface to camera, image and audio inputs. I built a chat screen that sends questions to Dialogflow and displays the replies.</p>
@@ -614,7 +619,7 @@
           <div class="tour-links"><a class="link internal" href="?tour=blue#software-tours" data-view-tour="blue">Explore 4 views</a></div>
         </article>
         <article class="project-card" id="project-hotel" data-topics="featured web">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/hotel/tour.mp4" data-media="video" data-title="NHotel" data-brand="PHP home page · Sample rooms" data-desc="Select arrival and departure dates and browse the room cards on the hotel homepage."><img src="./assets/tours/hotel/cover.webp" loading="lazy" width="960" height="600" alt="Watch NHotel · PHP home page · Sample rooms"><span aria-hidden="true">▶ 0:13</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/hotel/tour.mp4" data-media="video" data-title="NHotel" data-brand="PHP home page · Sample rooms" data-desc="Select arrival and departure dates and browse the room cards on the hotel homepage."><img src="./assets/tours/hotel/cover.webp" loading="lazy" width="960" height="600" alt="Watch NHotel · PHP home page · Sample rooms"><span aria-hidden="true">▶ 0:14</span></a>
           <p class="tag">BSc project · PHP &amp; MySQL</p>
           <h3>Hotel booking website</h3>
           <p>I built the search and reservation flow with JavaScript and AJAX. Guests filter rooms by dates and occupancy. Staff manage availability and booking records.</p>
@@ -623,7 +628,7 @@
           <div class="tour-links"><a class="link" data-media="image" data-title="Original homepage" href="./assets/projects/hotel-home.jpg">Original homepage</a> <a class="link internal" href="?tour=hotel#software-tours" data-view-tour="hotel">Explore 3 views</a></div>
         </article>
         <article class="project-card" id="project-delta" data-topics="featured data web">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/delta/tour.mp4" data-media="video" data-title="Delta" data-brand="Local web app" data-desc="Start at the learning map, explore the lab catalogue and open the model reference."><img src="./assets/tours/delta/cover.webp" loading="lazy" width="960" height="600" alt="Watch Delta · Local web app"><span aria-hidden="true">▶ 0:11</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/delta/tour.mp4" data-media="video" data-title="Delta" data-brand="Local web app" data-desc="Start at the learning map, explore the lab catalogue and open the model reference."><img src="./assets/tours/delta/cover.webp" loading="lazy" width="960" height="600" alt="Watch Delta · Local web app"><span aria-hidden="true">▶ 0:12</span></a>
           <p class="tag">Interactive study tool · JavaScript</p>
           <h3>Delta · ML revision atlas</h3>
           <p>I organised 42 chapters into six modules, with 29 model profiles and eight interactive labs. Readers can explore a topic map, adjust model parameters and practise with flashcards.</p>
@@ -638,7 +643,7 @@
           <div class="foot"><a class="link" href="https://github.com/MdNayimIslam/mental-health-quarantine-ml">Original analysis</a> <a href="./assets/projects/held-out-results.csv" class="link" download>New results (CSV)</a> <a class="link" href="https://github.com/MdNayimIslam/mental-health-quarantine-ml/blob/main/mental_health_quarantine_ml.ipynb">Notebook</a></div>
         </article>
         <article class="project-card" id="project-portal" data-topics="featured web">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/intake/tour.mp4" data-media="video" data-title="CannaRelief Portal" data-brand="Local front end · Sample profile" data-desc="See the profile checklist and inspect the document and address forms in two separate sample states. No records were submitted."><img src="./assets/tours/intake/cover.webp" loading="lazy" width="960" height="600" alt="Watch CannaRelief Portal · Local front end · Sample profile"><span aria-hidden="true">▶ 0:12</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/intake/tour.mp4" data-media="video" data-title="CannaRelief Portal" data-brand="Local front end · Sample profile" data-desc="See the profile checklist and inspect the document and address forms in two separate sample states. No records were submitted."><img src="./assets/tours/intake/cover.webp" loading="lazy" width="960" height="600" alt="Watch CannaRelief Portal · Local front end · Sample profile"><span aria-hidden="true">▶ 0:13</span></a>
           <p class="tag">WordPress · PHP</p>
           <h3>Role-based clinic portal</h3>
           <p>I built separate patient, clinician and administrator dashboards with appointment and document workflows. Users enter through a common sign-in page and see the tools for their role.</p>
@@ -696,7 +701,7 @@
           <div class="foot"><a class="link" href="https://github.com/MdNayimIslam/healthy_life/tree/master/lib">Browse app code</a></div>
         </article>
         <article class="project-card" id="project-clinic" data-topics="web">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/clinic/tour.mp4" data-media="video" data-title="ClinicFlow" data-brand="Local front end · Sample records" data-desc="Open the patient directory from the team overview and start a new record. No patient information was used."><img src="./assets/tours/clinic/cover.webp" loading="lazy" width="960" height="600" alt="Watch ClinicFlow · Local front end · Sample records"><span aria-hidden="true">▶ 0:11</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/clinic/tour.mp4" data-media="video" data-title="ClinicFlow" data-brand="Local front end · Sample records" data-desc="Open the patient directory from the team overview and start a new record. No patient information was used."><img src="./assets/tours/clinic/cover.webp" loading="lazy" width="960" height="600" alt="Watch ClinicFlow · Local front end · Sample records"><span aria-hidden="true">▶ 0:12</span></a>
           <p class="tag">Clinic operations · WordPress</p>
           <h3>ClinicFlow Manager</h3>
           <p>I built appointment filters, status changes and scheduling alongside forms and invoicing. The project includes a WordPress plugin and the foundations of a standalone application.</p>
@@ -704,7 +709,7 @@
           <div class="tour-links"><a class="link internal" data-watch="clinic" href="#film">Watch chapter</a> <a class="link internal" href="?tour=clinic#software-tours" data-view-tour="clinic">Explore 3 views</a></div>
         </article>
         <article class="project-card" id="project-portalos" data-topics="web">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/portalos/tour.mp4" data-media="video" data-title="Portal OS" data-brand="React dashboard · Sample data" data-desc="Review the appointment list and open the controls for rearranging the dashboard."><img src="./assets/tours/portalos/cover.webp" loading="lazy" width="960" height="600" alt="Watch Portal OS · React dashboard · Sample data"><span aria-hidden="true">▶ 0:13</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/portalos/tour.mp4" data-media="video" data-title="Portal OS" data-brand="React dashboard · Sample data" data-desc="Review the appointment list and open the controls for rearranging the dashboard."><img src="./assets/tours/portalos/cover.webp" loading="lazy" width="960" height="600" alt="Watch Portal OS · React dashboard · Sample data"><span aria-hidden="true">▶ 0:14</span></a>
           <p class="tag">Clinic software</p>
           <h3>Portal OS</h3>
           <p>A multi-tenant SaaS platform for clinics: bookings, invoices, forms, messaging and subscriptions, with each clinic’s data kept apart.</p>
@@ -713,7 +718,7 @@
           <div class="tour-links"><a class="link internal" data-watch="portalos" href="#film">Watch chapter</a> <a class="link internal" href="?tour=portalos#software-tours" data-view-tour="portalos">Explore 3 views</a></div>
         </article>
         <article class="project-card" id="project-crm" data-topics="web data">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/crm/tour.mp4" data-media="video" data-title="CRM Pro" data-brand="React interface · Sample data" data-desc="Follow an enquiry from the overview to the lead pipeline and contact list."><img src="./assets/tours/crm/cover.webp" loading="lazy" width="960" height="600" alt="Watch CRM Pro · React interface · Sample data"><span aria-hidden="true">▶ 0:16</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/crm/tour.mp4" data-media="video" data-title="CRM Pro" data-brand="React interface · Sample data" data-desc="Follow an enquiry from the overview to the lead pipeline and contact list."><img src="./assets/tours/crm/cover.webp" loading="lazy" width="960" height="600" alt="Watch CRM Pro · React interface · Sample data"><span aria-hidden="true">▶ 0:17</span></a>
           <p class="tag">Customer operations</p>
           <h3>CRM Pro</h3>
           <p>I built a CRM for leads, conversations, appointments and ad attribution. Its hosted workspace uses simulated channel connections.</p>
@@ -722,7 +727,7 @@
           <div class="tour-links"><a class="link internal" data-watch="crm" href="#film">Watch chapter</a> <a class="link internal" href="?tour=crm#software-tours" data-view-tour="crm">Explore 4 views</a></div>
         </article>
         <article class="project-card" id="project-split" data-topics="web">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/split/tour.mp4" data-media="video" data-title="Split Pay" data-brand="Local pages · Example schedule" data-desc="Compare the instalments for a £600 purchase and see how the payment process works."><img src="./assets/tours/split/cover.webp" loading="lazy" width="960" height="600" alt="Watch Split Pay · Local pages · Example schedule"><span aria-hidden="true">▶ 0:16</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/split/tour.mp4" data-media="video" data-title="Split Pay" data-brand="Local pages · Example schedule" data-desc="Compare the instalments for a £600 purchase and see how the payment process works."><img src="./assets/tours/split/cover.webp" loading="lazy" width="960" height="600" alt="Watch Split Pay · Local pages · Example schedule"><span aria-hidden="true">▶ 0:17</span></a>
           <p class="tag">Payment workflows</p>
           <h3>Split Pay</h3>
           <p>Payment plans for UK healthcare: eligibility and affordability checks, customer accounts, a partner portal and admin tools.</p>
@@ -731,7 +736,7 @@
           <div class="tour-links"><a class="link internal" data-watch="split" href="#film">Watch chapter</a> <a class="link internal" href="?tour=split#software-tours" data-view-tour="split">Explore 4 views</a></div>
         </article>
         <article class="project-card" id="project-store" data-topics="web apps">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/store/tour.mp4" data-media="video" data-title="Janmaya Desktop" data-brand="Local desktop pages" data-desc="Inspect the store address form and the offline recovery screen as separate desktop views."><img src="./assets/tours/store/cover.webp" loading="lazy" width="960" height="600" alt="Watch Janmaya Desktop · Local desktop pages"><span aria-hidden="true">▶ 0:10</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/store/tour.mp4" data-media="video" data-title="Janmaya Desktop" data-brand="Local desktop pages" data-desc="Inspect the store address form and the offline recovery screen as separate desktop views."><img src="./assets/tours/store/cover.webp" loading="lazy" width="960" height="600" alt="Watch Janmaya Desktop · Local desktop pages"><span aria-hidden="true">▶ 0:11</span></a>
           <p class="tag">E-commerce</p>
           <h3>Commerce Platform</h3>
           <p>A bilingual e-commerce project for the Bangladesh market, covering a storefront, inventory and order management.</p>
@@ -750,15 +755,16 @@
           <div class="tour-links"><a class="link internal" data-watch="pilot" href="#film">Watch chapter</a> <a class="link internal" href="?tour=pilot#software-tours" data-view-tour="pilot">Explore 3 views</a></div>
         </article>
         <article class="project-card" id="project-black" data-topics="apps">
-          <a class="project-shot film-image" href="#film" data-watch="black"><img src="./assets/cinema/black.webp" loading="lazy" width="416" height="234" alt="Watch the Blackhold chapter"><span aria-hidden="true">▶  0:06</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/black/tour.mp4" data-media="video" data-title="Blackhold" data-brand="Vercel · Public interface" data-desc="See how the same workspace adapts from a wide desktop to a tablet and a phone. The views show the empty console."><img src="./assets/tours/black/cover.webp" loading="lazy" width="960" height="600" alt="Watch Blackhold on desktop, tablet and mobile"><span aria-hidden="true">▶ 0:24</span></a>
           <p class="tag">Defensive security</p>
           <h3>Blackhold</h3>
           <p>An offline-first workspace for defensive security assessment of code, apps and websites the owner is authorised to check.</p>
           <ul class="feat"><li>Read-only checks in an isolated parser process</li><li>Two-step sign-in and role-based access</li></ul>
           <ul class="chips"><li>Python</li><li>TypeScript</li><li>Supabase</li></ul>
+          <div class="tour-links"><a class="link internal" href="?tour=black#software-tours" data-view-tour="black">Explore 4 views</a> <a class="link internal" data-watch="black" href="#film">Watch chapter</a></div>
         </article>
         <article class="project-card" id="project-plab" data-topics="web">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/plab/tour.mp4" data-media="video" data-title="PLAB Academy" data-brand="Local web page" data-desc="Browse the homepage and compare the course options for PLAB preparation and practical training."><img src="./assets/tours/plab/cover.webp" loading="lazy" width="960" height="600" alt="Watch PLAB Academy · Local web page"><span aria-hidden="true">▶ 0:15</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/plab/tour.mp4" data-media="video" data-title="PLAB Academy" data-brand="Local web page" data-desc="Browse the homepage and compare the course options for PLAB preparation and practical training."><img src="./assets/tours/plab/cover.webp" loading="lazy" width="960" height="600" alt="Watch PLAB Academy · Local web page"><span aria-hidden="true">▶ 0:16</span></a>
           <p class="tag">Learning platform</p>
           <h3>PLAB Academy</h3>
           <p>A learning platform front end for PLAB and resuscitation courses, with dashboard, calendar, cart and messaging.</p>
@@ -766,7 +772,7 @@
           <div class="tour-links"><a class="link internal" data-watch="plab" href="#film">Watch chapter</a> <a class="link internal" href="?tour=plab#software-tours" data-view-tour="plab">Explore 3 views</a></div>
         </article>
         <article class="project-card" id="project-od" data-topics="web">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/od/tour.mp4" data-media="video" data-title="Online Dermatologist" data-brand="Local PHP template" data-desc="Explore the consultation pricing template, from package comparison to the billing support links."><img src="./assets/tours/od/cover.webp" loading="lazy" width="960" height="600" alt="Watch Online Dermatologist · Local PHP template"><span aria-hidden="true">▶ 0:14</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/od/tour.mp4" data-media="video" data-title="Online Dermatologist" data-brand="Local PHP template" data-desc="Explore the consultation pricing template, from package comparison to the billing support links."><img src="./assets/tours/od/cover.webp" loading="lazy" width="960" height="600" alt="Watch Online Dermatologist · Local PHP template"><span aria-hidden="true">▶ 0:15</span></a>
           <p class="tag">Healthcare website</p>
           <h3>Online Dermatologist</h3>
           <p>I worked on a WordPress theme for booking, pricing and condition pages, alongside portal workflows for appointments and follow-up emails.</p>
@@ -774,7 +780,7 @@
           <div class="tour-links"><a class="link internal" data-watch="od" href="#film">Watch chapter</a> <a class="link internal" href="?tour=od#software-tours" data-view-tour="od">Explore 3 views</a></div>
         </article>
         <article class="project-card" id="project-grocery" data-topics="web">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/grocery/tour.mp4" data-media="video" data-title="Groco" data-brand="PHP pages · Sample basket" data-desc="Browse the product grid, inspect a three-item basket and open the checkout form."><img src="./assets/tours/grocery/cover.webp" loading="lazy" width="960" height="600" alt="Watch Groco · PHP pages · Sample basket"><span aria-hidden="true">▶ 0:10</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/grocery/tour.mp4" data-media="video" data-title="Groco" data-brand="PHP pages · Sample basket" data-desc="Browse the product grid, inspect a three-item basket and open the checkout form."><img src="./assets/tours/grocery/cover.webp" loading="lazy" width="960" height="600" alt="Watch Groco · PHP pages · Sample basket"><span aria-hidden="true">▶ 0:11</span></a>
           <p class="tag">PHP · MySQL</p>
           <h3>Grocery storefront</h3>
           <p>Product listings lead into a shopping cart and checkout. I added an administration dashboard for orders, products and customers.</p>
@@ -782,7 +788,7 @@
           <div class="tour-links"><a class="link internal" data-watch="grocery" href="#film">Watch chapter</a> <a class="link internal" href="?tour=grocery#software-tours" data-view-tour="grocery">Explore 3 views</a></div>
         </article>
         <article class="project-card" id="project-market" data-topics="data">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/market/tour.mp4" data-media="video" data-title="Market dashboard" data-brand="Streamlit views · Simulated data" data-desc="Read three local views of the dashboard using simulated records. The trading service was disconnected."><img src="./assets/tours/market/cover.webp" loading="lazy" width="960" height="600" alt="Watch Market dashboard · Streamlit views · Simulated data"><span aria-hidden="true">▶ 0:13</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/market/tour.mp4" data-media="video" data-title="Market dashboard" data-brand="Streamlit views · Simulated data" data-desc="Read three local views of the dashboard using simulated records. The trading service was disconnected."><img src="./assets/tours/market/cover.webp" loading="lazy" width="960" height="600" alt="Watch Market dashboard · Streamlit views · Simulated data"><span aria-hidden="true">▶ 0:14</span></a>
           <p class="tag">Python · Streamlit</p>
           <h3>Market dashboards</h3>
           <p>Two versions of a dashboard share a backtesting engine and paper-trading logic. I explored different layouts for reviewing signals and comparing strategies.</p>
@@ -797,7 +803,7 @@
           <div class="foot"><a class="link" href="https://github.com/MdNayimIslam/Friend-AI">Code</a></div>
         </article>
         <article class="project-card" id="project-calc" data-topics="apps">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/calc/tour.mp4" data-media="video" data-title="Calculator" data-brand="Original Java app" data-desc="See the calculator handle 84 divided by 7, from the first button presses to the result."><img src="./assets/tours/calc/cover.webp" loading="lazy" width="960" height="600" alt="Watch Calculator · Original Java app"><span aria-hidden="true">▶ 0:13</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/calc/tour.mp4" data-media="video" data-title="Calculator" data-brand="Original Java app" data-desc="See the calculator handle 84 divided by 7, from the first button presses to the result."><img src="./assets/tours/calc/cover.webp" loading="lazy" width="960" height="600" alt="Watch Calculator · Original Java app"><span aria-hidden="true">▶ 0:14</span></a>
           <p class="tag">Java · Swing</p>
           <h3>Desktop calculator</h3>
           <p>I built a calculator with button-driven input, arithmetic operations and controls to enable or disable the keypad.</p>
@@ -812,7 +818,7 @@
           <div class="foot"><a class="link" href="https://github.com/MdNayimIslam/NinjaGameUnity2D/tree/main/Assets/Coding">Code</a></div>
         </article>
         <article class="project-card" id="project-music" data-topics="web apps">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/music/tour.mp4" data-media="video" data-title="Music player" data-brand="Local UI · Silent recording" data-desc="Watch the selected title change twice with the next-track control. This interface study uses the original project artwork."><img src="./assets/tours/music/cover.webp" loading="lazy" width="960" height="600" alt="Watch Music player · Local UI · Silent recording"><span aria-hidden="true">▶ 0:14</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/music/tour.mp4" data-media="video" data-title="Music player" data-brand="Local UI · Silent recording" data-desc="Watch the selected title change twice with the next-track control. This interface study uses the original project artwork."><img src="./assets/tours/music/cover.webp" loading="lazy" width="960" height="600" alt="Watch Music player · Local UI · Silent recording"><span aria-hidden="true">▶ 0:15</span></a>
           <p class="tag">JavaScript · Audio</p>
           <h3>Music player</h3>
           <p>I used browser audio events to keep playback, progress, track selection and the song title in sync.</p>
@@ -827,7 +833,7 @@
           <div class="foot"><a class="link" href="https://github.com/MdNayimIslam/Computer-Graphics-OpenGL/blob/main/main.cpp">Source</a></div>
         </article>
         <article class="project-card" id="project-lcs" data-topics="code">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/lcs/tour.mp4" data-media="video" data-title="Sequences &amp; sorting" data-brand="C++ · Terminal output" data-desc="The common subsequence has length four. The sorting program then groups ten entries into zeros, ones and twos."><img src="./assets/tours/lcs/cover.webp" loading="lazy" width="960" height="600" alt="Watch Sequences &amp; sorting · C++ · Terminal output"><span aria-hidden="true">▶ 0:09</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/lcs/tour.mp4" data-media="video" data-title="Sequences &amp; sorting" data-brand="C++ · Terminal output" data-desc="The common subsequence has length four. The sorting program then groups ten entries into zeros, ones and twos."><img src="./assets/tours/lcs/cover.webp" loading="lazy" width="960" height="600" alt="Watch Sequences &amp; sorting · C++ · Terminal output"><span aria-hidden="true">▶ 0:10</span></a>
           <p class="tag">C++ · Dynamic programming</p>
           <h3>Algorithms and sorting</h3>
           <p>I implemented graph traversal, shortest paths, dynamic programming and sorting algorithms. My longest common subsequence program reconstructs a matching sequence from its table.</p>
@@ -836,7 +842,7 @@
           <div class="tour-links"><a class="link internal" data-watch="lcs" href="#film">Watch chapter</a> <a class="link internal" href="?tour=lcs#software-tours" data-view-tour="lcs">Explore 2 views</a></div>
         </article>
         <article class="project-card" id="project-roots" data-topics="code">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/roots/tour.mp4" data-media="video" data-title="Numerical methods" data-brand="C++ · Terminal output" data-desc="Read all three Newton iterations, then follow a Fibonacci program through twelve terms."><img src="./assets/tours/roots/cover.webp" loading="lazy" width="960" height="600" alt="Watch Numerical methods · C++ · Terminal output"><span aria-hidden="true">▶ 0:09</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/roots/tour.mp4" data-media="video" data-title="Numerical methods" data-brand="C++ · Terminal output" data-desc="Read all three Newton iterations, then follow a Fibonacci program through twelve terms."><img src="./assets/tours/roots/cover.webp" loading="lazy" width="960" height="600" alt="Watch Numerical methods · C++ · Terminal output"><span aria-hidden="true">▶ 0:10</span></a>
           <p class="tag">Applied mathematics · C++</p>
           <h3>Numerical methods</h3>
           <p>I wrote programs for bisection, Newton–Raphson root finding, interpolation and least-squares fitting.</p>
@@ -844,7 +850,7 @@
           <div class="tour-links"><a class="link internal" data-watch="roots" href="#film">Watch chapter</a> <a class="link internal" href="?tour=roots#software-tours" data-view-tour="roots">Explore 2 views</a></div>
         </article>
         <article class="project-card" id="project-cpu" data-topics="code">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/cpu/tour.mp4" data-media="video" data-title="CPU scheduling" data-brand="C · Terminal output" data-desc="Compare the waiting times for two sets of processes under first-come, first-served scheduling."><img src="./assets/tours/cpu/cover.webp" loading="lazy" width="960" height="600" alt="Watch CPU scheduling · C · Terminal output"><span aria-hidden="true">▶ 0:09</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/cpu/tour.mp4" data-media="video" data-title="CPU scheduling" data-brand="C · Terminal output" data-desc="Compare the waiting times for two sets of processes under first-come, first-served scheduling."><img src="./assets/tours/cpu/cover.webp" loading="lazy" width="960" height="600" alt="Watch CPU scheduling · C · Terminal output"><span aria-hidden="true">▶ 0:10</span></a>
           <p class="tag">C · Assembly</p>
           <h3>Systems programming</h3>
           <p>My coursework covered process creation, CPU scheduling, arithmetic and character conversion.</p>
@@ -852,7 +858,7 @@
           <div class="tour-links"><a class="link internal" data-watch="cpu" href="#film">Watch chapter</a> <a class="link internal" href="?tour=cpu#software-tours" data-view-tour="cpu">Explore 2 views</a></div>
         </article>
         <article class="project-card" id="project-pattern" data-topics="code">
-          <a class="project-shot film-image tour-cover" href="./assets/tours/pattern/tour.mp4" data-media="video" data-title="Programming challenges" data-brand="C++ · Terminal output" data-desc="Three program runs show a butterfly pattern, the Watermelon decision and a sequence sorted before printing its original order."><img src="./assets/tours/pattern/cover.webp" loading="lazy" width="960" height="600" alt="Watch Programming challenges · C++ · Terminal output"><span aria-hidden="true">▶ 0:13</span></a>
+          <a class="project-shot film-image tour-cover" href="./assets/tours/pattern/tour.mp4" data-media="video" data-title="Programming challenges" data-brand="C++ · Terminal output" data-desc="Three program runs show a butterfly pattern, the Watermelon decision and a sequence sorted before printing its original order."><img src="./assets/tours/pattern/cover.webp" loading="lazy" width="960" height="600" alt="Watch Programming challenges · C++ · Terminal output"><span aria-hidden="true">▶ 0:14</span></a>
           <p class="tag">C++ · Practice</p>
           <h3>Programming challenges</h3>
           <p>My archive includes 117 beecrowd source files, pattern exercises and a Codeforces solution for deciding whether a weight can be split into two positive even parts.</p>

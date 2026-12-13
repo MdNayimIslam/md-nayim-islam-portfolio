@@ -5,7 +5,7 @@
     ["delta", "Delta", "Local app", "I opened the learning map and switched to the eight interactive labs. The atlas covers 42 chapters across six modules."],
     ["blue", "Blue Eye", "Project report", "The original emulator screens show the menu and chat. A separate local check with a blank input returned three image model outputs. It only checks that inference runs."],
     ["split", "Split Pay", "Local calculation", "I split £100 across three months. February ends on the 28th and the schedule returns to the 31st in March."],
-    ["canna", "CannaRelief", "Local site", "I opened the standalone clinic site and checked how the portal converts a UK phone number to local format using a fictional number."],
+    ["canna", "CannaRelief", "Public site · Desktop and mobile", "Explore the clinic homepage, compare fees and follow the four steps to the eligibility form."],
     ["models", "Six classifiers", "Local reanalysis", "I found 82 row IDs in both sets. I kept identical feature rows together and oversampled only within training. Balanced accuracy ranged from 46.6% to 50.9% on one holdout."],
     ["store", "Janmaya", "Project film + local calculation", "These are frames from the ordering film. I ran the mobile formatting code with 12,345,675 poisha and checked both English and Bangla digits."],
     ["hotel", "Room booking", "Archive + local PHP", "The original screens show the booking flow. I ran the validation branch with arrival and departure both on 10 February 2027. It rejected the dates before querying availability."],
@@ -15,8 +15,8 @@
     ["portalos", "Portal OS", "Local calculation", "With 15 of 30 days left, the original billing function returned a 1,000-unit credit and a 2,500-unit charge. All figures are in minor currency units."],
     ["crm", "CRM Pro", "Local calculation", "I checked the business-hours function at four points. With a 09:00 to 17:00 shift it includes opening time and excludes closing time."],
     ["edu", "UK University Education", "Work process", "I handled intake messages on email, WhatsApp and Facebook, checked CRM records, investigated communication issues and documented next steps."],
-    ["adhd", "ADHD Diagnosis", "Local PHP template", "I rendered the pricing component with local URL helpers. Separate cards organise services and route visitors to the relevant booking pages."],
-    ["health", "ADHD Health", "Local PHP function", "I read the two question sets from the WordPress component. The adult and child versions each returned 11 core items."],
+    ["adhd", "ADHD Diagnosis", "Public site · Desktop and mobile", "See how the site presents the assessment journey, compares fees and explains the adult service."],
+    ["health", "ADHD Health", "Public site · Desktop and mobile", "Follow the two routes for adults and children, then see the steps and follow-up options."],
     ["od", "Online Dermatologist", "Local PHP functions", "I ran three inputs through the theme’s invoice rule and inspected appointment labels in the companion plugin. Paid and refunded both returned true."],
     ["plab", "PLAB Academy", "Interface overview", "I opened the course front end locally and traced the main navigation. This is a map of the learning flow."],
     ["grocery", "Grocery storefront", "Template detail", "I rendered the category section with its original product imagery. The diagram groups the four browsing options without connecting to a customer database."],
@@ -27,7 +27,7 @@
     ["excel", "Campaign reporting", "Workbook structure", "I built an Excel reporting exercise using synthetic data. The diagram shows the measures I used across Google, Meta and TikTok."],
     ["market", "Market dashboards", "Local calculation", "I passed the same five synthetic values through both Python versions. Both measured a fall from 105 to 98 and a final value of 101."],
     ["pilot", "TradePilot AI", "Local calculation", "I passed a three-loss streak to the risk module with its limit set to three. It paused compounding and reserved the five sample units. No order was placed."],
-    ["black", "Blackhold", "Architecture overview", "My design separates local input, read-only review and the resulting report. This is a workflow diagram of the defensive workspace."],
+    ["black", "Blackhold", "Vercel · Public interface", "See how the same workspace adapts from a wide desktop to a tablet and a phone. The views show the empty console."],
     ["fitness", "Healthy Life", "Code walkthrough", "The Flutter source lists three difficulty levels. Each leads into the workout flow with an embedded video player."],
     ["friend", "Friend AI", "Local function", "I captured the afternoon branch of the Python greeting function with a text output in place of the speech engine. No microphone was used."],
     ["calc", "Desktop calculator", "Local Java method", "I compiled the Swing project and ran its arithmetic method with 17 and 5. Integer division returns 3 and the remainder is 2."],
@@ -81,7 +81,7 @@
     detail.href = '#project-' + key;
     const tour = root.querySelector('#film-tour');
     const entry = document.querySelector('#project-' + key + ' [data-view-tour]');
-    const tourKey = key === 'canna' ? 'canna' : entry?.dataset.viewTour;
+    const tourKey = ['canna', 'health', 'adhd'].includes(key) ? key : entry?.dataset.viewTour;
     tour.hidden = !tourKey;
     if (tourKey) {
       tour.dataset.viewTour = tourKey;
