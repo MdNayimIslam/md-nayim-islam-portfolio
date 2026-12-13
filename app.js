@@ -143,7 +143,9 @@
     filters.hidden = false;
     if (projectTools) projectTools.hidden = false;
     const requested = new URLSearchParams(location.search).get('filter') || location.hash.slice(1);
-    const initial = buttons.find((button) => button.dataset.filter === requested) || buttons[0];
+    const linkedProject = projectTools && document.getElementById(location.hash.slice(1));
+    const value = linkedProject?.classList?.contains('project-card') ? 'all' : requested;
+    const initial = buttons.find((button) => button.dataset.filter === value) || buttons[0];
     selectFilter(initial.dataset.filter);
     buttons.forEach((button) => {
       button.addEventListener('click', () => selectFilter(button.dataset.filter, true));
