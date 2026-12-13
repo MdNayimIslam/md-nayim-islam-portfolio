@@ -16,7 +16,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=simple-1">
+  <link rel="stylesheet" href="./styles.css?v=polish-1">
   <script defer src="./tours.js?v=4"></script>
   <script src="./app.js?v=simple-1" defer></script>
   <script type="application/ld+json">
@@ -49,7 +49,7 @@
       <div class="aura" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="status reveal"><i aria-hidden="true"></i> Open to on-site, hybrid and remote roles</p>
+          <p class="status reveal"><i aria-hidden="true"></i> Based in Bangladesh · Open to on-site, hybrid and remote roles</p>
           <h1 id="hero-title" class="hero-title">
             <span class="hero-line"><span>Hi, I’m Nayim.</span> <img class="hero-face" src="./assets/thumbs/portrait-160.webp" alt="" width="160" height="175"></span>
             <span class="hero-line">I build <em>tools</em></span>
@@ -288,14 +288,53 @@
       <div class="wrap">
         <div class="section-head">
           <div><p class="eyebrow reveal">Paid media &amp; creative</p><h2 id="results-title" class="reveal">Paid campaign <em>results.</em></h2></div>
-          <div>
-            <p>A full-year plan for conversions and form leads, followed by dated results from selected campaigns.</p>
-            <nav class="campaign-nav" aria-label="Campaign reports">
-              <a class="link internal" href="#campaign-targets">12-month targets</a>
-              <a class="link internal" href="#google-results">Google Ads results</a>
-              <a class="link internal" href="#facebook-results">Facebook Ads results</a>
-            </nav>
-          </div>
+          <p>Dated results from selected Google Ads and Facebook Ads campaigns, followed by my 12-month plan for conversions and form leads.</p>
+        </div>
+
+
+        <div class="campaign-platforms">
+          <section class="campaign-report" id="google-results" aria-labelledby="campaign-report-title">
+            <div class="report-heading">
+              <h3 id="campaign-report-title">Google Ads campaign results</h3>
+            </div>
+            <div class="campaign-kpi-caption campaign-kpi-caption-links">
+              <p>Manchester Dermatology Clinic account · September 2026</p>
+              <a class="link" href="./assets/campaign-highlights.pdf" target="_blank" rel="noopener">Campaign highlights (PDF)</a>
+            </div>
+            <dl class="outcome-kpis">
+              <div><dt>Tracked conversions across the account</dt><dd>30</dd></div>
+              <div><dt>Account cost per conversion</dt><dd>US$61.45</dd></div>
+            </dl>
+            <table class="campaign-summary" aria-label="Verified Google Ads cost per conversion">
+              <thead><tr><th scope="col">Reporting scope</th><th scope="col">Cost per conversion</th><th scope="col">Reported change</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Manchester Dermatology Clinic<small>Account summary</small></th><td>US$61.45</td><td>−25%</td></tr>
+                <tr><th scope="row">Hydro Facial<small>Campaign summary</small></th><td>US$21.87</td><td>−60%</td></tr>
+              </tbody>
+            </table>
+            <p class="platform-src">Google Ads September 2026 summary, issued 5 October 2026. Conversions are platform-tracked actions.</p>
+          </section>
+          <section class="campaign-report" id="facebook-results" aria-labelledby="facebook-results-title">
+            <div class="report-heading">
+              <h3 id="facebook-results-title">Facebook Ads campaign results</h3>
+            </div>
+            <p class="campaign-kpi-caption">Adult ADHD Form Lead · August–November 2026</p>
+            <dl class="outcome-kpis">
+              <div><dt>Form leads</dt><dd>1,011</dd></div>
+              <div><dt>Average cost per lead</dt><dd>£1.78</dd></div>
+            </dl>
+            <p class="campaign-note">August delivered 495 form leads at £1.28 each, the lowest monthly cost per lead in this period.</p>
+            <table class="campaign-summary" aria-label="Monthly Facebook lead form results">
+              <thead><tr><th scope="col">Month</th><th scope="col">Form leads</th><th scope="col">Cost per lead</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><time datetime="2026-08">Aug 2026</time></th><td>495</td><td><span class="monthly-cost"><meter min="0" max="3" value="1.28" aria-hidden="true"></meter> £1.28</span></td></tr>
+                <tr><th scope="row"><time datetime="2026-09">Sep 2026</time></th><td>134</td><td><span class="monthly-cost"><meter min="0" max="3" value="1.70" aria-hidden="true"></meter> £1.70</span></td></tr>
+                <tr><th scope="row"><time datetime="2026-10">Oct 2026</time></th><td>203</td><td><span class="monthly-cost"><meter min="0" max="3" value="2.30" aria-hidden="true"></meter> £2.30</span></td></tr>
+                <tr><th scope="row"><time datetime="2026-11">Nov 2026</time></th><td>179</td><td><span class="monthly-cost"><meter min="0" max="3" value="2.63" aria-hidden="true"></meter> £2.63</span></td></tr>
+              </tbody>
+            </table>
+            <p class="platform-src">Meta Ads Manager data via Supermetrics, retrieved 12 December 2026. Facebook placements. Average cost per lead uses total spend divided by total form submissions.</p>
+          </section>
         </div>
         <section class="campaign-report target-report" id="campaign-targets" aria-labelledby="campaign-targets-title">
           <div class="report-heading">
@@ -410,50 +449,6 @@
           </details>
         </section>
 
-        <div class="campaign-platforms">
-          <section class="campaign-report" id="google-results" aria-labelledby="campaign-report-title">
-            <div class="report-heading">
-              <h3 id="campaign-report-title">Google Ads campaign results</h3>
-            </div>
-            <div class="campaign-kpi-caption campaign-kpi-caption-links">
-              <p>Manchester Dermatology Clinic account · September 2026</p>
-              <a class="link" href="./assets/campaign-highlights.pdf" target="_blank" rel="noopener">Campaign highlights (PDF)</a>
-            </div>
-            <dl class="outcome-kpis">
-              <div><dt>Tracked conversions across the account</dt><dd>30</dd></div>
-              <div><dt>Account cost per conversion</dt><dd>US$61.45</dd></div>
-            </dl>
-            <table class="campaign-summary" aria-label="Verified Google Ads cost per conversion">
-              <thead><tr><th scope="col">Reporting scope</th><th scope="col">Cost per conversion</th><th scope="col">Reported change</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Manchester Dermatology Clinic<small>Account summary</small></th><td>US$61.45</td><td>−25%</td></tr>
-                <tr><th scope="row">Hydro Facial<small>Campaign summary</small></th><td>US$21.87</td><td>−60%</td></tr>
-              </tbody>
-            </table>
-            <p class="platform-src">Google Ads September 2026 summary, issued 5 October 2026. Conversions are platform-tracked actions.</p>
-          </section>
-          <section class="campaign-report" id="facebook-results" aria-labelledby="facebook-results-title">
-            <div class="report-heading">
-              <h3 id="facebook-results-title">Facebook Ads campaign results</h3>
-            </div>
-            <p class="campaign-kpi-caption">Adult ADHD Form Lead · August–November 2026</p>
-            <dl class="outcome-kpis">
-              <div><dt>Form leads</dt><dd>1,011</dd></div>
-              <div><dt>Average cost per lead</dt><dd>£1.78</dd></div>
-            </dl>
-            <p class="campaign-note">August delivered 495 form leads at £1.28 each, the lowest monthly cost per lead in this period.</p>
-            <table class="campaign-summary" aria-label="Monthly Facebook lead form results">
-              <thead><tr><th scope="col">Month</th><th scope="col">Form leads</th><th scope="col">Cost per lead</th></tr></thead>
-              <tbody>
-                <tr><th scope="row"><time datetime="2026-08">Aug 2026</time></th><td>495</td><td><span class="monthly-cost"><meter min="0" max="3" value="1.28" aria-hidden="true"></meter> £1.28</span></td></tr>
-                <tr><th scope="row"><time datetime="2026-09">Sep 2026</time></th><td>134</td><td><span class="monthly-cost"><meter min="0" max="3" value="1.70" aria-hidden="true"></meter> £1.70</span></td></tr>
-                <tr><th scope="row"><time datetime="2026-10">Oct 2026</time></th><td>203</td><td><span class="monthly-cost"><meter min="0" max="3" value="2.30" aria-hidden="true"></meter> £2.30</span></td></tr>
-                <tr><th scope="row"><time datetime="2026-11">Nov 2026</time></th><td>179</td><td><span class="monthly-cost"><meter min="0" max="3" value="2.63" aria-hidden="true"></meter> £2.63</span></td></tr>
-              </tbody>
-            </table>
-            <p class="platform-src">Meta Ads Manager data via Supermetrics, retrieved 12 December 2026. Facebook placements. Average cost per lead uses total spend divided by total form submissions.</p>
-          </section>
-        </div>
         <section class="campaign-report performance-review" aria-labelledby="performance-review-title">
           <div class="report-heading">
             <h3 id="performance-review-title">How I assess paid campaign performance</h3>
@@ -549,7 +544,7 @@
         </div>
         <div id="tour-strip" role="group" aria-label="Software tours" hidden></div>
       </div>
-      <div class="tour-foot"><a class="link" href="./projects.html#project-film">32-chapter project film · 3:12 →</a><a class="link" href="./projects.html">All 28 projects →</a></div>
+      <div class="tour-foot"><a class="link internal" href="./projects.html#project-film">32-chapter project film · 3:12</a><a class="link internal" href="./projects.html">All 28 projects</a></div>
     </section>
 
     <!-- PRODUCTS -->
@@ -605,7 +600,7 @@
       </div>
       <div class="project-actions">
         <a class="btn primary" href="./projects.html">See all 28 projects <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="link" href="./projects.html#project-film">Project film · 3:12</a>
+        <a class="link internal" href="./projects.html#project-film">Project film · 3:12</a>
         <a class="link" href="https://github.com/MdNayimIslam?tab=repositories">GitHub repositories</a>
       </div>
     </section>
@@ -628,9 +623,8 @@
               <p class="org">Health Home Ltd, United Kingdom</p>
               <p class="desc">My role began with the ADHD Diagnosis service in March 2025 and continued under Health Home Ltd from June 2025. I support eight brands across healthcare, aesthetics and education.</p>
               <ul><li><b>Paid media &amp; marketing:</b> Google Ads, Meta Ads and TikTok Ads; campaign reporting, SEO, conversion tracking, email marketing and content</li><li><b>Web &amp; technical operations:</b> maintained websites, booking forms and connected systems; investigated faults and verified fixes</li><li><b>CRM &amp; lead management:</b> lead and booking workflows, reconciled records in Excel and Google Sheets and tracked follow-ups</li><li><b>AI-assisted development:</b> websites, internal apps, admin portals and dashboards with ChatGPT, Claude, Codex and GitHub</li><li><b>Automation &amp; integration:</b> workflows that cut repetitive manual work; explored CRM and practice-management tools</li><li><b>Analytics &amp; creative:</b> Google Analytics and heatmaps; AI-assisted images, videos and ad assets</li></ul>
-              <p class="desc" id="project-edu"><b>UK University Education · Student Onboarding &amp; Communications Assistant</b></p>
+              <p class="desc sub-role" id="project-edu"><b>Student Onboarding &amp; Communications Assistant</b> · <a class="link" href="https://ukuniversityeducation.com/" target="_blank" rel="noopener">UK University Education</a></p>
               <p class="desc">I worked on student intake communications across email, WhatsApp and Facebook. I checked HubSpot records, investigated RingCentral workflow issues and documented follow-up actions for colleagues.</p>
-              <div class="foot"><a class="link" href="https://ukuniversityeducation.com/" target="_blank" rel="noopener">UK University Education</a> <a class="link internal" href="./projects.html#project-film">Project film</a></div>
               <p class="desc brands">Brands: ADHD Diagnosis, Manchester Dermatology Clinic, CannaRelief, Male Clinic, Pharma Aesthetics, ADHD Health, Online Dermatologist and UK University Education.</p>
             </li>
             <li class="reveal">
@@ -730,7 +724,7 @@
 
   <footer class="wrap footer">
     <span>© <span data-year>2026</span> Md Nayim Islam. Designed and built with AI-assisted development.</span>
-    <nav aria-label="Footer"><a href="#work">Work</a><a href="./creative-work.html">Creative work</a><a href="https://github.com/MdNayimIslam" target="_blank" rel="noopener">GitHub</a><a href="#top">Back to top ↑</a></nav>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="./projects.html">Projects</a><a href="./creative-work.html">Creative work</a><a href="https://github.com/MdNayimIslam" target="_blank" rel="noopener">GitHub</a><a href="#top">Back to top ↑</a></nav>
   </footer>
 </body>
 </html>

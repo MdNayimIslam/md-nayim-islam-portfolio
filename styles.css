@@ -955,3 +955,45 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
 /* Homepage: six compact project cards */
 .home-projects .project-card .tour-links { margin-top: auto; padding-top: 6px; }
 .target-details { margin-top: 14px; }
+
+/* ---------- Premium polish: one gold accent, calmer surfaces ---------- */
+:root {
+  --studio-gradient: linear-gradient(100deg, #7a4d10, #a8731d 55%, #8e5a14);
+  --studio-button: linear-gradient(180deg, #ebcb86, #d4a957);
+}
+.hero .aura {
+  background:
+    radial-gradient(ellipse 620px 440px at 74% 22%, #f3d290a6, transparent 74%),
+    radial-gradient(ellipse 520px 420px at 100% 58%, #f0cfb066, transparent 75%),
+    radial-gradient(ellipse 560px 450px at 62% 72%, #d6e0ef70, transparent 77%),
+    radial-gradient(ellipse 580px 370px at 8% 16%, #ece1c690, transparent 76%);
+}
+.hero-face { box-shadow: 0 0 0 3px white, 0 0 0 6px #d4a95770; }
+.stat b small { color: #8a6320; }
+.reel-tag:focus-visible, .reel-motion:focus-visible { outline-color: #8a6320; }
+.stat::before, .stat:nth-child(n) { --c: #c99a45; }
+.service:nth-child(n) { --sc: #8a6320; --st: #f6ead0; }
+.btn.primary { box-shadow: 0 10px 24px -14px #8a632099; }
+
+/* Hero: keep the caption clear of the preview card */
+@media (min-width: 601px) {
+  .portrait-caption { display: none; }
+  .portrait::after { background: linear-gradient(180deg, transparent 70%, rgba(9,11,10,.35)); }
+}
+
+/* Experience: secondary role */
+.sub-role { margin-top: 18px; }
+.sub-role .link { font-weight: 500; }
+.desc.brands { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* Contact: two columns on wide screens */
+@media (min-width: 901px) {
+  .contact-card { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); column-gap: clamp(36px, 5vw, 72px); align-items: start; }
+  .contact-card > * { grid-column: 1; }
+  .contact-card .contact-grid { grid-column: 2; grid-row: 1 / span 4; align-self: center; grid-template-columns: 1fr; margin-top: 0; }
+}
+
+/* Brand chips: tighter on phones */
+@media (max-width: 600px) {
+  .brands-strip li, .brands-strip a, .brands-strip span.chip { font-size: 13px; padding: 6px 11px; }
+}
