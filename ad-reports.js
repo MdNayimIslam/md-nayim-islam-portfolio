@@ -244,7 +244,8 @@
           <div><b>${t.roas.toFixed(2)}×</b><span>Return on ad spend (${gbp(t.revenue, 0)} from ${gbp(t.spend, 0)})</span></div>`;
         report.innerHTML = RENDER[platform](brand, rep, months, t);
         const pname = PLATFORMS.find(p => p.id === platform).name;
-        title.textContent = brand.name + ' · ' + pname + (sample ? ' simulation' : ' performance');
+        title.textContent = brand.name + ' · ' + pname;
+        document.getElementById('campaign-context').hidden = !sample;
         src.hidden = sample;
         src.innerHTML = sample ? ''
           : `Styled after ${platform === 'meta' ? 'Meta Ads Manager' : platform === 'tiktok' ? 'TikTok Ads Manager' : 'the Google Ads interface'}. Monthly figures from the ${esc(brand.name)} ${esc(pname)} account, ${esc(rangeLabel(months))}. Not affiliated with or endorsed by ${platform === 'meta' ? 'Meta' : platform === 'tiktok' ? 'TikTok' : 'Google'}.`;

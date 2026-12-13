@@ -248,7 +248,8 @@
       tBox.innerHTML = tools.map(t => pill(t.id, t.name, t.id === tool, 'tool')).join('');
       const r = brand[tool], sample = r.verified !== true;
       const toolName = tools.find(t => t.id === tool).name;
-      document.getElementById('analytics-view').textContent = brand.name + ' · ' + toolName + (sample ? ' simulation' : ' performance');
+      document.getElementById('analytics-view').textContent = brand.name + ' · ' + toolName;
+      document.getElementById('analytics-context').hidden = !sample;
       out.innerHTML = tool === 'ga4' ? ga4(brand, r) : clarity(brand, r);
       src.hidden = sample;
       src.textContent = sample ? ''
