@@ -260,3 +260,90 @@
   draw();
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
 })();
+
+// v3 interactions: progress bar, word reveals, scroll-linked statement, magnetic buttons, tilt, hero reel
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(pointer: fine)').matches;
+
+  // scroll progress bar
+  const bar = document.createElement('div');
+  bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(bar);
+
+  // split text nodes of an element into word spans, keeping inline elements (em, strong)
+  const split = (el) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const parts = n.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach((p) => {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            const s = document.createElement('span'); s.className = 'sw'; s.style.setProperty('--i', i++); s.textContent = p; frag.appendChild(s);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && !n.classList.contains('sw')) walk(n);
+      });
+    };
+    walk(el);
+    return el.querySelectorAll('.sw');
+  };
+  document.querySelectorAll('.section-head h2, .contact-card h2').forEach(split);
+
+  // statement: words light up as it scrolls through the viewport
+  const scrub = document.querySelector('.scrub');
+  const words = scrub ? split(scrub) : [];
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.setProperty('--p', max > 0 ? (h.scrollTop / max).toFixed(4) : 0);
+    if (scrub && !reduce) {
+      const r = scrub.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const n = Math.round(p * words.length);
+      words.forEach((w, k) => w.classList.toggle('lit', k < n));
+    }
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  if (!reduce && fine) {
+    // magnetic buttons
+    document.querySelectorAll('.magnetic, .contact-card .btn.primary').forEach((b) => {
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+    // tilt
+    document.querySelectorAll('.tilt').forEach((el) => {
+      const host = el.parentElement;
+      host.addEventListener('pointermove', (e) => {
+        const r = host.getBoundingClientRect();
+        el.style.setProperty('--ry', (((e.clientX - r.left) / r.width) - 0.5) * 10 + 'deg');
+        el.style.setProperty('--rx', (0.5 - ((e.clientY - r.top) / r.height)) * 8 + 'deg');
+      });
+      host.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  // hero reel: start the silent loop after the page has loaded, only while visible
+  const vid = document.querySelector('.reel-card video');
+  if (vid && !reduce) {
+    const start = () => {
+      vid.preload = 'auto';
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }), { threshold: 0.25 }).observe(vid);
+      } else vid.play().catch(() => {});
+    };
+    if (document.readyState === 'complete') setTimeout(start, 600); else window.addEventListener('load', () => setTimeout(start, 600));
+  }
+})();
