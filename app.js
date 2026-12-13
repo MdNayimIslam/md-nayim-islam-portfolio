@@ -108,30 +108,51 @@
   // Year
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  // Creative library filters
+  // Each library is fully visible until its filters are ready.
   const filters = document.querySelector('.filters');
-  const tiles = document.querySelectorAll('.creative-tile');
-  const count = document.querySelector('#creative-count');
   if (filters) {
-    filters.hidden = false;
-    if (count) count.textContent = tiles.length + ' items';
-    filters.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-filter]');
-      if (!btn) return;
-      filters.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      let n = 0;
-      tiles.forEach((tile) => {
-        const show = btn.dataset.filter === 'all' || tile.dataset.kind === btn.dataset.filter;
-        tile.hidden = !show;
-        if (show) n += 1;
-      });
-      if (count) count.textContent = n + (n === 1 ? ' item' : ' items');
-    });
+    const projectTools = filters.closest('.project-tools');
+    const tiles = document.querySelectorAll(projectTools ? '.project-card' : '.creative-tile');
+    const count = document.querySelector(projectTools ? '#project-count' : '#creative-count');
+    const showAll = document.querySelector('#show-projects');
+    const buttons = [...filters.querySelectorAll('button[data-filter]')];
 
-    const requestedFilter = new URLSearchParams(window.location.search).get('filter') || window.location.hash.slice(1);
-    const matchingFilter = [...filters.querySelectorAll('button[data-filter]')]
-      .find((button) => button.dataset.filter === requestedFilter);
-    matchingFilter?.click();
+    const selectFilter = (value, updateUrl = false) => {
+      if (updateUrl) {
+        const url = new URL(location.href);
+        if (value === buttons[0].dataset.filter) url.searchParams.delete('filter');
+        else url.searchParams.set('filter', value);
+        url.hash = projectTools ? 'products' : 'library';
+        history.replaceState(null, '', url);
+      }
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === value)));
+      let visible = 0;
+      tiles.forEach((tile) => {
+        const categories = tile.dataset.topics?.split(' ') || [tile.dataset.kind];
+        tile.hidden = value !== 'all' && !categories.includes(value);
+        if (!tile.hidden) visible++;
+      });
+      const noun = projectTools ? 'project' : 'item';
+      count.textContent = visible + ' ' + noun + (visible === 1 ? '' : 's');
+      if (showAll) {
+        showAll.hidden = value === 'all';
+        showAll.textContent = 'View all ' + tiles.length + ' projects';
+      }
+    };
+
+    filters.hidden = false;
+    if (projectTools) projectTools.hidden = false;
+    const requested = new URLSearchParams(location.search).get('filter') || location.hash.slice(1);
+    const initial = buttons.find((button) => button.dataset.filter === requested) || buttons[0];
+    selectFilter(initial.dataset.filter);
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => selectFilter(button.dataset.filter, true));
+    });
+    showAll?.addEventListener('click', () => {
+      selectFilter('all', true);
+      filters.querySelector('[data-filter="all"]').focus({ preventScroll: true });
+      filters.scrollIntoView({ block: 'start' });
+    });
   }
 
   // Media viewer
