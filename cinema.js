@@ -1,44 +1,38 @@
 (() => {
   // IDs also link film chapters to portfolio cards and case studies.
   const chapters = [
-    ["ledger", "LedgerLens", "Local app", "LedgerLens read INV-1048 from the sample PDF, extracted USD 506.00 and marked it validated."],
-    ["delta", "Delta", "Local app", "I opened the learning map and switched to the eight interactive labs. The atlas covers 42 chapters across six modules."],
-    ["blue", "Blue Eye", "Project report", "The original emulator screens show the menu and chat. A separate local check with a blank input returned three image model outputs. It only checks that inference runs."],
-    ["split", "Split Pay", "Local calculation", "I split £100 across three months. February ends on the 28th and the schedule returns to the 31st in March."],
-    ["canna", "CannaRelief", "Public site · Desktop and mobile", "Explore the clinic homepage, compare fees and follow the four steps to the eligibility form."],
-    ["models", "Six classifiers", "Local reanalysis", "I found 82 row IDs in both sets. I kept identical feature rows together and oversampled only within training. Balanced accuracy ranged from 46.6% to 50.9% on one holdout."],
-    ["store", "Janmaya", "Project film + local calculation", "These are frames from the ordering film. I ran the mobile formatting code with 12,345,675 poisha and checked both English and Bangla digits."],
-    ["hotel", "Room booking", "Archive + local PHP", "The original screens show the booking flow. I ran the validation branch with arrival and departure both on 10 February 2027. It rejected the dates before querying availability."],
-    ["mortality", "Global mortality", "Report figures", "My maps and trend charts show how deaths from venomous animal contact vary between countries and regions over time."],
-    ["clinic", "ClinicFlow", "Local interface + PHP", "I loaded the sign-in page offline and ran the CSV reader separately with two sample service rows. It parsed Intake and Review with their respective counts of 8 and 5."],
-    ["portal", "Clinic portal", "Workflow diagram", "I rendered the portal design system locally and checked how the clinic theme builds its dashboard URL. This diagram shows the three main roles."],
-    ["portalos", "Portal OS", "Local calculation", "With 15 of 30 days left, the original billing function returned a 1,000-unit credit and a 2,500-unit charge. All figures are in minor currency units."],
-    ["crm", "CRM Pro", "Local calculation", "I checked the business-hours function at four points. With a 09:00 to 17:00 shift it includes opening time and excludes closing time."],
-    ["edu", "UK University Education", "Work process", "I handled intake messages on email, WhatsApp and Facebook, checked CRM records, investigated communication issues and documented next steps."],
-    ["adhd", "ADHD Diagnosis", "Public site · Desktop and mobile", "See how the site presents the assessment journey, compares fees and explains the adult service."],
-    ["health", "ADHD Health", "Public site · Desktop and mobile", "Follow the two routes for adults and children, then see the steps and follow-up options."],
-    ["od", "Online Dermatologist", "Local PHP functions", "I ran three inputs through the theme’s invoice rule and inspected appointment labels in the companion plugin. Paid and refunded both returned true."],
-    ["plab", "PLAB Academy", "Interface overview", "I opened the course front end locally and traced the main navigation. This is a map of the learning flow."],
-    ["grocery", "Grocery storefront", "Template detail", "I rendered the category section with its original product imagery. The diagram groups the four browsing options without connecting to a customer database."],
-    ["vocab", "Vocabulary growth", "Report figure", "I tracked how the number of distinct words grows as more words are read. This is the original plot from my analysis."],
-    ["hpc", "Parallel rendering", "Reported benchmark", "In the four-node run, increasing from 40 to 160 threads reduced runtime by 26.60 seconds. The chart uses the two measured endpoints."],
+    ["canna", "CannaRelief", "Client website · Live", "The public clinic site: how it works, pricing and the four steps that lead to the eligibility check. Recorded without submitting a form."],
+    ["portal", "CannaRelief Portal", "WordPress plugin · Local install", "Version 1.54 of the patient portal: eligibility check, code sign-in, registration and signature, then approval, pharmacy and finance on the clinic side. Sample patients only."],
+    ["adhd", "ADHD Diagnosis", "Client website · Live", "Adult and child assessments, titration, prices and the booking page on the live site. Nothing was booked."],
+    ["health", "ADHD Health", "Client website + booking plugin", "The adult and child routes on the live site, and the booking plugin the team uses to manage requests and the calendar."],
+    ["od", "Online Dermatologist", "WordPress theme · Local install", "The theme running on a local WordPress: pricing, condition pages and booking. No form was submitted."],
+    ["edu", "UK University Education", "Work process", "I handled student enquiries on email, WhatsApp and Facebook, recorded them in HubSpot and followed up through RingCentral."],
+    ["black", "Blackhold", "Security tool · Local install", "A security assessment of a sample project: findings, a reassessment with the fix and the remediation plan."],
+    ["store", "Janmaya Commerce", "Online store · Local install", "A bilingual storefront and the store's back office: dashboard, orders, stock and the AI assistant. No payment was taken."],
+    ["crm", "CRM Pro", "CRM · Local install", "Leads move through the pipeline, with contacts, conversations, campaigns and analytics. Sample leads only."],
+    ["portalos", "Portal OS", "Clinic platform · Local install", "A sample clinic with patients, a calendar, clinical notes, stock and reports."],
+    ["clinic", "ClinicFlow", "Clinic management · Local install", "Patient records, appointments, treatment notes and invoices for a sample clinic."],
+    ["split", "Split Pay", "Payments · Test mode", "Pay-in-instalments pages and the admin side: partner clinics, risk policy and audit log. No payment was taken."],
+    ["pilot", "TradePilot AI", "Trading tools · Simulated data", "Backtesting, risk limits and paper trading on simulated market data. No order was placed."],
+    ["ledger", "LedgerLens", "Document AI · Local install", "Fictional invoices are processed, reconciled and corrected, and text is read from scanned documents."],
+    ["market", "Market dashboard", "Monitoring · Simulated prices", "An RSI and moving-average monitor with strategy presets and risk settings."],
+    ["delta", "Delta", "Learning app · Local run", "A machine learning course app with a lifecycle map, live gradient descent and k-means labs, and search."],
+    ["plab", "PLAB Academy", "Course site · Local run", "Course hubs for PLAB 1 and PLAB 2, SimMan training and the student dashboard."],
+    ["hotel", "NHotel", "Booking website · Local install", "Search rooms, book a stay and manage bookings, rooms and guests in the admin panel. Fictional guests only."],
+    ["grocery", "Groco", "University project · Local install", "Browse categories, check out and manage orders in the admin panel. Sample orders only."],
+    ["fitness", "Healthy Life", "Flutter app · Web build", "A Flutter workout app with difficulty levels, featured workouts and a workout player."],
+    ["blue", "Blue Eye", "Flutter app · Archived screens", "Original emulator screens from the project presentation: image input, voice input and the chatbot."],
+    ["excel", "Campaign reporting", "Workbook · Synthetic data", "An Excel reporting exercise comparing Google, Meta and TikTok on click rate, cost per acquisition and return on ad spend."],
+    ["models", "Six classifiers", "Local reanalysis", "I kept identical feature rows together and oversampled only within training. Balanced accuracy ranged from 46.6% to 50.9% on one holdout."],
+    ["mortality", "Global mortality", "Report figure", "My maps and trend charts show how deaths from venomous animal contact vary between countries and regions over time."],
+    ["vocab", "Vocabulary growth", "Report figure", "How the number of distinct words grows as more words are read. This is the original plot from my analysis."],
     ["lang", "Text complexity", "Research method", "I compared translations of the same material and examined how language features affect readability estimates."],
-    ["query", "Data queries", "Research method", "I examined how a population or GDP question becomes a filter or a sort, then reviewed the generated Python operations."],
-    ["excel", "Campaign reporting", "Workbook structure", "I built an Excel reporting exercise using synthetic data. The diagram shows the measures I used across Google, Meta and TikTok."],
-    ["market", "Market dashboards", "Local calculation", "I passed the same five synthetic values through both Python versions. Both measured a fall from 105 to 98 and a final value of 101."],
-    ["pilot", "TradePilot AI", "Local calculation", "I passed a three-loss streak to the risk module with its limit set to three. It paused compounding and reserved the five sample units. No order was placed."],
-    ["black", "Blackhold", "Vercel · Public interface", "See how the same workspace adapts from a wide desktop to a tablet and a phone. The views show the empty console."],
-    ["fitness", "Healthy Life", "Code walkthrough", "The Flutter source lists three difficulty levels. Each leads into the workout flow with an embedded video player."],
-    ["friend", "Friend AI", "Local function", "I captured the afternoon branch of the Python greeting function with a text output in place of the speech engine. No microphone was used."],
-    ["calc", "Desktop calculator", "Local Java method", "I compiled the Swing project and ran its arithmetic method with 17 and 5. Integer division returns 3 and the remainder is 2."],
-    ["game", "2D platformer", "Code walkthrough", "This motion study follows the Unity code. Horizontal input moves the player, the jump adds 1.5 units and the camera keeps a fixed offset."],
-    ["music", "Music player", "Local interface", "I triggered the next-track control in the local browser. The selected track changed to Cielo by Huma-Huma. Audio files were excluded."],
-    ["pixels", "Line drawing", "Local coordinate trace", "I ran the DDA and Bresenham loops without a graphics window. The animation plots their coordinate traces up to the chosen endpoint of (16, 7)."],
-    ["lcs", "Sequences and sorting", "Local C++ run", "The program reconstructed BDAB from ABCBDAB and BDCABA. I also ran the three-way sort on ten values, which grouped three zeros, three ones and four twos."],
-    ["roots", "Numerical methods", "Local C++ run", "I ran three Newton–Raphson iterations for x sin(x) + cos(x), starting at 3.1416. My separate Fibonacci exercise printed 12 terms ending at 89."],
-    ["cpu", "CPU scheduling", "Local C and 8086 runs", "With four processes and no idle gap, first-come, first-served returned waits of 0, 3, 4 and 3. I also ran an assembly loop that prints the alphabet five letters per line."],
-    ["pattern", "Programming challenges", "Local C++ runs", "This grid follows my butterfly program at size 8. I also checked that 8 splits into two positive even parts and that the sorting exercise returned −2, 3, 9."],
-    ["site", "This portfolio", "Local site", "I built a filterable project library and linked each chapter to its project. The screen shows the homepage before I added this film."]
+    ["query", "Data queries", "Research method", "How a population or GDP question becomes a filter or a sort, and a review of the generated Python operations."],
+    ["hpc", "Parallel rendering", "Reported benchmark", "In the four-node run, increasing from 40 to 160 threads cut runtime from 111.12 to 84.52 seconds."],
+    ["friend", "Friend AI", "Local function", "The afternoon branch of a Python greeting function, with text output in place of the speech engine."],
+    ["game", "2D platformer", "Code walkthrough", "Horizontal input moves the player, the jump adds 1.5 units and the camera keeps a fixed offset."],
+    ["pixels", "Line drawing", "Local coordinate trace", "The DDA and Bresenham loops plotted step by step up to the endpoint (16, 7)."],
+    ["site", "This portfolio", "Live site", "This site: client work, software tours, creative work and a filterable project library."]
   ];
 
   const root = document.querySelector('#project-film .cinema');
@@ -61,7 +55,7 @@
     const image = new Image(416, 234);
     image.alt = '';
     image.loading = 'lazy';
-    image.src = './assets/cinema/' + key + '.webp';
+    image.src = './assets/cinema/' + key + '.webp?v=c63d80b';
     const caption = document.createElement('span');
     caption.textContent = title;
     button.append(image, caption);
