@@ -112,13 +112,14 @@
   document.addEventListener('click', event => {
     if (event.target.closest('a[data-media]')) player.pause();
   });
+  const mediaVersion = "?v=a8d0a43";
   const buttons = tours.map(({key, title, seconds}, index) => {
     menu.add(new Option(number(index + 1) + ' · ' + title, key));
     const button = document.createElement('button');
     const image = new Image(240, 150);
     image.alt = '';
     image.loading = 'lazy';
-    image.src = './assets/tours/' + key + '/cover.webp';
+    image.src = './assets/tours/' + key + '/cover.webp' + mediaVersion;
     const caption = document.createElement('span');
     caption.textContent = title + ' · ' + duration(seconds);
     button.type = 'button';
@@ -133,10 +134,10 @@
     const {key, title, source, note, labels} = tours[current];
     const path = './assets/tours/' + key + '/';
     player.pause();
-    player.poster = path + 'cover.webp';
+    player.poster = path + 'cover.webp' + mediaVersion;
     const silent = ['blue','calc','lcs','cpu','pattern','roots'].includes(key);
     const compact = matchMedia('(max-width: 700px)').matches && !silent;
-    player.src = path + (compact ? 'mobile.mp4' : 'tour.mp4');
+    player.src = path + (compact ? 'mobile.mp4' : 'tour.mp4') + mediaVersion;
     player.setAttribute('aria-label', title + (silent ? ' · Silent tour' : ' · Tour with music'));
     player.querySelector('a').href = player.src;
     player.querySelector('a').textContent = 'Open ' + title;
@@ -145,7 +146,7 @@
     get('kind').textContent = source;
     get('title').textContent = title;
     get('summary').textContent = note;
-    get('file').href = path + 'tour.mp4';
+    get('file').href = path + 'tour.mp4' + mediaVersion;
     const isReel = key === 'reel';
     frames.hidden = isReel;
     get('seek').hidden = !isReel;
@@ -154,7 +155,7 @@
     Array.from(frames.children).forEach((link, i) => {
       link.hidden = !labels[i];
       if (link.hidden) return;
-      link.href = path + (i + 1) + '.webp';
+      link.href = path + (i + 1) + '.webp' + mediaVersion;
       link.querySelector('img').src = link.href;
       link.querySelector('span').textContent = labels[i] + ' ↗';
       link.dataset.title = title + ' · ' + labels[i];
