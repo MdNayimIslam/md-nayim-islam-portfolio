@@ -25,8 +25,12 @@
     const tot = key => months.reduce((a, m) => a + num(m[key]), 0);
     const leadsOf = m => src.reduce((a, s) => a + num(m[s]), 0);
     const kc = ['#202124', '#3c4043', '#188038', '#b05a00', '#c5221f', '#5f6368', '#1a73e8', '#188038', '#9334e6'];
-    const kHead = ['Report', 'Total records', 'Paid', 'Booked, not paid', 'Payment failed', 'Closed', 'Still working', 'Conversion rate', 'Unworked'];
+    const kHead = ['Report', 'Total records', 'Paid', 'Booked, not paid', 'Failed payments', 'Closed', 'Still working', 'Paid rate', 'Unworked'];
     const kVal = ['As of ' + day(L.asOf), nf(k.records), nf(k.paid), nf(k.bookedUnpaid), nf(k.paymentFailed), nf(k.closed), nf(k.working), pct(k.conversionRate), nf(k.unworked)];
+    const failedCalls = L.outcomes.find(([label]) => label === 'Payment failed')?.[1];
+    const paymentNote = Number.isFinite(k.paymentFailed) && Number.isFinite(failedCalls)
+      ? `<p class="platform-src">The tracker flags ${nf(k.paymentFailed)} failed payments. The call report lists ${nf(failedCalls)} “Payment failed” outcomes. The totals alone cannot identify which records overlap.</p>`
+      : '';
     const kBg = ['', '', '#e6f4ea', '#fef7e0', '#fce8e6', '', '', '#e6f4ea', ''];
     const rows = [
       kHead.map((h, i) => ({ cls: 'k', html: `<span style="display:block;margin:-5px -9px;padding:5px 9px;background:${kc[i]}">${esc(h)}</span>` })),
@@ -40,7 +44,7 @@
       caption: `${L.brand} lead report as of ${day(L.asOf)}, and leads by month and source`,
       columns: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'], rows, tabs: L.tabs, activeTab: 'Report' }) + `
     <div class="tk-side">
-      <figure class="tk-card"><figcaption>Call outcomes <small>from the Report tab</small></figcaption>${hbars(L.outcomes.slice(0, 8), '#188038')}</figure>
+      <figure class="tk-card"><figcaption>Call outcomes <small>Top eight call outcomes</small></figcaption>${hbars(L.outcomes.slice(0, 8), '#188038')}${paymentNote}</figure>
       <figure class="tk-card"><figcaption>What leads asked for <small>Top categories</small></figcaption>${hbars(L.interest, '#1a73e8')}</figure>
     </div>`;
   };

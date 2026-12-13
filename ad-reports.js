@@ -68,19 +68,19 @@
     table: {
       title: 'Campaigns', caption: `${r.campaign}, segmented by month`, aria: `${brand.name} Google Ads results by month`,
       columns: [{ label: 'Campaign', align: 'l' }, { label: 'Conversions' }, { label: 'Cost / conv.' }, { label: 'Status', align: 'l' }, { label: 'Impr.' }, { label: 'Clicks' }, { label: 'CTR' }, { label: 'Avg. CPC' }, { label: 'Cost' }, { label: 'Conv. value' }],
-      rows: [{ cls: 'camp', cells: [esc(r.campaign), nf0.format(t.conversions), gbp(t.cpa), P.dot('#1e8e3e', 'Reported'), nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), gbp(t.cpc), gbp(t.spend), gbp(t.revenue)] }]
+      rows: [{ cls: 'camp', cells: [esc(r.campaign), nf0.format(t.conversions), gbp(t.cpa), P.dot('#1e8e3e', r.verified === true ? 'Reported' : 'Modelled'), nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), gbp(t.cpc), gbp(t.spend), gbp(t.revenue)] }]
         .concat(months.map(m => { const d = derive(m); return { cls: 'sub', cells: [esc(monthName(m.month, true)), nf0.format(m.conversions), gbp(d.cpa), '', nf0.format(m.impressions), nf0.format(m.clicks), pct(d.ctr), gbp(d.cpc), gbp(m.spend), gbp(m.revenue)] }; })),
-      foot: ['Total: Account', nf0.format(t.conversions), gbp(t.cpa), '', nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), gbp(t.cpc), gbp(t.spend), gbp(t.revenue)]
+      foot: ['Campaign total', nf0.format(t.conversions), gbp(t.cpa), '', nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), gbp(t.cpc), gbp(t.spend), gbp(t.revenue)]
     }
   });
 
   const meta = (brand, r, months, t) => P.meta({
     aria: `${brand.name} Meta Ads Manager report`,  cls: 'rp-window',
-    account: r.account || brand.name, accountSub: 'Ad account · GBP', dateLabel: rangeLabel(months), breakdown: 'Month',
+    account: r.account || brand.name, accountSub: r.verified === true ? 'Ad account · GBP' : 'Brand · GBP', dateLabel: rangeLabel(months), breakdown: 'Month',
     table: {
       caption: `${r.campaign}, broken down by month`, aria: `${brand.name} Meta results by month`,
       columns: [{ label: 'Campaign', align: 'l' }, { label: 'Delivery', align: 'l' }, { label: 'Results' }, { label: 'Cost per result' }, { label: 'Amount spent' }, { label: 'Impressions' }, { label: 'Link clicks' }, { label: 'CTR (link)' }, { label: 'ROAS' }, { label: 'Attribution setting', align: 'l' }],
-      rows: [{ cls: 'camp', cells: [P.toggle(true) + esc(r.campaign), P.dot('#31a24c', 'Reported'), nf0.format(t.conversions) + `<small>${esc(brand.result)}</small>`, gbp(t.cpa) + `<small>Per result</small>`, gbp(t.spend), nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), t.roas.toFixed(2), '7-day click or 1-day view'] }]
+      rows: [{ cls: 'camp', cells: [P.toggle(true) + esc(r.campaign), P.dot('#31a24c', r.verified === true ? 'Reported' : 'Modelled'), nf0.format(t.conversions) + `<small>${esc(brand.result)}</small>`, gbp(t.cpa) + `<small>Per result</small>`, gbp(t.spend), nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), t.roas.toFixed(2), '7-day click or 1-day view'] }]
         .concat(months.map(m => { const d = derive(m); return { cls: 'sub', cells: [esc(monthName(m.month)), '', nf0.format(m.conversions), gbp(d.cpa), gbp(m.spend), nf0.format(m.impressions), nf0.format(m.clicks), pct(d.ctr), d.roas.toFixed(2), ''] }; })),
       foot: ['Results from 1 campaign<small>Excludes deleted items</small>', '', nf0.format(t.conversions) + `<small>${esc(brand.result)}</small>`, gbp(t.cpa) + '<small>Per result</small>', gbp(t.spend) + '<small>Total spent</small>', nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), t.roas.toFixed(2), '']
     },
@@ -98,7 +98,7 @@
     table: {
       caption: `${r.campaign}, by month`, aria: `${brand.name} TikTok results by month`,
       columns: [{ label: 'Campaign name', align: 'l' }, { label: 'Status', align: 'l' }, { label: 'Cost' }, { label: 'Impressions' }, { label: 'Clicks (destination)' }, { label: 'CTR (destination)' }, { label: 'CPC (destination)' }, { label: 'Conversions' }, { label: 'CPA' }, { label: 'ROAS' }],
-      rows: [{ cls: 'camp', cells: [P.toggle(true) + esc(r.campaign) + `<small>${esc(r.objective || 'Website conversions')}</small>`, P.dot('#25b864', 'Reported'), gbp(t.spend), nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), gbp(t.cpc), nf0.format(t.conversions), gbp(t.cpa), t.roas.toFixed(2)] }]
+      rows: [{ cls: 'camp', cells: [P.toggle(true) + esc(r.campaign) + `<small>${esc(r.objective || 'Website conversions')}</small>`, P.dot('#25b864', r.verified === true ? 'Reported' : 'Modelled'), gbp(t.spend), nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), gbp(t.cpc), nf0.format(t.conversions), gbp(t.cpa), t.roas.toFixed(2)] }]
         .concat(months.map(m => { const d = derive(m); return { cls: 'sub', cells: [esc(monthName(m.month)), '', gbp(m.spend), nf0.format(m.impressions), nf0.format(m.clicks), pct(d.ctr), gbp(d.cpc), nf0.format(m.conversions), gbp(d.cpa), d.roas.toFixed(2)] }; })),
       foot: ['Total of 1 campaign', '', gbp(t.spend), nf0.format(t.impressions), nf0.format(t.clicks), pct(t.ctr), gbp(t.cpc), nf0.format(t.conversions), gbp(t.cpa), t.roas.toFixed(2)]
     }
