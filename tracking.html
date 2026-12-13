@@ -23,9 +23,9 @@
   <link rel="icon" href="./assets/favicon.svg?v=nayim1" type="image/svg+xml" sizes="any">
   <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=f310414-p1">
-  <script defer src="./tracking.js?v=f310414-p1"></script>
-  <script src="./app.js?v=final-2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=reports7">
+  <script defer src="./tracking.js?v=reports7"></script>
+  <script src="./app.js?v=reports7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,9 @@
     <a class="brand" href="./index.html"><img class="brand-mark" src="./assets/favicon.svg?v=nayim1" width="36" height="36" alt=""><span>Md Nayim Islam</span></a>
     <nav class="nav" id="navigation" aria-label="Main navigation">
       <a href="./index.html#work">Case studies</a>
-      <a href="./index.html#results" aria-current="page">Results</a>
+      <a href="./index.html#results">Results</a>
+      <a href="./tracking.html" aria-current="page">Tracking</a>
+      <a href="./ad-reports.html">Ad reports</a>
       <a href="./creative-work.html">Creative</a>
       <a href="./index.html#software-tours">Software</a>
       <a href="./projects.html">Projects</a>
@@ -49,8 +51,16 @@
     <section class="wrap page-hero tk-hero" aria-labelledby="tk-title">
       <p class="eyebrow reveal">Measurement &amp; tracking</p>
       <h1 id="tk-title" class="reveal">From click to <em>paid booking.</em></h1>
-      <p class="reveal">How leads are recorded, followed up and reported back to the ad platforms, with real figures from the ADHD Diagnosis lead tracker and the Online Dermatologist Google Ads account.</p>
-      <ul class="tk-stack reveal" aria-label="Tools on this page"><li>Google Sheets lead tracker</li><li>Meta Conversions API</li><li>Google Ads conversion tracking</li><li data-analytics-tool="ga4" hidden>Google Analytics 4</li><li data-analytics-tool="clarity" hidden>Microsoft Clarity</li></ul>
+      <p>ADHD Diagnosis · 20 May – 13 December 2026</p>
+      <div class="rp-summary tracking-summary" aria-label="ADHD Diagnosis tracking summary">
+        <div><b>2,493</b><span>Lead records</span></div>
+        <div><b>368</b><span>Bookings</span></div>
+        <div><b>264</b><span>Paid bookings</span></div>
+        <div><b>1,447</b><span>Updates sent to Meta<br>12 Aug – 7 Dec</span></div>
+      </div>
+      <nav class="tk-stack" aria-label="Explore reports">
+        <a href="#leads">Lead tracker</a><a href="#capi">Meta events</a><a href="#google-conversions">Google Ads</a><a href="#analytics">GA4 &amp; Clarity</a><a href="./ad-reports.html">12-month ad reports ↗</a>
+      </nav>
     </section>
 
     <section class="wrap section tk-section" id="leads" aria-labelledby="leads-title">
@@ -80,12 +90,11 @@
       <p class="platform-src">Styled after Google Ads. Conversion actions in the Online Dermatologist account, retrieved through Supermetrics on 13 December 2026. Not affiliated with Google.</p>
     </section>
 
-    <section class="wrap section tk-section rp" id="analytics" aria-labelledby="analytics-title" hidden>
+    <section class="wrap section tk-section rp" id="analytics" aria-labelledby="analytics-title">
       <div class="section-head">
         <div><p class="eyebrow reveal">Website analytics</p><h2 id="analytics-title" class="reveal">Google Analytics <em>&amp; Clarity.</em></h2></div>
-        <p>Traffic, engagement and key events from Google Analytics 4, and on-page behaviour from Microsoft Clarity, month by month.</p>
+        <p>Explore 12 months of illustrative traffic and engagement data. Switch between GA4 and Microsoft Clarity to compare visits, key events and scroll depth.</p>
       </div>
-      <p class="rp-note" id="tk-preview-note" hidden><b>Preview mode.</b> Sample reports are hidden from visitors until their figures are replaced and set to verified.</p>
       <div class="rp-controls">
         <div class="rp-pills" id="tk-brands" role="group" aria-label="Website"></div>
         <div class="rp-pills rp-plat-pills" id="tk-tools" role="group" aria-label="Tool"></div>

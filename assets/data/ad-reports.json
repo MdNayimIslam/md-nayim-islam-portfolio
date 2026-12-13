@@ -1,5 +1,5 @@
 {
-  "about": "Edit the numbers in \"months\" for each report, then set \"verified\": true. Unverified reports only show with ?preview in the address and carry a Sample data label.",
+  "about": "Illustrative dashboards. Replace all figures before setting verified to true. Only explicitly labelled examples or verified reports can appear.",
   "period": {
     "start": "2025-12",
     "end": "2026-11"
@@ -14,6 +14,7 @@
       "reports": {
         "google": {
           "verified": false,
+          "illustrative": true,
           "account": "ADHD Diagnosis",
           "campaign": "ADHD Diagnosis · Search",
           "objective": "Search",
@@ -34,6 +35,7 @@
         },
         "meta": {
           "verified": false,
+          "illustrative": true,
           "account": "ADHD Diagnosis",
           "campaign": "ADHD Diagnosis · Conversions",
           "objective": "Sales",
@@ -54,6 +56,7 @@
         },
         "tiktok": {
           "verified": false,
+          "illustrative": true,
           "account": "ADHD Diagnosis",
           "campaign": "ADHD Diagnosis · Web conversions",
           "objective": "Website conversions",
@@ -82,6 +85,7 @@
       "reports": {
         "google": {
           "verified": false,
+          "illustrative": true,
           "account": "Manchester Dermatology Clinic",
           "campaign": "Manchester Dermatology · Search",
           "objective": "Search",
@@ -102,6 +106,7 @@
         },
         "meta": {
           "verified": false,
+          "illustrative": true,
           "account": "Manchester Dermatology Clinic",
           "campaign": "Manchester Dermatology · Conversions",
           "objective": "Sales",
@@ -122,6 +127,7 @@
         },
         "tiktok": {
           "verified": false,
+          "illustrative": true,
           "account": "Manchester Dermatology Clinic",
           "campaign": "Manchester Dermatology · Web conversions",
           "objective": "Website conversions",
@@ -150,6 +156,7 @@
       "reports": {
         "google": {
           "verified": false,
+          "illustrative": true,
           "account": "CannaRelief",
           "campaign": "CannaRelief · Search",
           "objective": "Search",
@@ -170,6 +177,7 @@
         },
         "meta": {
           "verified": false,
+          "illustrative": true,
           "account": "CannaRelief",
           "campaign": "CannaRelief · Conversions",
           "objective": "Sales",
@@ -190,6 +198,7 @@
         },
         "tiktok": {
           "verified": false,
+          "illustrative": true,
           "account": "CannaRelief",
           "campaign": "CannaRelief · Web conversions",
           "objective": "Website conversions",
@@ -218,6 +227,7 @@
       "reports": {
         "google": {
           "verified": false,
+          "illustrative": true,
           "account": "Male Clinic",
           "campaign": "Male Clinic · Search",
           "objective": "Search",
@@ -238,6 +248,7 @@
         },
         "meta": {
           "verified": false,
+          "illustrative": true,
           "account": "Male Clinic",
           "campaign": "Male Clinic · Conversions",
           "objective": "Sales",
@@ -258,6 +269,7 @@
         },
         "tiktok": {
           "verified": false,
+          "illustrative": true,
           "account": "Male Clinic",
           "campaign": "Male Clinic · Web conversions",
           "objective": "Website conversions",
@@ -286,6 +298,7 @@
       "reports": {
         "google": {
           "verified": false,
+          "illustrative": true,
           "account": "Pharma Aesthetics",
           "campaign": "Pharma Aesthetics · Search",
           "objective": "Search",
@@ -306,6 +319,7 @@
         },
         "meta": {
           "verified": false,
+          "illustrative": true,
           "account": "Pharma Aesthetics",
           "campaign": "Pharma Aesthetics · Conversions",
           "objective": "Sales",
@@ -326,6 +340,7 @@
         },
         "tiktok": {
           "verified": false,
+          "illustrative": true,
           "account": "Pharma Aesthetics",
           "campaign": "Pharma Aesthetics · Web conversions",
           "objective": "Website conversions",
@@ -354,6 +369,7 @@
       "reports": {
         "google": {
           "verified": false,
+          "illustrative": true,
           "account": "ADHD Health",
           "campaign": "ADHD Health · Search",
           "objective": "Search",
@@ -374,6 +390,7 @@
         },
         "meta": {
           "verified": false,
+          "illustrative": true,
           "account": "ADHD Health",
           "campaign": "ADHD Health · Conversions",
           "objective": "Sales",
@@ -394,6 +411,7 @@
         },
         "tiktok": {
           "verified": false,
+          "illustrative": true,
           "account": "ADHD Health",
           "campaign": "ADHD Health · Web conversions",
           "objective": "Website conversions",
@@ -422,6 +440,7 @@
       "reports": {
         "google": {
           "verified": false,
+          "illustrative": true,
           "account": "Online Dermatologist",
           "campaign": "Online Dermatologist · Search",
           "objective": "Search",
@@ -442,6 +461,7 @@
         },
         "meta": {
           "verified": false,
+          "illustrative": true,
           "account": "Online Dermatologist",
           "campaign": "Online Dermatologist · Conversions",
           "objective": "Sales",
@@ -462,6 +482,7 @@
         },
         "tiktok": {
           "verified": false,
+          "illustrative": true,
           "account": "Online Dermatologist",
           "campaign": "Online Dermatologist · Web conversions",
           "objective": "Website conversions",
@@ -490,6 +511,7 @@
       "reports": {
         "google": {
           "verified": false,
+          "illustrative": true,
           "account": "UK University Education",
           "campaign": "UK University · Search",
           "objective": "Search",
@@ -510,6 +532,7 @@
         },
         "meta": {
           "verified": false,
+          "illustrative": true,
           "account": "UK University Education",
           "campaign": "UK University · Conversions",
           "objective": "Sales",
@@ -530,6 +553,7 @@
         },
         "tiktok": {
           "verified": false,
+          "illustrative": true,
           "account": "UK University Education",
           "campaign": "UK University · Web conversions",
           "objective": "Website conversions",

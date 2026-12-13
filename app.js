@@ -109,19 +109,6 @@
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   // Each library is fully visible until its filters are ready.
-  const reportsLink = document.getElementById('ad-reports-link');
-  if (reportsLink && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      if (!entries.some(e => e.isIntersecting)) return;
-      io.disconnect();
-      fetch('./assets/data/ad-reports.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
-        const any = d && (d.brands || []).some(b => Object.values(b.reports || {}).some(r => r && r.verified === true));
-        if (any) reportsLink.hidden = false;
-      }).catch(() => {});
-    }, { rootMargin: '800px 0px' });
-    io.observe(document.getElementById('results') || reportsLink.parentElement);
-  }
-
   const filters = document.querySelector('.filters');
   if (filters) {
     const projectTools = filters.closest('.project-tools');

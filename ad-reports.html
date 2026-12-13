@@ -5,13 +5,13 @@
   <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ad Reports | Md Nayim Islam Portfolio</title>
-  <meta name="description" content="12-month Google Ads, Meta Ads and TikTok Ads reports for eight UK brands, by Md Nayim Islam.">
+  <meta name="description" content="Interactive 12-month dashboards with illustrative Google Ads, Meta Ads and TikTok Ads data by Md Nayim Islam.">
   <meta name="theme-color" content="#f7f3ea">
   <link rel="canonical" href="https://md-nayim-islam-portfolio.vercel.app/ad-reports.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Md Nayim Islam Portfolio">
   <meta property="og:title" content="Ad Reports | Md Nayim Islam">
-  <meta property="og:description" content="12-month Google Ads, Meta Ads and TikTok Ads reports for eight UK brands, by Md Nayim Islam.">
+  <meta property="og:description" content="Interactive 12-month dashboards with illustrative Google Ads, Meta Ads and TikTok Ads data by Md Nayim Islam.">
   <meta property="og:url" content="https://md-nayim-islam-portfolio.vercel.app/ad-reports.html">
   <meta property="og:image" content="https://md-nayim-islam-portfolio.vercel.app/assets/portfolio-share.jpg?v=2">
   <meta property="og:image:width" content="1200">
@@ -23,9 +23,9 @@
   <link rel="icon" href="./assets/favicon.svg?v=nayim1" type="image/svg+xml" sizes="any">
   <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=f310414-p1">
-  <script defer src="./ad-reports.js?v=2"></script>
-  <script src="./app.js?v=final-2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=reports7">
+  <script defer src="./ad-reports.js?v=reports7"></script>
+  <script src="./app.js?v=reports7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,9 @@
     <a class="brand" href="./index.html"><img class="brand-mark" src="./assets/favicon.svg?v=nayim1" width="36" height="36" alt=""><span>Md Nayim Islam</span></a>
     <nav class="nav" id="navigation" aria-label="Main navigation">
       <a href="./index.html#work">Case studies</a>
-      <a href="./index.html#results" aria-current="page">Results</a>
+      <a href="./index.html#results">Results</a>
+      <a href="./tracking.html">Tracking</a>
+      <a href="./ad-reports.html" aria-current="page">Ad reports</a>
       <a href="./creative-work.html">Creative</a>
       <a href="./index.html#software-tours">Software</a>
       <a href="./projects.html">Projects</a>
@@ -49,15 +51,16 @@
     <section class="wrap page-hero rp-hero" aria-labelledby="rp-title">
       <p class="eyebrow reveal">Paid media · December 2025 – November 2026</p>
       <h1 id="rp-title" class="reveal">12-month <em>ad reports.</em></h1>
-      <p class="reveal">Google Ads, Meta Ads and TikTok Ads for the eight UK brands I support. Pick a brand and a platform to see the monthly results.</p>
+      <p class="reveal">Compare monthly spend, conversions and cost per result across Google Ads, Meta Ads and TikTok Ads using illustrative data.</p>
     </section>
 
     <section class="wrap rp" id="rp-app" aria-label="Ad reports">
-      <p class="rp-note" id="rp-preview-note" hidden><b>Preview mode.</b> Reports marked Sample data are hidden from visitors until their figures are replaced and set to verified.</p>
+      <div class="report-actions"><a class="link internal" href="./index.html#google-results">Actual campaign results</a><a class="link internal" href="./tracking.html#analytics">GA4 &amp; Clarity</a></div>
       <div class="rp-controls">
         <div class="rp-pills rp-brand-pills" id="rp-brands" role="group" aria-label="Brand"></div>
         <div class="rp-pills rp-plat-pills" id="rp-platforms" role="group" aria-label="Platform"></div>
       </div>
+      <p class="rp-flag" id="report-disclosure" hidden><b>Illustrative data</b> These figures show how the dashboard works. Actual campaign results are linked above.</p>
       <div class="rp-summary" id="rp-summary" aria-live="polite"></div>
       <div class="rp-report" id="rp-report"></div>
       <p class="platform-src" id="rp-src"></p>

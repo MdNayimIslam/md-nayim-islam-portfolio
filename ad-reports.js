@@ -1,11 +1,8 @@
-/* 12-month ad reports: Google Ads, Meta Ads Manager and TikTok Ads Manager styled views.
-   All figures come from assets/data/ad-reports.json. A report only shows publicly once its
-   "verified" flag is true; add ?preview to the address to see every report with a Sample data label. */
+/* Publish only verified figures or explicitly labelled illustrative reports. */
 (() => {
   const root = document.getElementById('rp-app');
   if (!root) return;
   const params = new URLSearchParams(location.search);
-  const preview = params.has('preview');
   const PLATFORMS = [
     { id: 'google', name: 'Google Ads' },
     { id: 'meta', name: 'Meta Ads' },
@@ -208,14 +205,13 @@
   const summary = document.getElementById('rp-summary');
   const report = document.getElementById('rp-report');
   const src = document.getElementById('rp-src');
-  const note = document.getElementById('rp-preview-note');
+  const note = document.getElementById('report-disclosure');
 
-  fetch('./assets/data/ad-reports.json', { cache: 'no-cache' })
+  fetch('./assets/data/ad-reports.json?v=reports7', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
-      const visible = rep => rep && Array.isArray(rep.months) && rep.months.length && (preview || rep.verified === true);
+      const visible = rep => rep && Array.isArray(rep.months) && rep.months.length && (rep.verified === true || rep.illustrative === true);
       const brands = (data.brands || []).filter(b => PLATFORMS.some(p => visible(b.reports?.[p.id])));
-      if (preview) note.hidden = false;
       if (!brands.length) {
         root.innerHTML = '<p class="rp-empty">These reports are being finalised. <a class="link internal" href="./index.html#results">See verified campaign results</a></p>';
         return;
@@ -238,7 +234,8 @@
         const steady = rest.length ? totals(rest) : t;
         const drop = first.cpa ? Math.round((1 - steady.cpa / first.cpa) * 100) : 0;
         const avgSteady = rest.length ? Math.round(steady.conversions / rest.length) : Math.round(t.conversions / months.length);
-        const sample = !rep.verified;
+        const sample = rep.verified !== true;
+        note.hidden = !sample;
 
         summary.innerHTML = `
           <div><b>${nf0.format(t.conversions)}</b><span>${esc(brand.result)} in 12 months</span></div>
@@ -246,11 +243,10 @@
           <div><b>${drop > 0 ? '−' + drop + '%' : gbp(steady.cpa)}</b><span>${drop > 0 ? `Cost per result, ${gbp(first.cpa)} in month 1 to ${gbp(steady.cpa)} from month 4` : 'Average cost per result from month 4'}</span></div>
           <div><b>${t.roas.toFixed(2)}×</b><span>Return on ad spend (${gbp(t.revenue, 0)} from ${gbp(t.spend, 0)})</span></div>`;
         report.classList.toggle('rp-sample', sample);
-        report.innerHTML = (sample ? '<p class="rp-flag"><b>Sample data</b> Replace these figures with the real monthly report, then set "verified": true.</p>' : '')
-          + RENDER[platform](brand, rep, months, t);
+        report.innerHTML = RENDER[platform](brand, rep, months, t);
         const pname = PLATFORMS.find(p => p.id === platform).name;
         src.innerHTML = sample
-          ? 'Sample figures for layout only. Not real campaign results.'
+          ? 'Illustrative campaign figures for a 12-month reporting exercise.'
           : `Styled after ${platform === 'meta' ? 'Meta Ads Manager' : platform === 'tiktok' ? 'TikTok Ads Manager' : 'the Google Ads interface'}. Monthly figures from the ${esc(brand.name)} ${esc(pname)} account, ${esc(rangeLabel(months))}. Not affiliated with or endorsed by ${platform === 'meta' ? 'Meta' : platform === 'tiktok' ? 'TikTok' : 'Google'}.`;
 
         if (push) {

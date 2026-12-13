@@ -1,10 +1,6 @@
-/* Measurement & tracking page.
-   Lead records, Meta Conversions API sync and Google Ads conversion actions come from
-   assets/data/tracking.json (real, anonymised counts). Website analytics (GA4 and Clarity)
-   come from assets/data/analytics.json and show publicly only once marked "verified". */
+/* Keep tracking totals verified. Website analytics can also show explicitly labelled illustrative reports. */
 (() => {
   const params = new URLSearchParams(location.search);
-  const preview = params.has('preview');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = v => Number(v) || 0;
   const nf = v => num(v).toLocaleString('en-GB', { maximumFractionDigits: 0 });
@@ -227,24 +223,20 @@
   /* ---------- render ---------- */
   const put = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   load('./assets/data/tracking.json').then(d => {
-    if (d.leads?.verified || preview) put('tk-sheet', sheet(d));
-    if (d.capi?.verified || preview) put('tk-capi', capi(d));
-    if (d.googleConversions?.verified || preview) put('tk-gconv', gconv(d));
+    if (d.leads?.verified === true) put('tk-sheet', sheet(d));
+    if (d.capi?.verified === true) put('tk-capi', capi(d));
+    if (d.googleConversions?.verified === true) put('tk-gconv', gconv(d));
   }).catch(() => put('tk-sheet', '<p class="rp-empty">The tracking data could not be loaded. Please refresh the page.</p>'));
 
   const web = document.getElementById('tk-web-report');
   if (!web) return;
-  load('./assets/data/analytics.json').then(d => {
+  load('./assets/data/analytics.json?v=reports7').then(d => {
     const TOOLS = [{ id: 'ga4', name: 'Google Analytics 4' }, { id: 'clarity', name: 'Microsoft Clarity' }];
-    const ok = r => r && Array.isArray(r.months) && r.months.length && (preview || r.verified === true);
+    const ok = r => r && Array.isArray(r.months) && r.months.length && (r.verified === true || r.illustrative === true);
     const brands = (d.brands || []).filter(b => TOOLS.some(t => ok(b[t.id])));
     const section = document.getElementById('analytics');
     if (!brands.length) { if (section) section.hidden = true; return; }
     if (section) section.hidden = false;
-    document.querySelectorAll('[data-analytics-tool]').forEach(tag => {
-      tag.hidden = !brands.some(b => ok(b[tag.dataset.analyticsTool]));
-    });
-    if (preview) { const n = document.getElementById('tk-preview-note'); if (n) n.hidden = false; }
     let brand = brands.find(b => b.id === params.get('site')) || brands[0];
     let tool = params.get('tool');
     const bBox = document.getElementById('tk-brands'), tBox = document.getElementById('tk-tools'), out = document.getElementById('tk-web-report'), src = document.getElementById('tk-web-src');
@@ -254,15 +246,16 @@
       if (!tools.some(t => t.id === tool)) tool = tools[0].id;
       bBox.innerHTML = brands.map(b => pill(b.id, b.name, b === brand, 'site')).join('');
       tBox.innerHTML = tools.map(t => pill(t.id, t.name, t.id === tool, 'tool')).join('');
-      const r = brand[tool], sample = !r.verified;
+      const r = brand[tool], sample = r.verified !== true;
       out.classList.toggle('rp-sample', sample);
-      out.innerHTML = (sample ? '<p class="rp-flag"><b>Sample data</b> Replace these figures with the real monthly numbers, then set "verified": true.</p>' : '') + (tool === 'ga4' ? ga4(brand, r) : clarity(brand, r));
-      src.textContent = sample ? 'Sample figures for layout only. Not real analytics data.'
+      out.innerHTML = (sample ? '<p class="rp-flag"><b>Illustrative data</b> These figures demonstrate the dashboard and do not measure actual website traffic.</p>' : '') + (tool === 'ga4' ? ga4(brand, r) : clarity(brand, r));
+      src.textContent = sample ? 'Illustrative monthly analytics for a reporting exercise.'
         : `Styled after ${tool === 'ga4' ? 'Google Analytics 4' : 'Microsoft Clarity'}. Monthly figures from the ${brand.name} ${tool === 'ga4' ? 'property' : 'project'}, ${range(r.months)}. Not affiliated with or endorsed by ${tool === 'ga4' ? 'Google' : 'Microsoft'}.`;
       if (push) { const u = new URL(location.href); u.searchParams.set('site', brand.id); u.searchParams.set('tool', tool); u.hash = 'analytics'; history.replaceState(null, '', u); }
     };
     bBox.addEventListener('click', e => { const x = e.target.closest('button[data-site]'); if (!x) return; brand = brands.find(b => b.id === x.dataset.site) || brand; draw(true); bBox.querySelector(`[data-site="${CSS.escape(brand.id)}"]`)?.focus(); });
     tBox.addEventListener('click', e => { const x = e.target.closest('button[data-tool]'); if (!x) return; tool = x.dataset.tool; draw(true); tBox.querySelector(`[data-tool="${CSS.escape(tool)}"]`)?.focus(); });
     draw(false);
-  }).catch(() => {});
+    if (location.hash === '#analytics') section.scrollIntoView({ behavior: 'instant' });
+  }).catch(() => { web.textContent = 'Website analytics could not load. Please refresh the page.'; });
 })();

@@ -3,17 +3,9 @@
 All numbers on the **Ad reports** page (`ad-reports.html`) come from one file:
 `assets/data/ad-reports.json`.
 
-The file starts with **sample numbers** so you can see the design. Sample reports are
-hidden from visitors. Each report appears on the public site only after you put in the
-real figures and switch it to verified.
-
-## See every report, including the samples
-
-Add `?preview` to the address:
-
-`https://md-nayim-islam-portfolio.vercel.app/ad-reports.html?preview`
-
-Sample reports show a yellow **Sample data** label in preview mode.
+The public dashboards show verified reports and clearly labelled illustrative
+examples. A report with both flags false is hidden, even on old preview links.
+Never include private data in these public JSON files.
 
 ## Edit a report on GitHub
 
@@ -40,8 +32,8 @@ Sample reports show a yellow **Sample data** label in preview mode.
 5. When every month of that report is real, change `"verified": false` to `"verified": true`.
 6. Click **Commit changes**.
 
-As soon as one report is verified, the "12-month ad reports" button appears on the homepage
-in the Results section, and that report becomes visible on the Ad reports page.
+Remove the illustrative flag once the full report has been verified.
+Keep the homepage, tracking summary and dashboard descriptions in sync.
 
 ## Rules that keep the file working
 
@@ -60,8 +52,7 @@ The **Google Analytics & Clarity** section of the Tracking page (`tracking.html`
 `assets/data/analytics.json`. It works the same way as the ad reports:
 
 - Each brand has a `"ga4"` block and a `"clarity"` block, each with `"verified": false`.
-- While nothing is verified, the whole section is hidden from visitors.
-- Preview everything at `tracking.html?preview#analytics`.
+- Only verified reports or explicitly illustrative examples are displayed at `tracking.html#analytics`.
 
 **Google Analytics 4** (Reports → Acquisition / Engagement, one month at a time):
 

@@ -1,5 +1,5 @@
 {
-  "about": "Sample figures for layout. Replace each brand's months with real Google Analytics 4 and Microsoft Clarity numbers, then set \"verified\": true. Unverified reports only show with ?preview.",
+  "about": "Illustrative dashboards. Replace all figures before setting verified to true. Only explicitly labelled examples or verified reports can appear.",
   "brands": [
     {
       "id": "adhd-diagnosis",
@@ -7,6 +7,7 @@
       "site": "adhddiagnosis.co.uk",
       "ga4": {
         "verified": false,
+        "illustrative": true,
         "property": "adhddiagnosis.co.uk – GA4",
         "months": [
           { "month": "2025-12", "users": 7700, "newUsers": 6148, "sessions": 10267, "engagedSessions": 4928, "keyEvents": 123, "avgEngagementSec": 42 },
@@ -34,6 +35,7 @@
       },
       "clarity": {
         "verified": false,
+        "illustrative": true,
         "project": "adhddiagnosis.co.uk",
         "months": [
           { "month": "2025-12", "sessions": 9360, "pagesPerSession": 2.02, "scrollDepth": 32.8, "activeTimeSec": 38, "deadClicks": 15.3, "rageClicks": 3.8, "quickBacks": 18.0, "excessiveScroll": 6.8 },
@@ -62,6 +64,7 @@
       "site": "manchesterdermatologyclinic.co.uk",
       "ga4": {
         "verified": false,
+        "illustrative": true,
         "property": "manchesterdermatologyclinic.co.uk – GA4",
         "months": [
           { "month": "2025-12", "users": 4950, "newUsers": 4120, "sessions": 6439, "engagedSessions": 3091, "keyEvents": 77, "avgEngagementSec": 42 },
@@ -89,6 +92,7 @@
       },
       "clarity": {
         "verified": false,
+        "illustrative": true,
         "project": "manchesterdermatologyclinic.co.uk",
         "months": [
           { "month": "2025-12", "sessions": 6034, "pagesPerSession": 1.67, "scrollDepth": 33.8, "activeTimeSec": 34, "deadClicks": 14.6, "rageClicks": 3.9, "quickBacks": 18.0, "excessiveScroll": 6.7 },
@@ -117,6 +121,7 @@
       "site": "cannarelief.co.uk",
       "ga4": {
         "verified": false,
+        "illustrative": true,
         "property": "cannarelief.co.uk – GA4",
         "months": [
           { "month": "2025-12", "users": 3850, "newUsers": 3290, "sessions": 5227, "engagedSessions": 2509, "keyEvents": 63, "avgEngagementSec": 42 },
@@ -144,6 +149,7 @@
       },
       "clarity": {
         "verified": false,
+        "illustrative": true,
         "project": "cannarelief.co.uk",
         "months": [
           { "month": "2025-12", "sessions": 4990, "pagesPerSession": 1.92, "scrollDepth": 30.9, "activeTimeSec": 40, "deadClicks": 15.0, "rageClicks": 4.0, "quickBacks": 17.0, "excessiveScroll": 6.6 },
@@ -172,6 +178,7 @@
       "site": "maleclinic.co.uk",
       "ga4": {
         "verified": false,
+        "illustrative": true,
         "property": "maleclinic.co.uk – GA4",
         "months": [
           { "month": "2025-12", "users": 2750, "newUsers": 2286, "sessions": 3786, "engagedSessions": 1817, "keyEvents": 45, "avgEngagementSec": 42 },
@@ -199,6 +206,7 @@
       },
       "clarity": {
         "verified": false,
+        "illustrative": true,
         "project": "maleclinic.co.uk",
         "months": [
           { "month": "2025-12", "sessions": 3527, "pagesPerSession": 2.0, "scrollDepth": 34.2, "activeTimeSec": 38, "deadClicks": 14.8, "rageClicks": 3.8, "quickBacks": 17.8, "excessiveScroll": 7.0 },
@@ -227,6 +235,7 @@
       "site": "pharma-aesthetics.co.uk",
       "ga4": {
         "verified": false,
+        "illustrative": true,
         "property": "pharma-aesthetics.co.uk – GA4",
         "months": [
           { "month": "2025-12", "users": 6050, "newUsers": 4803, "sessions": 8422, "engagedSessions": 4043, "keyEvents": 101, "avgEngagementSec": 42 },
@@ -254,6 +263,7 @@
       },
       "clarity": {
         "verified": false,
+        "illustrative": true,
         "project": "pharma-aesthetics.co.uk",
         "months": [
           { "month": "2025-12", "sessions": 8064, "pagesPerSession": 1.98, "scrollDepth": 31.0, "activeTimeSec": 38, "deadClicks": 15.4, "rageClicks": 3.7, "quickBacks": 18.0, "excessiveScroll": 7.0 },
@@ -282,6 +292,7 @@
       "site": "adhdhealth.co.uk",
       "ga4": {
         "verified": false,
+        "illustrative": true,
         "property": "adhdhealth.co.uk – GA4",
         "months": [
           { "month": "2025-12", "users": 4400, "newUsers": 3444, "sessions": 5872, "engagedSessions": 2819, "keyEvents": 70, "avgEngagementSec": 42 },
@@ -309,6 +320,7 @@
       },
       "clarity": {
         "verified": false,
+        "illustrative": true,
         "project": "adhdhealth.co.uk",
         "months": [
           { "month": "2025-12", "sessions": 5339, "pagesPerSession": 2.03, "scrollDepth": 32.6, "activeTimeSec": 34, "deadClicks": 14.6, "rageClicks": 3.8, "quickBacks": 17.3, "excessiveScroll": 7.0 },
@@ -337,6 +349,7 @@
       "site": "onlinedermatologist.uk",
       "ga4": {
         "verified": false,
+        "illustrative": true,
         "property": "onlinedermatologist.uk – GA4",
         "months": [
           { "month": "2025-12", "users": 3300, "newUsers": 2707, "sessions": 4339, "engagedSessions": 2083, "keyEvents": 52, "avgEngagementSec": 42 },
@@ -364,6 +377,7 @@
       },
       "clarity": {
         "verified": false,
+        "illustrative": true,
         "project": "onlinedermatologist.uk",
         "months": [
           { "month": "2025-12", "sessions": 3997, "pagesPerSession": 1.83, "scrollDepth": 32.9, "activeTimeSec": 39, "deadClicks": 15.6, "rageClicks": 3.7, "quickBacks": 18.0, "excessiveScroll": 6.7 },
@@ -392,6 +406,7 @@
       "site": "ukuniversityeducation.com",
       "ga4": {
         "verified": false,
+        "illustrative": true,
         "property": "ukuniversityeducation.com – GA4",
         "months": [
           { "month": "2025-12", "users": 3575, "newUsers": 2895, "sessions": 4747, "engagedSessions": 2279, "keyEvents": 57, "avgEngagementSec": 42 },
@@ -419,6 +434,7 @@
       },
       "clarity": {
         "verified": false,
+        "illustrative": true,
         "project": "ukuniversityeducation.com",
         "months": [
           { "month": "2025-12", "sessions": 4369, "pagesPerSession": 2.04, "scrollDepth": 33.8, "activeTimeSec": 36, "deadClicks": 14.6, "rageClicks": 4.0, "quickBacks": 18.0, "excessiveScroll": 6.9 },
