@@ -23,8 +23,8 @@
   <link rel="icon" href="./assets/favicon.svg?v=nayim1" type="image/svg+xml" sizes="any">
   <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=campaigns15">
-  <script defer src="./tours.js?v=reports11"></script>
+  <link rel="stylesheet" href="./styles.css?v=dispatch16">
+  <script defer src="./tours.js?v=dispatch12"></script>
   <script defer src="./platform-ui.js?v=campaigns15"></script>
   <script defer src="./ad-reports.js?v=review16"></script>
   <script src="./app.js?v=review16" defer></script>
@@ -70,7 +70,7 @@
             <a class="btn primary" href="#about">View experience <span aria-hidden="true">↓</span></a>
             <a class="btn reel-btn" href="?tour=reel#software-tours" data-view-tour="reel"><span class="play-dot" aria-hidden="true"></span>Software reel <span class="reel-duration">· 1:41</span></a>
             <a class="link client-link" href="./assets/trailers/portfolio-showreel.mp4" data-media="video" data-title="Portfolio showreel" data-brand="Md Nayim Islam" data-desc="Selected UK client work, campaign results and creative production in 30 seconds."><span class="play-dot" aria-hidden="true"></span>Client reel · 0:30</a>
-            <a class="link internal" href="./projects.html">28 projects</a>
+            <a class="link internal" href="./projects.html">29 projects</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -91,7 +91,7 @@
         <a href="#work"><b>8</b><span>UK brands supported</span><small>Health Home Ltd</small></a>
         <a href="./tracking.html"><b>2,493</b><span>Lead records tracked</span><small>ADHD Diagnosis <span>May–Dec 2026</span></small></a>
         <a href="#facebook-results"><b>1,011</b><span>Facebook form leads</span><small>ADHD Diagnosis <span>Aug–Nov 2026</span></small></a>
-        <a href="./projects.html"><b>28</b><span>Selected projects</span><small>Software, web &amp; data</small></a>
+        <a href="./projects.html"><b>29</b><span>Selected projects</span><small>Software, web &amp; data</small></a>
       </div>
     </section>
 
@@ -197,8 +197,8 @@
     <!-- SOFTWARE TOURS -->
     <section class="wrap" id="software-tours" aria-labelledby="tours-title">
       <div class="section-head">
-        <div><p class="eyebrow">21 tours · 84 screens</p><h2 id="tours-title">Software in <em>action.</em></h2></div>
-        <p>Start with the software reel, then choose a project to watch its tour or explore its four screenshots.</p>
+        <div><p class="eyebrow">22 tours · 88 screens</p><h2 id="tours-title">Software in <em>action.</em></h2></div>
+        <p>Watch the showreel or start with my latest project, <a class="link internal" href="?tour=farequay#software-tours" data-view-tour="farequay">FareQuay</a>, a dispatch desk for ground transport teams.</p>
       </div>
       <div class="cinema tour-room">
         <div class="tour-toolbar">
@@ -235,16 +235,26 @@
         </div>
         <div id="tour-strip" role="group" aria-label="Software tours" hidden></div>
       </div>
-      <div class="tour-foot"><a class="link internal" href="./projects.html#project-film">32-chapter project film · 3:12</a><a class="link internal" href="./projects.html">All 28 projects</a></div>
+      <div class="tour-foot"><a class="link internal" href="./projects.html#project-film">32-chapter project film · 3:12</a><a class="link internal" href="./projects.html">All 29 projects</a></div>
     </section>
 
     <!-- PRODUCTS -->
     <section class="wrap section home-projects" id="products" aria-labelledby="products-title">
       <div class="section-head">
         <div><p class="eyebrow">Project library</p><h2 id="products-title">Selected <em>projects.</em></h2></div>
-        <p>I ran these six projects locally and recorded a tour of each. Open a tour or browse four screenshots, then explore all 28 projects in the library.</p>
+        <p>Explore seven projects I ran locally. Each has a video tour and four screenshots.</p>
       </div>
       <div class="project-list" id="project-list">
+        <article class="project-card project-spotlight" id="project-farequay" data-topics="featured web apps">
+          <a class="project-shot film-image tour-cover" href="./assets/tours/farequay/tour.mp4" data-media="video" data-title="FareQuay" data-brand="Dispatch &amp; CRM · Local demo" data-desc="Follow a delayed flight through a shift handover, plan overnight cover, then use the lead pipeline and filter active trips by operator. The local demo uses sample records."><img src="./assets/tours/farequay/cover.webp" loading="lazy" width="960" height="600" alt="Watch the FareQuay dispatch board tour, 34 seconds"><span aria-hidden="true">▶ 0:34</span></a>
+          <p class="tag">Dec 2026 · JavaScript · Firebase</p>
+          <h3>FareQuay</h3>
+          <p>I built FareQuay to help ground transport teams manage shift changes. Operators request cover, and dispatchers track enquiries, flag unassigned trips and review delayed pickups before handover.</p>
+          <div class="tour-links">
+            <a class="link" href="https://farequay.web.app/" target="_blank" rel="noopener">Visit FareQuay</a>
+            <a class="link internal" href="?tour=farequay#software-tours" data-view-tour="farequay">Tour &amp; 4 views</a>
+          </div>
+        </article>
         <article class="project-card" id="project-portal" data-topics="featured web">
           <a class="project-shot film-image tour-cover" href="./assets/tours/intake/tour.mp4?v=c63d80b" data-media="video" data-title="CannaRelief Portal" data-brand="Local install · Sample patients" data-desc="Eligibility check, code sign-in, profile, address, registration form and signature, then the clinic side: dashboard, patient record, approval, calendar, pharmacy, finance and emails. Emails stayed in a local log."><img src="./assets/tours/intake/cover.webp?v=c63d80b" loading="lazy" width="960" height="600" alt="Watch CannaRelief Portal · Local install · Sample patients"><span aria-hidden="true">▶ 1:31</span></a>
           <p class="tag">WordPress plugin · PHP · Admin app</p>
@@ -290,7 +300,7 @@
         </article>
       </div>
       <div class="project-actions">
-        <a class="btn primary" href="./projects.html">See all 28 projects <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn primary" href="./projects.html">See all 29 projects <span class="arrow" aria-hidden="true">→</span></a>
         <a class="link internal" href="./projects.html#project-film">Project film · 3:12</a>
         <a class="link" href="https://github.com/MdNayimIslam?tab=repositories">GitHub repositories</a>
       </div>

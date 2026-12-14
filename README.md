@@ -7,7 +7,8 @@ Live: https://md-nayim-islam-portfolio.vercel.app
 ## Pages
 
 - `index.html`: home: services, client case studies, ad results, Creative Studio, products, experience, education, skills, awards and contact
-- `projects.html` covers 28 projects and a 32-chapter film.
+- `projects.html` covers 29 projects and a 32-chapter archive film.
+- [FareQuay](https://farequay.web.app/) has a standalone 34-second tour and four views in `assets/tours/farequay/`. The walkthrough uses sample records in the local preview.
 - `ad-reports.html` shares its six campaign views with the home page.
 - `tracking.html` shows lead records, Meta updates, Google Ads actions and sample website analytics.
 - `404.html` provides recovery links.
