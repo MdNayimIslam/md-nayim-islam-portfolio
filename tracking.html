@@ -23,10 +23,10 @@
   <link rel="icon" href="./assets/favicon.svg?v=nayim1" type="image/svg+xml" sizes="any">
   <link rel="preload" href="./assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=portfolio13">
-  <script defer src="./platform-ui.js?v=reports11"></script>
-  <script defer src="./tracking.js?v=proof14"></script>
-  <script src="./app.js?v=portfolio13" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=campaigns15">
+  <script defer src="./platform-ui.js?v=campaigns15"></script>
+  <script defer src="./tracking.js?v=review16"></script>
+  <script src="./app.js?v=review16" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -61,23 +61,23 @@
         <div><b>1,447</b><span>Updates sent to Meta<br>12 Aug – 7 Dec</span></div>
       </div>
       <nav class="tk-stack" aria-label="Explore reports">
-        <a href="#leads">Lead tracker</a><a href="#capi">Meta events</a><a href="#google-conversions">Google Ads</a><a href="#analytics">GA4 &amp; Clarity</a><a href="./ad-reports.html">12-month ad reports ↗</a>
+        <a href="#leads">Lead tracker</a><a href="#capi">Meta events</a><a href="#google-conversions">Google Ads</a><a href="#analytics">GA4 &amp; Clarity</a><a href="./ad-reports.html">Campaign reports ↗</a>
       </nav>
     </section>
 
     <section class="wrap section tk-section" id="leads" aria-labelledby="leads-title">
       <div class="section-head">
         <div><p class="eyebrow reveal">Lead and booking records</p><h2 id="leads-title" class="reveal">From lead to <em>booking.</em></h2></div>
-        <p>ADHD Diagnosis tracks Facebook and Instagram forms, website bookings, quizzes and chat enquiries together. Across these sources, 264 of 2,493 lead records resulted in a paid booking (10.6%).</p>
+        <p>Of 2,493 lead records from all sources, 368 led to bookings and 264 to paid bookings (10.6%). The Facebook column below counts open leads in the tracker. The ad report covers form submissions for one campaign from August to November.</p>
       </div>
       <div class="tk-sheetgrid" id="tk-sheet"></div>
-      <p class="platform-src">Styled after Google Sheets. Counts from the ADHD Diagnosis lead tracker, 20 May – 13 December 2026. The source columns cover 1,969 open leads. The remaining records include 368 bookings and 156 closed leads. Of those bookings, 264 were paid and 104 were awaiting payment. Personal details and call notes are excluded. Not affiliated with Google.</p>
+      <p class="platform-src">Styled after Google Sheets. Counts from the ADHD Diagnosis lead tracker, 20 May – 13 December 2026. The source columns cover 1,969 open leads across all sources. The remaining records include 368 bookings and 156 closed leads. Of those bookings, 264 were paid and 104 were awaiting payment. Personal details and call notes are excluded. Not affiliated with Google.</p>
     </section>
 
     <section class="wrap section tk-section" id="capi" aria-labelledby="capi-title">
       <div class="section-head">
         <div><p class="eyebrow reveal">Conversion tracking</p><h2 id="capi-title" class="reveal">Lead quality, <em>sent back to Meta.</em></h2></div>
-        <p>The tracker uses 42 rules to classify leads from call notes. It sends selected stage changes to Meta through the Conversions API. A booking and its payment can count as two events for the same lead.</p>
+        <p>The tracker uses 42 rules to classify leads from call notes. It sent 1,447 stage updates to Meta through the Conversions API. One lead can generate several updates, including a booking and a payment.</p>
       </div>
       <div id="tk-capi"></div>
       <p class="platform-src">Styled after Meta Events Manager. Figures from the tracker’s Meta sync log, 12 August – 7 December 2026. Not affiliated with Meta.</p>
@@ -86,7 +86,7 @@
     <section class="wrap section tk-section" id="google-conversions" aria-labelledby="gconv-title">
       <div class="section-head">
         <div><p class="eyebrow reveal">Google Ads</p><h2 id="gconv-title" class="reveal">Conversion <em>actions.</em></h2></div>
-        <p>Online Dermatologist tracks two primary conversion actions with data-driven attribution. The account recorded two calls from ads and one website purchase during this period.</p>
+        <p>From 1 January to 12 December 2026, Online Dermatologist recorded two calls from ads and one website purchase. Google Ads attributed all three to clicks from 31 March to 22 April. <a class="link internal" href="./ad-reports.html?brand=od&amp;platform=google">See the campaign report</a></p>
       </div>
       <div id="tk-gconv"></div>
       <p class="platform-src">Styled after Google Ads. Conversion actions in the Online Dermatologist account, retrieved through Supermetrics on 13 December 2026. Not affiliated with Google.</p>
@@ -95,7 +95,7 @@
     <section class="wrap section tk-section rp" id="analytics" aria-labelledby="analytics-title">
       <div class="section-head">
         <div><p class="eyebrow reveal">Website analytics</p><h2 id="analytics-title" class="reveal">Google Analytics <em>&amp; Clarity.</em></h2></div>
-        <p>Compare visits, key events and scroll depth across 12 months<span id="analytics-context"> using synthetic website traffic data</span>.</p>
+        <p>Compare visits, key events and scroll depth across 12 months<span id="analytics-context"> using sample website traffic</span>.</p>
       </div>
       <div class="rp-controls">
         <div class="rp-pills" id="tk-brands" role="group" aria-label="Website"></div>

@@ -7,6 +7,10 @@ Live: https://md-nayim-islam-portfolio.vercel.app
 ## Pages
 
 - `index.html`: home: services, client case studies, ad results, Creative Studio, products, experience, education, skills, awards and contact
+- `projects.html` covers 28 projects and a 32-chapter film.
+- `ad-reports.html` shares its six campaign views with the home page.
+- `tracking.html` shows lead records, Meta updates, Google Ads actions and sample website analytics.
+- `404.html` provides recovery links.
 - `creative-work.html`: video and image creative library with a filterable grid and media viewer
 - `hotel-booking.html`: BSc hotel booking case study and interactive room pricing
 
@@ -24,7 +28,7 @@ Then open http://localhost:8107.
 
 ## Content notes
 
-- Measured campaign figures come from a dated Google Ads account summary and Meta Ads Manager data. The annual volume and cost charts show planning targets.
+- Results and Ad reports share dated Google Ads, Meta and TikTok figures in `assets/data/ad-reports.json`. See `assets/data/README.md` for refresh instructions. The annual volume and cost charts show planning targets.
 - `assets/trailers/`: a 24-second trailer per client site plus a 30-second portfolio showreel. The homepage also has a silent eight-second preview with a pause control. Facts and prices on screen were taken from each live site in December 2026; the soundtracks are synthesised.
 - `assets/explainers/`: a 34-second service explainer animation per client, built from each site's own steps, prices and credentials.
 - `assets/intro/`: a 10-second brand intro in 16:9 and 1:1.

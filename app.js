@@ -168,13 +168,29 @@
   }, true);
 
   // Copy email
+  let hideToast;
   const toast = document.querySelector('.toast');
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
+      let message = 'Email copied';
       try {
         await navigator.clipboard.writeText(btn.dataset.copy);
-        if (toast) { toast.textContent = 'Email copied'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); }
-      } catch { window.location.href = 'mailto:' + btn.dataset.copy; }
+      } catch {
+        const address = document.querySelector('.contact-item[href^="mailto:"] strong');
+        if (!address) return;
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        message = 'Address selected. Use Copy to save it.';
+      }
+      if (toast) {
+        clearTimeout(hideToast);
+        toast.textContent = message;
+        toast.classList.add('show');
+        hideToast = setTimeout(() => toast.classList.remove('show'), 3500);
+      }
     });
   });
 

@@ -27,13 +27,13 @@
     const cash = v => money(v, r.currency);
     const account = sum(ms, 'account'), campaign = sum(ms, 'conversions');
     const cost = cash(sum(ms, 'cost') / campaign);
-    const chart = bars(ms.flatMap(m => [m.month.slice(0,3) + ' total', m.month.slice(0,3) + ' ad']),
+    const chart = bars(ms.flatMap(m => [m.month.slice(0,3) + ' total', 'Campaign']),
       ms.flatMap(m => [m.account, m.conversions]), 'Conversions', '#1a73e8');
     chart.series[0].colors = ms.flatMap(() => ['#1a73e8', '#d93025']);
     return {
       cards: [['Account conversions', account], [r.campaign + ' conversions', campaign],
         ['Campaign cost / conversion', cost], first.decline ? ['Lower cost / conversion vs August', first.decline + '%'] : ['Campaign clicks', fmt(sum(ms, 'clicks'))]],
-      note: 'The blue bars show all account conversions. The red bars show the share from ' + r.campaign + ', included in those totals.',
+      note: 'Blue bars show account totals. Red bars show conversions from ' + r.campaign + ', already included in those totals.',
       view: P.googleAds({ ...base(r),
         metrics: metrics([['Account total', account], ['Campaign', campaign],
           ['Clicks', fmt(sum(ms, 'clicks'))], ['Campaign cost', cash(sum(ms, 'cost'))]]),
@@ -76,7 +76,7 @@
     const leads = sum(r.months,'leads'), all = leads + r.instagram + r.audienceNetwork;
     const lowest = r.months.reduce((a,b) => a.cpl < b.cpl ? a : b);
     return {
-      cards: [['Facebook form leads',fmt(leads)], ['Cost per lead',money(r.cost/leads)], ['Facebook spend',money(r.cost)], ['All placements · includes Facebook',fmt(all)]],
+      cards: [['Facebook form leads',fmt(leads)], ['Cost per lead',money(r.cost/leads)], ['Facebook spend',money(r.cost)], ['Form leads across all placements',fmt(all)]],
       note: 'The ' + r.account + ' account promoted ADHD Diagnosis. In addition to Facebook, Instagram generated ' +
         r.instagram + ' form leads and Audience Network generated ' + r.audienceNetwork + '.',
       view: P.meta({ ...base(r), accountSub:'Facebook placements · GBP', breakdown:'Month',
@@ -96,11 +96,11 @@
     const cells = d => [d.conversions,cpa(d),fmt(d.impressions),fmt(d.clicks),money(d.cost)];
     return {
       cards: [['TikTok conversions',total.conversions],['Cost / conversion',cpa(total)],['Clicks',fmt(total.clicks)],['Spend',money(total.cost)]],
-      note:'TikTok counts tracked actions. A dash means there were no conversions to calculate a cost per conversion.',
+      note:'The chart shows impressions by campaign number. A dash means there were no conversions to calculate a cost per conversion.',
       view:P.tiktok({ ...base(r), campaignCount:rows.length,
         metrics: metrics([['Impressions',fmt(total.impressions)],['Clicks',fmt(total.clicks)],['Cost',money(total.cost)],
           ['Conversions',total.conversions],['CPA',cpa(total)],['CTR',(100*total.clicks/total.impressions).toFixed(2)+'%']]),
-        chart:bars(rows.map((_,i)=>'Ad '+(i+1)),rows.map(d=>d.impressions),'Impressions by campaign','#007680'),
+        chart:bars(rows.map((_,i)=>'#'+(i+1)),rows.map(d=>d.impressions),'Impressions by campaign','#007680'),
         table: { caption:'TikTok campaigns · '+r.period, columns:columns('Campaign','Conversions','CPA','Impressions','Clicks','Cost'),
           rows:rows.map((d,i)=>({cells:[(i+1)+' · '+P.esc(d.name),...cells(d)]})),
           foot:rows.length>1 ? ['Total',...cells(total)] : null }
@@ -112,15 +112,15 @@
     const reports = data.filter(r => r.verified === true && !r.illustrative && Object.hasOwn(names, r.platform));
     if (!reports.length) throw Error('No published campaigns');
     const aliases = {'#facebook-results':['meta','adhd-diagnosis'], '#google-results':['google','od'], '#hydro-results':['google','mdc']};
-    const params = new URLSearchParams(location.search);
     const home = !!document.getElementById('results');
     const controls = document.getElementById('rp-controls');
     const pills = (type, items, value) => items.map(([id,label]) =>
       '<button type="button" data-'+type+'="'+P.esc(id)+'" aria-pressed="'+(id===value)+'">'+P.esc(label)+'</button>').join('');
-    let active;
+    let active, notice;
     function draw(platform, brand, update=false) {
       const available = reports.filter(r => r.platform === platform);
       const r = available.find(r => r.id === brand) || available[0] || reports[0];
+      notice?.remove();
       active = r;
       const view = r.platform === 'google' ? (r.days ? dermatologist(r) : search(r)) :
         r.platform === 'meta' ? facebook(r) : tiktok(r);
@@ -146,7 +146,7 @@
         link.href = target.href;
       });
       if (update) {
-        if (home) url.hash = 'rp-app';
+        if (home || aliases[url.hash]) url.hash = 'rp-app';
         history.replaceState(null,'',url);
       }
     }
@@ -157,36 +157,36 @@
       draw(b.dataset.platform || active.platform,b.dataset.brand || active.id,true);
       controls.querySelector('[data-'+key+'][aria-pressed="true"]').focus({preventScroll:true});
     });
-    const linked = () => {
-      const alias = aliases[location.hash];
-      if (!alias) return false;
-      draw(...alias);
-      root.scrollIntoView({block:'start'});
-      return true;
-    };
-    window.addEventListener('hashchange',linked);
-    root.ownerDocument.addEventListener('click', e => {
-      const hash = e.target.closest('a[href^="#"]')?.hash;
-      if (hash && hash === location.hash && aliases[hash]) linked();
-    });
-    if (!linked()) {
-      const brand = params.get('brand');
-      const platform = params.get('platform') || 'google';
-      const supported = reports.some(r => r.platform === platform && (!brand || r.id === brand));
-      draw(platform,brand,!supported && !home);
-      if (!supported && !home) {
-        const notice = document.createElement('p');
+    // Legacy campaign anchors take precedence over any previous filter.
+    function restore() {
+      const url = new URL(location.href);
+      const alias = aliases[url.hash];
+      const platform = alias?.[0] || url.searchParams.get('platform') || 'google';
+      const brand = alias?.[1] || url.searchParams.get('brand');
+      const requested = reports.find(r => r.platform === platform && (!brand || r.id === brand));
+      if (!requested || active !== requested) draw(platform, brand);
+      if (alias || !requested) {
+        url.searchParams.set('brand', active.id);
+        url.searchParams.set('platform', active.platform);
+        history.replaceState(history.state, '', url);
+      }
+      if (!requested) {
+        notice = document.createElement('p');
         notice.className = 'platform-src';
+        notice.setAttribute('role', 'status');
         notice.textContent = 'The requested report is unavailable. Showing ' + active.name + ' · ' + names[active.platform] + ' instead.';
         controls.before(notice);
-        controls.addEventListener('click', () => notice.remove(), {once:true});
       }
+      if (alias) root.scrollIntoView({block:'start'});
     }
+    window.addEventListener('popstate', restore);
+    window.addEventListener('hashchange', restore);
+    restore();
   }
   fetch('./assets/data/ad-reports.json?v=campaigns15')
     .then(res => { if (!res.ok) throw Error(res.status); return res.json(); })
     .then(start)
     .catch(() => {
-      root.innerHTML='<p class="rp-empty">Reports unavailable. <a class="link" href="./assets/campaign-highlights.pdf">Read the Google Ads highlights</a></p>';
+      root.innerHTML='<p class="rp-empty">Reports unavailable. <a class="link" href="./assets/campaign-highlights.pdf">Read the Google Ads and Facebook highlights</a></p>';
     });
 })();

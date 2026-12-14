@@ -25,7 +25,7 @@
     const tot = key => months.reduce((a, m) => a + num(m[key]), 0);
     const leadsOf = m => src.reduce((a, s) => a + num(m[s]), 0);
     const kc = ['#202124', '#3c4043', '#188038', '#b05a00', '#c5221f', '#5f6368', '#1a73e8', '#188038', '#9334e6'];
-    const kHead = ['Report', 'Total records', 'Paid', 'Booked, not paid', 'Failed payments', 'Closed', 'Still working', 'Paid rate', 'Unworked'];
+    const kHead = ['Report', 'Total records', 'Paid', 'Booked, not paid', 'Failed payments', 'Closed', 'Open leads', 'Paid rate', 'Unworked'];
     const kVal = ['As of ' + day(L.asOf), nf(k.records), nf(k.paid), nf(k.bookedUnpaid), nf(k.paymentFailed), nf(k.closed), nf(k.working), pct(k.conversionRate), nf(k.unworked)];
     const failedCalls = L.outcomes.find(([label]) => label === 'Payment failed')?.[1];
     const paymentNote = Number.isFinite(k.paymentFailed) && Number.isFinite(failedCalls)
@@ -36,7 +36,7 @@
       kHead.map((h, i) => ({ cls: 'k', html: `<span style="display:block;margin:-5px -9px;padding:5px 9px;background:${kc[i]}">${esc(h)}</span>` })),
       kVal.map((v, i) => ({ cls: 'v' + (i === 0 ? ' s' : ''), html: kBg[i] ? `<span style="display:block;margin:-5px -9px;padding:9px;background:${kBg[i]}">${esc(v)}</span>` : esc(v) })),
       Array(9).fill(''),
-      ['Month', 'Facebook', 'Instagram', 'Booking form', 'Quiz', 'Chat & other', 'Still working', 'Booked', 'Closed'].map(h => ({ cls: 'h', v: h })),
+      ['Month', 'Facebook', 'Instagram', 'Booking form', 'Quiz', 'Chat & other', 'Open leads', 'Booked', 'Closed'].map(h => ({ cls: 'h', v: h })),
       ...months.map((m, i) => [{ cls: 'l', v: i === months.length - 1 && L.asOf.startsWith(m.month) ? mon(m.month, true) + ' (to ' + Number(L.asOf.slice(8)) + 'th)' : mon(m.month, true) }, nf(m.facebook), nf(m.instagram), nf(m.booking), nf(m.quiz), nf(num(m.chat) + num(m.other)), { cls: 'b', v: nf(leadsOf(m)) }, nf(m.booked), nf(m.closed)]),
       [{ cls: 't l', v: 'Total' }, ...[tot('facebook'), tot('instagram'), tot('booking'), tot('quiz'), tot('chat') + tot('other'), months.reduce((a, m) => a + leadsOf(m), 0), tot('booked'), tot('closed')].map(v => ({ cls: 't', v: nf(v) }))]
     ];
@@ -139,7 +139,7 @@
       tBox.innerHTML = tools.map(t => pill(t.id, t.name, t.id === tool, 'tool')).join('');
       const r = brand[tool], sample = r.verified !== true;
       const toolName = tools.find(t => t.id === tool).name;
-      document.getElementById('analytics-view').textContent = brand.name + ' · ' + toolName;
+      document.getElementById('analytics-view').textContent = brand.name + ' · ' + toolName + (sample ? ' · Sample traffic' : '');
       document.getElementById('analytics-context').hidden = !sample;
       out.innerHTML = tool === 'ga4' ? ga4(brand, r) : clarity(brand, r);
       src.hidden = sample;
@@ -147,8 +147,8 @@
         : `Styled after ${tool === 'ga4' ? 'Google Analytics 4' : 'Microsoft Clarity'}. Monthly figures from the ${brand.name} ${tool === 'ga4' ? 'property' : 'project'}, ${range(r.months)}. Not affiliated with or endorsed by ${tool === 'ga4' ? 'Google' : 'Microsoft'}.`;
       if (push) { const u = new URL(location.href); u.searchParams.set('site', brand.id); u.searchParams.set('tool', tool); u.hash = 'analytics'; history.replaceState(null, '', u); }
     };
-    bBox.addEventListener('click', e => { const x = e.target.closest('button[data-site]'); if (!x) return; brand = brands.find(b => b.id === x.dataset.site) || brand; draw(true); bBox.querySelector(`[data-site="${CSS.escape(brand.id)}"]`)?.focus(); });
-    tBox.addEventListener('click', e => { const x = e.target.closest('button[data-tool]'); if (!x) return; tool = x.dataset.tool; draw(true); tBox.querySelector(`[data-tool="${CSS.escape(tool)}"]`)?.focus(); });
+    bBox.addEventListener('click', e => { const x = e.target.closest('button[data-site]'); if (!x) return; brand = brands.find(b => b.id === x.dataset.site) || brand; draw(true); bBox.querySelector(`[data-site="${CSS.escape(brand.id)}"]`)?.focus({preventScroll: true}); });
+    tBox.addEventListener('click', e => { const x = e.target.closest('button[data-tool]'); if (!x) return; tool = x.dataset.tool; draw(true); tBox.querySelector(`[data-tool="${CSS.escape(tool)}"]`)?.focus({preventScroll: true}); });
     draw(false);
     if (location.hash === '#analytics') section.scrollIntoView({ behavior: 'instant' });
   }).catch(() => { document.getElementById('analytics-view').textContent = 'Website analytics unavailable'; web.textContent = 'Please refresh the page to try again.'; });
