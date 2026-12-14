@@ -1,55 +1,20 @@
-# How to update the 12-month ad reports
+# Campaign reports
 
-All numbers on the **Ad reports** page (`ad-reports.html`) come from one file:
-`assets/data/ad-reports.json`.
+Both Results and Ad reports load the same aggregate snapshots from `ad-reports.json`
+through `ad-reports.js`. Publish only verified figures. Keep the source and reporting
+period with each snapshot. Do not add personal records, access keys or account IDs.
 
-The public dashboards show verified reports and clearly labelled illustrative
-examples. A report with both flags false is hidden, even on old preview links.
-Never include private data in these public JSON files.
+- Google monthly summaries pair the account total with a campaign subset. Never add those columns together.
+- Online Dermatologist uses click dates and unrounded daily costs for days with impressions.
+- Meta cost per lead uses Facebook spend divided by Facebook leads. Other placements contribute only to the all-placement count.
+- TikTok rows cover campaigns with delivery in the stated month. Conversions do not establish paid bookings.
 
-## Edit a report on GitHub
-
-1. Open `assets/data/ad-reports.json` on GitHub and click the pencil icon (Edit).
-2. Find the brand by `"name"` and then the platform: `"google"`, `"meta"` or `"tiktok"`.
-3. Change the twelve month lines to the real figures from the platform's monthly report.
-   Each line looks like this:
-
-   ```json
-   { "month": "2025-12", "spend": 6619.32, "impressions": 21109, "clicks": 1021, "conversions": 33, "revenue": 19111.03 }
-   ```
-
-   | Field | What to enter |
-   |---|---|
-   | `spend` | Amount spent / cost that month, in pounds (no £ sign, no commas) |
-   | `impressions` | Impressions |
-   | `clicks` | Clicks (Google), link clicks (Meta) or clicks (TikTok) |
-   | `conversions` | Sales / results / conversions |
-   | `revenue` | Conversion value or purchase value, in pounds |
-
-   CTR, CPC, cost per result and ROAS are worked out automatically.
-4. You can also change `"account"` and `"campaign"` to the real account and campaign names,
-   and `"result"` (per brand) to the result name, such as `"Purchases"` or `"Assessment bookings"`.
-5. When every month of that report is real, change `"verified": false` to `"verified": true`.
-6. Click **Commit changes**.
-
-Remove the illustrative flag once the full report has been verified.
-Keep the homepage, tracking summary and dashboard descriptions in sync.
-
-## Rules that keep the file working
-
-- Keep the quotes, commas and brackets exactly as they are. Only change the numbers and names.
-- Use plain numbers: `6619.32`, not `£6,619.32`.
-- To remove a platform a brand did not use, delete that whole `"google": { ... }` block,
-  including the comma that separates it from the next block.
-- If the page shows "The reports could not be loaded", a comma or bracket is missing.
-  Paste the file into a JSON checker such as jsonlint.com to find the line.
-
----
+When refreshing snapshots, bump the data URL in the shared script and the script version in both pages. Recheck static case studies and highlight cards against the new reporting periods.
 
 # Website analytics (Google Analytics 4 and Microsoft Clarity)
 
 The **Google Analytics & Clarity** section of the Tracking page (`tracking.html`) reads
-`assets/data/analytics.json`. It works the same way as the ad reports:
+`assets/data/analytics.json`.
 
 - Each brand has a `"ga4"` block and a `"clarity"` block, each with `"verified": false`.
 - Only verified reports or explicitly illustrative examples are displayed at `tracking.html#analytics`.

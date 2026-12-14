@@ -1022,7 +1022,30 @@ dialog#media-dialog::backdrop { background: rgba(4,5,5,.82); backdrop-filter: bl
 .not-found h1 em { background: var(--studio-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .not-found .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 
-/* ---------- 12-month ad reports page ---------- */
+/* Campaign breakdown shared by Results and Ad reports */
+#rp-app {scroll-margin-top: 100px; position:relative;}
+.report-anchors {position:absolute; top:0;}
+.report-anchors span {display:block; scroll-margin-top:100px;}
+#results .rp {padding-bottom: 8px;}
+#rp-app [hidden] {display:none;}
+#rp-note {font-size:16px; color:var(--muted); line-height:1.55;}
+#rp-app .ga-daily {margin-top:14px; font-size:14px;}
+#rp-app .ga-daily summary {cursor:pointer; padding:8px; color:#174ea6;}
+#rp-app .ga-daily .px-tw {background:white;}
+#rp-app .px-t tbody th {white-space:normal; overflow-wrap:anywhere;}
+#rp-app .px-gtitle strong {white-space:normal; line-height:1.25;}
+#rp-app .px-gtile {padding-inline:10px; min-width:0;}
+#rp-app .px-gtile b {font-size:clamp(17px,1.75vw,23px);}
+#rp-app .px-gtile span {white-space:normal;}
+#rp-app .px-ttiles span {white-space:normal;}
+#rp-app .px-ticks span {font-size:11px;}
+@media (max-width:560px) {
+  #rp-app .rp-pills {gap:2px;}
+  #rp-app .rp-pills button {padding:9px 10px;}
+  #rp-app .px-ticks span {font-size:10px;}
+  #rp-app .px-ttiles b {font-size:16px;}
+}
+
 .rp-hero { padding-bottom: 8px; }
 .rp { padding-bottom: 90px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .rp > *, .rp-report > * { min-width: 0; }

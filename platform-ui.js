@@ -24,7 +24,7 @@
     let marks = '';
     if (o.kind === 'bar') {
       const s = o.series[0], bw = W / n * 0.56;
-      marks = s.values.map((v, i) => { const h = num(v) / mL * (H - 20); return `<rect x="${(i + 0.5) * W / n - bw / 2}" y="${H - 6 - h}" width="${bw}" height="${h}" rx="3" fill="${s.color}"/>`; }).join('');
+      marks = s.values.map((v, i) => { const h = num(v) / mL * (H - 20); return `<rect x="${(i + 0.5) * W / n - bw / 2}" y="${H - 6 - h}" width="${bw}" height="${h}" rx="3" fill="${s.colors?.[i] || s.color}"/>`; }).join('');
     } else {
       marks = o.series.map(s => {
         const p = pts(s.values, s.axis === 'r' ? mR : mL);
@@ -174,7 +174,7 @@
       <span class="px-gh-icons">${icon('notif')}${icon('help')}${avatar(o.avatar)}</span>
     </header>
     <div class="px-tsub">
-      <div class="px-ttabs" aria-hidden="true"><span class="on">${icon('folder')}Campaign<small>1</small></span><span>${icon('grid')}Ad group</span><span>${icon('ad')}Ad</span></div>
+      <div class="px-ttabs" aria-hidden="true"><span class="on">${icon('folder')}Campaign<small>${esc(o.campaignCount || 1)}</small></span><span>${icon('grid')}Ad group</span><span>${icon('ad')}Ad</span></div>
       <span class="px-tdate">${icon('calendar')}<span>${esc(o.dateLabel)}</span>${icon('down')}</span>
     </div>
     <div class="px-tbody">
